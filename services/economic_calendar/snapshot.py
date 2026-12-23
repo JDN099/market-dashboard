@@ -1,4 +1,4 @@
-"""BLS bls.ics snapshot retrieved 2026-12-22; UTC times, fallback only."""
+"""BLS bls.ics and monthly list snapshot retrieved 2026-12-22; UTC times, fallback only."""
 
 from datetime import date, datetime, timezone
 
@@ -159,35 +159,71 @@ RELEASES = (
     ('2026-11-18T15:00', 'Employer-Reported Workplace Injuries and Illnesses (Annual)'),
     ('2026-11-20T15:00', 'State Employment and Unemployment (Monthly)'),
     ('2026-12-01T15:00', 'Job Openings and Labor Turnover Survey'),
-    ('2026-12-02T15:00', 'Metropolitan Area Employment and Unemployment (Monthly)'),
     ('2026-12-02T15:00', 'County Employment and Wages'),
+    ('2026-12-02T15:00', 'Metropolitan Area Employment and Unemployment (Monthly)'),
     ('2026-12-04T13:30', 'Employment Situation'),
-    ('2026-12-08T13:30', 'Productivity and Costs'),
+    ('2026-12-08T13:30', 'Productivity and Costs (R)'),
     ('2026-12-10T13:30', 'Consumer Price Index'),
     ('2026-12-10T13:30', 'Real Earnings'),
     ('2026-12-15T13:30', 'Producer Price Index'),
-    ('2026-12-16T15:00', 'Census of Fatal Occupational Injuries'),
+    ('2026-12-16T15:00', 'College Enrollment and Work Activity of High School Graduates'),
     ('2026-12-16T15:00', 'Employer Costs for Employee Compensation'),
     ('2026-12-17T13:30', 'U.S. Import and Export Price Indexes'),
     ('2026-12-18T15:00', 'State Employment and Unemployment (Monthly)'),
     ('2026-12-18T15:00', 'Work Experience of the Population (Annual)'),
     ('2026-12-30T15:00', 'Metropolitan Area Employment and Unemployment (Monthly)'),
+    ('2027-01-05T15:00', 'Job Openings and Labor Turnover Survey'),
+    ('2027-01-08T13:30', 'Employment Situation'),
+    ('2027-01-13T13:30', 'Consumer Price Index'),
+    ('2027-01-13T13:30', 'Real Earnings'),
+    ('2027-01-14T13:30', 'Producer Price Index'),
+    ('2027-01-15T13:30', 'U.S. Import and Export Price Indexes'),
+    ('2027-01-20T15:00', 'Usual Weekly Earnings of Wage and Salary Workers'),
+    ('2027-01-22T15:00', 'Occupational Requirements in the United States'),
+    ('2027-01-26T15:00', 'State Employment and Unemployment (Monthly)'),
+    ('2027-01-27T15:00', 'Quarterly Data Series on Business Employment Dynamics'),
+    ('2027-01-29T13:30', 'Employment Cost Index'),
 )
+_months = {}
 
 
 def lookup(start, end, countries, importances):
-    if start.year != 2026 or end.year != 2026:
-        return None
+    from services.economic_calendar.monthly import fetch_month
+
+    now = datetime.now(timezone.utc)
+    months = sorted({d.strftime("%Y/%m") for d in (start, end, start + (end-start)//2)})
+    releases = []
+    updated = now
+    for month in months:
+        stamp, rows = _months.get(month, (None, None))
+        if not stamp or (now - stamp).total_seconds() >= (21600 if rows else 600):
+            try:
+                rows = fetch_month(month)
+            except (OSError, ValueError):
+                rows = None
+            if len(_months) >= 24:
+                _months.clear()
+            stamp = now
+            _months[month] = stamp, rows
+        if not rows:
+            rows = [row for row in RELEASES if row[0][:7] == month.replace("/", "-")]
+            if not rows:
+                return None
+            stamp = RETRIEVED
+        updated = min(updated, stamp)
+        releases.extend(rows)
     events = []
-    for i, (stamp, name) in enumerate(RELEASES):
+    for i, (stamp, name) in enumerate(releases):
         scheduled = datetime.fromisoformat(stamp).replace(tzinfo=timezone.utc)
         impact = classify_bls_impact(name)
         if start <= scheduled.date() <= end and "US" in countries and impact in importances:
             events.append(CalendarEvent(
-                id=f"bls-snapshot-2026-{i}", name=name, provider="bls", scheduled_at=scheduled,
+                id=f"bls-list-{stamp}-{i}", name=name, provider="bls", scheduled_at=scheduled,
                 importance=impact, country="US", currency="USD", source=BLS_SOURCE,
                 source_url=BLS_SCHEDULE_URL, reporting_period=None, actual=None,
                 forecast=None, previous=None,
             ))
+    if updated != RETRIEVED:
+        return CalendarResult(events, ["bls"], updated)
     return CalendarResult(events, ["bls"], RETRIEVED, stale=True,
                           warning="Using the December 22 BLS schedule snapshot. Dates may have changed.")

@@ -46,11 +46,29 @@ class ResilienceTests(unittest.TestCase):
             self.assertEqual(app.cached_news(cache, "24:1", 24, 1), [rows[3]])
             fetch.assert_called_once()
 
-    def test_snapshot_distinguishes_empty_from_uncovered(self):
+    @patch("services.economic_calendar.monthly.fetch_month", side_effect=OSError)
+    def test_snapshot_distinguishes_empty_from_uncovered(self, fetch):
+        snapshot._months.clear()
+        self.addCleanup(snapshot._months.clear)
         def lookup(day):
             return snapshot.lookup(day, day, ["US"], ["low", "medium", "high"])
-        self.assertIsNone(lookup(date(2027, 1, 4)))
+        self.assertIsNone(lookup(date(2027, 2, 4)))
+        self.assertEqual(lookup(date(2027, 1, 8)).events[0].name, "Employment Situation")
         self.assertEqual(lookup(date(2026, 12, 22)).events, [])
         result = lookup(date(2026, 12, 30))
         self.assertTrue(result.stale)
         self.assertEqual(result.events[0].scheduled_at.hour, 15)
+
+    def test_recent_feed_replaces_old_provider_articles(self):
+        from services.headlines import parse_items
+        feed = parse_items(b"""<rss><channel><item><title>Fed update</title>
+            <pubDate>Tue, 22 Dec 2026 21:45:00 GMT</pubDate>
+            <link>https://www.marketwatch.com/story/example</link></item></channel></rss>""",
+                           "marketwatch.com")
+        now = datetime(2026, 12, 22, 23, tzinfo=timezone.utc).timestamp()
+        with patch("app.time.time", return_value=now), patch(
+                "app.fetch_news", return_value=[{"published_at": "2026-11-20T00:00:00Z"}]), patch(
+                "app.fallback_news", return_value=[feed]):
+            result = app.cached_news({}, "24:1", 24, 1)
+            self.assertEqual(result[0]["title"], "Fed update")
+            self.assertEqual(result[0]["source"], "marketwatch.com")

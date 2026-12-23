@@ -29,6 +29,7 @@ from services.economic_calendar.service import (
 )
 from services.market_data import MarketDataUnavailable, market_data
 from services.shared_cache import shared_state
+from services.headlines import fallback_news
 from psycopg2 import Error as DatabaseError
 from services.logging_config import configure_logging
 from services.symbols import (
@@ -177,7 +178,7 @@ def classify_news_importance(title):
 
 def get_market_news(hours=None, page=1):
     hours = hours or 24
-    key = f"{hours}:{page}"
+    key = f"v2:{hours}:{page}"
     if not 1 <= page <= 20:
         return []
     if not os.getenv("DATABASE_URL"):
@@ -210,14 +211,25 @@ def cached_news(state, key, hours, page):
     if now - cached.get("updated_at", 0) < NEWS_CACHE_TTL_SECONDS:
         return previous
     calls = [t for t in state.get("calls", []) if t > now - 86400]
-    if len(calls) >= 100 or now < state.get("retry_after", 0):
-        return previous
-    state.update(calls=calls + [now], _dirty=True)
-    try:
-        articles = recent_articles(fetch_news(hours, page), hours, now)
-    except RuntimeError:
-        state["retry_after"] = now + 600
-        return previous
+    articles = []
+    state["_dirty"] = True
+    if len(calls) < 100 and now >= state.get("retry_after", 0):
+        state["calls"] = calls + [now]
+        try:
+            articles = recent_articles(fetch_news(hours, page), hours, now)
+        except RuntimeError:
+            state["retry_after"] = now + 600
+    if not articles:
+        if now - state.get("feeds_at", 0) >= NEWS_CACHE_TTL_SECONDS:
+            for feed in fallback_news():
+                if recent_articles(feed, hours, now):
+                    state["feed"] = feed
+                    break
+            state["feeds_at"] = now
+        start = (page - 1) * 3
+        articles = recent_articles(state.get("feed", []), hours, now)[start:start + 3]
+        for item in articles:
+            item["importance"] = classify_news_importance(item["title"])
     state[key] = {"articles": articles or previous, "updated_at": now}
     return articles or previous
 

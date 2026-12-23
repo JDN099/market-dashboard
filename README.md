@@ -174,7 +174,7 @@ CI runs the same Python tests, Node tests, JavaScript syntax checks, Python comp
 - Market prices and charts come from Twelve Data through a server-only API integration. MarketV intentionally caches quotes for at least 20 minutes, so displayed values must be treated as delayed. Cached values can be marked stale when a refresh is rate-limited or unavailable.
 - GLD is the SPDR Gold Shares exchange-traded fund and USO is the United States Oil Fund exchange-traded fund. They are not futures contracts or direct spot commodity prices.
 - MarketV does not currently provide futures data. The free Twelve Data plan does not provide the futures coverage this project would require.
-- News comes from Marketaux's free API and is delayed and quota-limited. The latest feed uses the same rolling 24-hour US entity filter as the news page. Publication timestamps are verified on cache hits.
+- News comes from Marketaux's free API and is delayed and quota-limited. The latest feed uses the same rolling 24-hour US entity filter as the news page. Publication timestamps are verified on cache hits. When unavailable, linked headlines come from MarketWatch or CNBC RSS.
 - Calendar schedule data comes from the [U.S. Bureau of Labor Statistics](https://www.bls.gov/schedule/news_release/). MarketV's normalized output and impact classifications are not endorsed by BLS.
 - Free Render services can spin down while idle, causing a cold-start delay.
 - Neon free computes can scale to zero, so the first database request after inactivity can be slower.
@@ -183,7 +183,7 @@ CI runs the same Python tests, Node tests, JavaScript syntax checks, Python comp
 - Anonymous cookie-based watchlists do not sync across browsers or devices.
 - MarketV does not yet provide authenticated accounts, trade execution, portfolio accounting, earnings data, or a finished sentiment model.
 
-If the BLS feed cannot refresh, saved events are marked stale. A dated 2026 schedule snapshot covers outages with no matching saved events; it does not cover 2027.
+If the BLS feed cannot refresh, saved events are marked stale. A dated 2026 schedule snapshot covers outages with no matching saved events; the fallback checks official monthly lists and bundles releases through January 2027.
 
 ## Roadmap
 

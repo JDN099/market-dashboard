@@ -67,7 +67,12 @@ class CalendarService:
 
     def get_events(self, start_date, end_date, countries, importances):
         try:
-            return self._load(start_date, end_date, countries, importances)
+            result = self._load(start_date, end_date, countries, importances)
+            if not result.events and end_date.year > 2026 and getattr(self.provider, "snapshot", None):
+                fallback = self.provider.snapshot(start_date, end_date, countries, importances)
+                if fallback is not None:
+                    return fallback
+            return result
         except CalendarUnavailable:
             if self.provider.name == "bls" and getattr(self.provider, "snapshot", None):
                 fallback = self.provider.snapshot(start_date, end_date, countries, importances)
