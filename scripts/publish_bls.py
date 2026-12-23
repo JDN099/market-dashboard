@@ -44,13 +44,31 @@ def main():
         try:
             rows = collect(month)
         except (OSError, ValueError) as exc:
-            print(month, type(exc).__name__)
+            print(month, type(exc).__name__, str(exc))
             if month in old:
                 result[month] = old[month]
         else:
             print(month, len(rows))
             result[month] = {"checked": now.isoformat(), "rows": rows}
             fresh += 1
+    if not fresh:
+        with urlopen("https://www.bls.gov/schedule/news_release/bls.ics", timeout=15) as response:
+            feed = response.read().decode("utf-8-sig")
+        if not feed.strip().endswith("END:VCALENDAR"):
+            raise ValueError("Incomplete feed")
+        groups = {}
+        for event in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", re.sub(r"\r?\n[ \t]", "", feed), re.S):
+            dt = re.search(r"DTSTART;TZID=US-Eastern:(\d+T\d+)", event)
+            title = re.search(r"SUMMARY:([^\r\n]+)", event)
+            if not dt or not title:
+                raise ValueError("Unexpected event format")
+            local = datetime.strptime(dt[1], "%Y%m%dT%H%M%S").replace(tzinfo=ZoneInfo("America/New_York"))
+            stamp = local.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+            groups.setdefault(local.strftime("%Y/%m"), []).append((stamp, title[1].replace(r"\,", ",")))
+        for key, rows in groups.items():
+            if key >= now.strftime("%Y/%m"):
+                result[key] = {"checked": now.isoformat(), "rows": rows}
+                fresh += 1
     if not fresh:
         raise SystemExit("No BLS months refreshed")
     path.write_text(json.dumps(result, indent=2) + "\n")
