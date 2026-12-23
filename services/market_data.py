@@ -1,6 +1,10 @@
 """Cached Twelve Data market-data service used by Flask routes."""
 
+import os
 import threading
+
+import psycopg2
+from services.shared_cache import shared_state
 import time
 from collections import deque
 from dataclasses import dataclass
@@ -13,7 +17,7 @@ from services.twelve_data import (
 )
 
 
-QUOTE_TTL_SECONDS = 15 * 60
+QUOTE_TTL_SECONDS = 20 * 60
 QUOTE_STALE_TTL_SECONDS = 6 * 60 * 60
 HISTORY_TTL_SECONDS = 6 * 60 * 60
 HISTORY_STALE_TTL_SECONDS = 24 * 60 * 60
@@ -365,4 +369,76 @@ def error_state(message):
     return "unavailable"
 
 
-market_data = MarketDataService()
+class SharedMarketDataService(MarketDataService):
+    """Keep a local read cache; merge misses against the latest Neon snapshot."""
+
+    def __init__(self, **kwargs):
+        super().__init__(clock=time.time, **kwargs)
+        self._sync = threading.Lock()
+
+    def _restore(self, state):
+        with self._lock:
+            for name in ("_quotes", "_quote_errors", "_history", "_history_errors"):
+                cache = getattr(self, name)
+                cache.clear()
+                for key, created, value in state.get(name, []):
+                    cache[tuple(key) if isinstance(key, list) else key] = CacheEntry(created, value)
+        credits = state.get("credits", [])
+        self.credit_budget._daily_credits = deque(credits)
+        self.credit_budget._minute_credits = deque(t for t in credits if t > self.clock() - 60)
+
+    def _save(self, state):
+        now = self.clock()
+        with self._lock:
+            for name, ttl in (("_quotes", self.quote_stale_ttl),
+                              ("_history", self.history_stale_ttl),
+                              ("_quote_errors", self.error_ttl),
+                              ("_history_errors", self.error_ttl)):
+                state[name] = [(key, entry.created_at, entry.value)
+                               for key, entry in getattr(self, name).items()
+                               if now - entry.created_at < ttl]
+        state.update(credits=list(self.credit_budget._daily_credits), _dirty=True)
+
+    def _batch(self, symbols, history=None):
+        symbols = list(dict.fromkeys(symbols))
+        if history:
+            history_request_options(*history)
+        if len(symbols) > MAX_BATCH_SIZE:
+            raise ValueError("Provide no more than 8 symbols per request")
+
+        def cached():
+            return (self._cached_histories(symbols, *history) if history
+                    else self._cached_quotes(symbols))
+
+        with self._sync:
+            hits, missing, errors = cached()
+            if not missing:
+                return hits, errors
+            try:
+                with shared_state("twelve_data") as state:
+                    self._restore(state)
+                    hits, missing, errors = cached()
+                    if not missing:
+                        return hits, errors
+                    result = (super()._get_histories(symbols, *history) if history
+                              else super().get_quotes(symbols))
+                    self._save(state)
+                    return result
+            except psycopg2.Error:
+                # Don't spend an untracked budget if the shared lock is offline.
+                for symbol in missing:
+                    if history:
+                        self._use_stale_history_or_error(symbol, *history, "unavailable", hits, errors)
+                    else:
+                        self._use_stale_quote_or_error(symbol, "unavailable", hits, errors)
+                return hits, errors
+
+    def get_quotes(self, symbols):
+        return self._batch(symbols)
+
+    def _get_histories(self, symbols, period, interval):
+        return self._batch(symbols, (period, interval))
+
+
+market_data = (SharedMarketDataService() if os.getenv("DATABASE_URL")
+               else MarketDataService())

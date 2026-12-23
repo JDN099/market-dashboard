@@ -42,19 +42,13 @@ class EconomicCalendarStore:
         try:
             with connection.cursor() as cursor:
                 cursor.execute(
-                    "SELECT pg_advisory_lock(hashtext(%s))",
+                    "SELECT pg_advisory_xact_lock(hashtext(%s))",
                     (f"economic-calendar:{provider}",),
                 )
             yield
         finally:
-            try:
-                with connection.cursor() as cursor:
-                    cursor.execute(
-                        "SELECT pg_advisory_unlock(hashtext(%s))",
-                        (f"economic-calendar:{provider}",),
-                    )
-            finally:
-                connection.close()
+            # Closing rolls back the lock-only transaction, also on Neon pooling.
+            connection.close()
 
     def get_provider_state(self, provider):
         connection = self.connection_factory()

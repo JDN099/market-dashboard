@@ -12,8 +12,15 @@ from services.economic_calendar.service import (
 from services.economic_calendar.store import EconomicCalendarStore
 
 
+from services.economic_calendar import snapshot
+
+
+class LiveBlsProvider(BlsCalendarProvider):
+    snapshot = staticmethod(snapshot.lookup)
+
+
 economic_calendar_service = CalendarService(
-    provider=BlsCalendarProvider(),
+    provider=LiveBlsProvider(),
     store=EconomicCalendarStore(),
 )
 

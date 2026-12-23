@@ -328,8 +328,8 @@ class CalendarStoreTests(unittest.TestCase):
         with store.refresh_lock("bls"):
             pass
 
-        self.assertIn("pg_advisory_lock", database.queries[0][0])
-        self.assertIn("pg_advisory_unlock", database.queries[1][0])
+        self.assertIn("pg_advisory_xact_lock", database.queries[0][0])
+        self.assertEqual(len(database.queries), 1)
         self.assertEqual(database.closes, 1)
 
 

@@ -180,7 +180,7 @@ function loadCardSparklines(quotes, allowRateLimitRetry = true) {
     });
 }
 
-function renderSelectedHistory(detail, quote) {
+function renderSelectedHistory(detail, quote, retry = true) {
     const requestId = ++selectedHistoryRequestId;
     const section = document.createElement('section');
     section.className = 'detail-history';
@@ -264,6 +264,15 @@ function renderSelectedHistory(detail, quote) {
         content.replaceChildren(chart, dates);
     }).catch((error) => {
         if (requestId === selectedHistoryRequestId && section.isConnected) {
+            if (retry && /rate limit/i.test(error.message)) {
+                content.textContent = 'Chart pending · retrying in one minute';
+                window.setTimeout(() => {
+                    if (requestId === selectedHistoryRequestId && section.isConnected) {
+                        renderSelectedHistory(detail, quote, false);
+                    }
+                }, 62000);
+                return;
+            }
             content.textContent = error.message || 'Price history unavailable right now.';
         }
     });
@@ -495,7 +504,7 @@ async function removeSavedSymbol(symbol) {
     return true;
 }
 
-async function loadDashboardQuotes(savedSymbolsPromise) {
+async function loadDashboardQuotes(savedSymbolsPromise, retry = true) {
     const page = document.body.dataset.page;
     let cardSymbols;
     let watchlistAvailable = true;
@@ -508,7 +517,9 @@ async function loadDashboardQuotes(savedSymbolsPromise) {
         cardSymbols = MARKET_CONFIG.other_default_symbols;
     }
 
-    const symbols = [...new Set([...cardSymbols, ...MARKET_FLOW_SYMBOLS])];
+    // Reserve room in the first minute for the selected chart.
+    const symbols = page === 'markets' ? cardSymbols
+        : [...new Set([...cardSymbols, ...MARKET_FLOW_SYMBOLS])];
     const grid = document.getElementById('cards-grid');
     let quotes = {};
     let errors = {};
@@ -556,13 +567,29 @@ async function loadDashboardQuotes(savedSymbolsPromise) {
             ? buildCard(quotes[symbol], symbol === selectedQuoteSymbol)
             : buildUnavailableCard(symbol, errors[symbol]));
     }
-    loadCardSparklines(cardSymbols.filter((symbol) => Boolean(quotes[symbol])).map((symbol) => quotes[symbol]));
+
 
     const firstAvailable = cardSymbols.find((symbol) => {
         return Boolean(quotes[symbol]);
     });
     if (firstAvailable) {
         showQuoteDetail(quotes[firstAvailable]);
+        loadCardSparklines(cardSymbols.filter(symbol => quotes[symbol]).map(symbol => quotes[symbol]));
+        if (page === 'markets') {
+            const extras = MARKET_FLOW_SYMBOLS.filter(symbol => !symbols.includes(symbol));
+            const loadExtras = async (retryFlow) => {
+                const data = await fetchQuoteBatches(extras);
+                DashboardShell.renderMarketFlow(document.getElementById('flow-items'),
+                    MARKET_FLOW_SYMBOLS, {...quotes, ...data.quotes}, {...errors, ...data.errors});
+                if (retryFlow && Object.values(data.errors).some(msg => /rate limit/i.test(msg))) {
+                    window.setTimeout(() => loadExtras(false).catch(() => {}), 62000);
+                }
+            };
+            window.setTimeout(() => loadExtras(true).catch(() => {}), 1500);
+        }
+    } else if (retry && Object.values(errors).some(msg => /rate limit/i.test(msg))) {
+        document.getElementById('ticker-detail').textContent = 'Quotes pending · retrying in one minute';
+        window.setTimeout(() => loadDashboardQuotes(savedSymbolsPromise, false), 62000);
     } else {
         document.getElementById('ticker-detail').textContent = 'Market data unavailable. Please try again later.';
     }

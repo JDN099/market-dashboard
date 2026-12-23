@@ -49,7 +49,7 @@ Production
 
 `services/market_data.py` coordinates a server-side Twelve Data adapter with thread-safe, process-local caches and refresh locks:
 
-- Quotes remain fresh for 15 minutes and may fall back to cached data for six hours.
+- Quotes remain fresh for 20 minutes and may fall back to cached data for six hours.
 - Historical and intraday series remain fresh for six hours and may fall back for 24 hours.
 - Failed refreshes are held briefly so multiple visitors cannot repeatedly hit the provider.
 - Provider calls contain no more than eight symbols and a local rolling budget protects the free plan's eight-credit-per-minute and 800-credit-per-day limits.
@@ -171,17 +171,19 @@ CI runs the same Python tests, Node tests, JavaScript syntax checks, Python comp
 
 ## Data sources and limitations
 
-- Market prices and charts come from Twelve Data through a server-only API integration. MarketV intentionally caches quotes for at least 15 minutes, so displayed values must be treated as delayed. Cached values can be marked stale when a refresh is rate-limited or unavailable.
+- Market prices and charts come from Twelve Data through a server-only API integration. MarketV intentionally caches quotes for at least 20 minutes, so displayed values must be treated as delayed. Cached values can be marked stale when a refresh is rate-limited or unavailable.
 - GLD is the SPDR Gold Shares exchange-traded fund and USO is the United States Oil Fund exchange-traded fund. They are not futures contracts or direct spot commodity prices.
 - MarketV does not currently provide futures data. The free Twelve Data plan does not provide the futures coverage this project would require.
-- News comes from Marketaux's free API and is delayed and quota-limited. Domain filtering favors recognizable U.S.-relevant outlets but is not an editorial guarantee.
+- News comes from Marketaux's free API and is delayed and quota-limited. The latest feed uses the same rolling 24-hour US entity filter as the news page. Publication timestamps are verified on cache hits.
 - Calendar schedule data comes from the [U.S. Bureau of Labor Statistics](https://www.bls.gov/schedule/news_release/). MarketV's normalized output and impact classifications are not endorsed by BLS.
 - Free Render services can spin down while idle, causing a cold-start delay.
 - Neon free computes can scale to zero, so the first database request after inactivity can be slower.
-- In-memory caches are per process and are lost during deployments or restarts.
-- A cold process can spend all eight minute credits loading quotes. Intraday charts may temporarily show a rate-limited state and retry once after the next credit window; successful history remains cached for several hours afterward.
+- With DATABASE_URL, Neon shares the quote/history cache, rolling credit ledger and news across instances. The first request creates marketv_provider_cache (requires CREATE permission). Each provider has its own transaction lock. Local runs without DATABASE_URL use process memory.
+- The Markets page requests six quotes first, prioritizing the selected chart over the extra two Market Flow symbols. Intraday charts may temporarily show a rate-limited state and retry once after the next credit window; successful history remains cached for several hours afterward.
 - Anonymous cookie-based watchlists do not sync across browsers or devices.
 - MarketV does not yet provide authenticated accounts, trade execution, portfolio accounting, earnings data, or a finished sentiment model.
+
+If the BLS feed cannot refresh, saved events are marked stale. A dated 2026 schedule snapshot covers outages with no matching saved events; it does not cover 2027.
 
 ## Roadmap
 

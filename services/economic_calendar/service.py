@@ -67,6 +67,16 @@ class CalendarService:
 
     def get_events(self, start_date, end_date, countries, importances):
         try:
+            return self._load(start_date, end_date, countries, importances)
+        except CalendarUnavailable:
+            if self.provider.name == "bls" and getattr(self.provider, "snapshot", None):
+                fallback = self.provider.snapshot(start_date, end_date, countries, importances)
+                if fallback is not None:
+                    return fallback
+            raise
+
+    def _load(self, start_date, end_date, countries, importances):
+        try:
             stored_events = self.store.get_events(
                 start_date,
                 end_date,
@@ -92,6 +102,12 @@ class CalendarService:
                             importances,
                         )
                         return self._result(refreshed_events, state, stale=False)
+                    if state and state.get("latest_error") and state.get("last_attempted_refresh"):
+                        if self.now() - state["last_attempted_refresh"] < timedelta(minutes=10):
+                            if stored_events:
+                                return self._result(stored_events, state, stale=True,
+                                                    warning="Refresh unavailable; showing stored events.")
+                            raise CalendarUnavailable("Calendar refresh is cooling down")
                     return self._refresh(
                         start_date,
                         end_date,

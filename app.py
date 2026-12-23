@@ -28,6 +28,8 @@ from services.economic_calendar.service import (
     validate_date_range,
 )
 from services.market_data import MarketDataUnavailable, market_data
+from services.shared_cache import shared_state
+from psycopg2 import Error as DatabaseError
 from services.logging_config import configure_logging
 from services.symbols import (
     MARKET_CONFIG,
@@ -59,7 +61,7 @@ PAGE_TITLES = {
     "earnings": "Earnings",
     "sentiment": "Sentiment",
 }
-NEWS_CACHE_TTL_SECONDS = 600
+NEWS_CACHE_TTL_SECONDS = 20 * 60
 news_cache = {}
 watchlist_store = WatchlistStore()
 VISITOR_COOKIE_NAME = "marketv_visitor"
@@ -84,15 +86,6 @@ WATCH_NEWS_KEYWORDS = (
     "merger",
     "tariff",
 )
-DEFAULT_NEWS_DOMAINS = (
-    "apnews.com",
-    "cnbc.com",
-    "finance.yahoo.com",
-    "marketwatch.com",
-    "reuters.com",
-)
-
-
 def current_visitor_id():
     if hasattr(g, "visitor_id"):
         return g.visitor_id
@@ -182,28 +175,62 @@ def classify_news_importance(title):
     return "normal"
 
 
-def get_preferred_news_domains():
-    configured_domains = os.getenv("MARKETAUX_DOMAINS", "")
-    if configured_domains.strip():
-        return configured_domains
-
-    return ",".join(DEFAULT_NEWS_DOMAINS)
-
-
 def get_market_news(hours=None, page=1):
-    now = time.time()
-    cache_key = (hours, page)
-    cached_result = news_cache.get(cache_key)
-    if cached_result and now - cached_result["updated_at"] < NEWS_CACHE_TTL_SECONDS:
-        return cached_result["articles"]
+    hours = hours or 24
+    key = f"{hours}:{page}"
+    if not 1 <= page <= 20:
+        return []
+    if not os.getenv("DATABASE_URL"):
+        return cached_news(news_cache, key, hours, page)
+    try:
+        with shared_state("marketaux") as state:
+            return cached_news(state, key, hours, page)
+    except DatabaseError as exc:
+        raise RuntimeError("News cache unavailable") from exc
 
+
+def recent_articles(articles, hours, now):
+    result = []
+    for article in articles:
+        try:
+            stamp = datetime.fromisoformat(article["published_at"].replace("Z", "+00:00"))
+            if stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=timezone.utc)
+            if 0 <= now - stamp.timestamp() <= hours * 3600:
+                result.append((stamp.timestamp(), article))
+        except (ValueError, AttributeError, KeyError, TypeError):
+            continue
+    return [article for _, article in sorted(result, key=lambda item: -item[0])]
+
+
+def cached_news(state, key, hours, page):
+    now = time.time()
+    cached = state.get(key, {})
+    previous = recent_articles(cached.get("articles", []), hours, now)
+    if now - cached.get("updated_at", 0) < NEWS_CACHE_TTL_SECONDS:
+        return previous
+    calls = [t for t in state.get("calls", []) if t > now - 86400]
+    if len(calls) >= 100 or now < state.get("retry_after", 0):
+        return previous
+    state.update(calls=calls + [now], _dirty=True)
+    try:
+        articles = recent_articles(fetch_news(hours, page), hours, now)
+    except RuntimeError:
+        state["retry_after"] = now + 600
+        return previous
+    state[key] = {"articles": articles or previous, "updated_at": now}
+    return articles or previous
+
+
+def fetch_news(hours, page):
     api_key = os.getenv("MARKETAUX_API_KEY")
     if not api_key:
         raise RuntimeError("Marketaux API key is not configured")
 
     query_params = {
         "api_token": api_key,
-        "domains": get_preferred_news_domains(),
+        "countries": "us",
+        "filter_entities": "true",
         "language": "en",
         "limit": 3,
         "page": page,
@@ -246,10 +273,6 @@ def get_market_news(hours=None, page=1):
             }
         )
 
-    news_cache[cache_key] = {
-        "articles": articles,
-        "updated_at": now,
-    }
     return articles
 
 
