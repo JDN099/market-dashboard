@@ -12,10 +12,11 @@ from services.economic_calendar.service import (
 from services.economic_calendar.store import EconomicCalendarStore
 
 
-from services.economic_calendar import snapshot
+from services.economic_calendar import snapshot, scheduled
 
 
 class LiveBlsProvider(BlsCalendarProvider):
+    scheduled = staticmethod(scheduled.lookup)
     snapshot = staticmethod(snapshot.lookup)
 
 

@@ -66,9 +66,13 @@ class CalendarService:
         self._refresh_lock = threading.Lock()
 
     def get_events(self, start_date, end_date, countries, importances):
+        if getattr(self.provider, "scheduled", None):
+            current = self.provider.scheduled(start_date, end_date, countries, importances)
+            if current is not None:
+                return current
         try:
             result = self._load(start_date, end_date, countries, importances)
-            if not result.events and end_date.year > 2026 and getattr(self.provider, "snapshot", None):
+            if not result.events and getattr(self.provider, "snapshot", None):
                 fallback = self.provider.snapshot(start_date, end_date, countries, importances)
                 if fallback is not None:
                     return fallback

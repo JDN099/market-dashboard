@@ -212,6 +212,10 @@ def lookup(start, end, countries, importances):
             stamp = RETRIEVED
         updated = min(updated, stamp)
         releases.extend(rows)
+    return render(releases, updated, start, end, countries, importances)
+
+
+def render(releases, updated, start, end, countries, importances):
     events = []
     for i, (stamp, name) in enumerate(releases):
         scheduled = datetime.fromisoformat(stamp).replace(tzinfo=timezone.utc)

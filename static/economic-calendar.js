@@ -107,6 +107,21 @@ document.addEventListener('DOMContentLoaded', function () {
         input.addEventListener('change', loadEvents);
     }
 
+    let today = EconomicCalendarUi.localDateIso();
+    let lastCheck = Date.now();
+    function checkSchedule() {
+        if (document.hidden || !dateInput.value) return;
+        const next = EconomicCalendarUi.localDateIso();
+        const rollover = next !== today && dateInput.value === today;
+        today = next;
+        if (rollover) dateInput.value = today;
+        if (rollover || Date.now() - lastCheck >= 30 * 60 * 1000) {
+            lastCheck = Date.now();
+            loadEvents();
+        }
+    }
+    window.setInterval(checkSchedule, 60000);
+    document.addEventListener('visibilitychange', checkSchedule);
     DashboardShell.init();
     loadEvents();
 });
