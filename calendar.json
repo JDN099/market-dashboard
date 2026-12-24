@@ -14,17 +14,62 @@
         "period": "October 2026",
         "previous": "29K"
       },
+      "2026-11-06T13:30|Unemployment Rate": {
+        "actual": "4.1%",
+        "measure": "Unemployment rate",
+        "period": "October 2026",
+        "previous": "4.2%"
+      },
+      "2026-11-10T13:30|CPI Year over Year": {
+        "measure": "Annual change",
+        "period": "October 2026",
+        "previous": "3.7%"
+      },
       "2026-11-10T13:30|Consumer Price Index": {
         "actual": "0.4%",
         "measure": "CPI \u00b7 monthly change",
         "period": "October 2026",
         "previous": "0.6%"
       },
+      "2026-11-10T13:30|Core CPI": {
+        "actual": "0.3%",
+        "measure": "Monthly change",
+        "period": "October 2026",
+        "previous": "0.3%"
+      },
+      "2026-11-13T13:30|Core PPI": {
+        "actual": "0.3%",
+        "measure": "Monthly change",
+        "period": "October 2026",
+        "previous": "0.7%"
+      },
       "2026-11-13T13:30|Producer Price Index": {
         "actual": "0.3%",
         "measure": "Final demand \u00b7 monthly change",
         "period": "October 2026",
         "previous": "1.3%"
+      }
+    },
+    "macro": {
+      "2026-11-06T13:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2026-11-10T13:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2026-11-10T13:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2026-11-13T13:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
       }
     },
     "rows": [
@@ -80,11 +125,34 @@
         "period": "October 2026",
         "previous": "7.52M"
       },
+      "2026-12-03T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2026-12-04T13:30|Employment Situation": {
         "actual": "-6K",
         "measure": "Nonfarm payroll change",
         "period": "November 2026",
         "previous": "165K"
+      },
+      "2026-12-04T13:30|Unemployment Rate": {
+        "actual": "4.0%",
+        "measure": "Unemployment rate",
+        "period": "November 2026",
+        "previous": "4.1%"
+      },
+      "2026-12-08T13:30|Trade Balance": {
+        "actual": "-120.3B",
+        "measure": "Goods and services",
+        "period": "October 2026",
+        "previous": "-105.0B"
+      },
+      "2026-12-09T19:00|FOMC Rate Decision": {
+        "measure": "Upper bound"
+      },
+      "2026-12-10T13:30|CPI Year over Year": {
+        "actual": "3.7%",
+        "measure": "Annual change",
+        "period": "November 2026"
       },
       "2026-12-10T13:30|Consumer Price Index": {
         "actual": "-0.1%",
@@ -92,14 +160,323 @@
         "period": "November 2026",
         "previous": "0.4%"
       },
+      "2026-12-10T13:30|Core CPI": {
+        "actual": "0.2%",
+        "measure": "Monthly change",
+        "period": "November 2026",
+        "previous": "0.3%"
+      },
+      "2026-12-10T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2026-12-15T13:30|Core PPI": {
+        "actual": "0.4%",
+        "measure": "Monthly change",
+        "period": "November 2026",
+        "previous": "0.3%"
+      },
       "2026-12-15T13:30|Producer Price Index": {
         "actual": "-0.1%",
         "measure": "Final demand \u00b7 monthly change",
         "period": "November 2026",
         "previous": "0.3%"
+      },
+      "2026-12-16T13:30|Retail Sales": {
+        "actual": "0.0%",
+        "measure": "Monthly change",
+        "period": "November 2026",
+        "previous": "0.2%"
+      },
+      "2026-12-16T13:30|Retail Sales Ex Autos": {
+        "actual": "0.0%",
+        "measure": "Monthly change",
+        "period": "November 2026",
+        "previous": "0.6%"
+      },
+      "2026-12-16T14:15|Capacity Utilization": {
+        "actual": "76.7%",
+        "measure": "Utilization",
+        "period": "November 2026",
+        "previous": "76.4%"
+      },
+      "2026-12-16T14:15|Industrial Production": {
+        "actual": "-0.1%",
+        "measure": "Monthly change",
+        "period": "November 2026",
+        "previous": "-0.4%"
+      },
+      "2026-12-17T13:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2026-12-17T13:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2026-12-17T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2026-12-22T15:00|Consumer Confidence": {
+        "forecast": "101.6",
+        "previous": "103.3"
+      },
+      "2026-12-22T15:00|Richmond Manufacturing Index": {
+        "forecast": "4",
+        "previous": "3"
+      },
+      "2026-12-23T13:30|Core Durable Goods Orders": {
+        "forecast": "0.4%",
+        "previous": "0.5%"
+      },
+      "2026-12-23T13:30|Core PCE Price Index": {
+        "forecast": "0.2%",
+        "measure": "Monthly change",
+        "previous": "0.3%",
+        "weekly": true
+      },
+      "2026-12-23T13:30|Durable Goods Orders": {
+        "forecast": "-0.7%",
+        "previous": "0.2%"
+      },
+      "2026-12-23T13:30|Personal Income": {
+        "forecast": "0.3%",
+        "measure": "Monthly change",
+        "previous": "0.7%",
+        "weekly": true
+      },
+      "2026-12-23T13:30|Personal Spending": {
+        "forecast": "0.3%",
+        "measure": "Monthly change",
+        "previous": "0.3%",
+        "weekly": true
+      },
+      "2026-12-23T13:30|Real GDP": {
+        "forecast": "4.3%",
+        "measure": "Annualized q/q",
+        "previous": "4.3%",
+        "weekly": true
+      },
+      "2026-12-23T15:00|New Home Sales": {
+        "forecast": "655K",
+        "previous": "701K"
+      },
+      "2026-12-23T15:30|Crude Oil Inventories": {
+        "forecast": "-0.9M",
+        "previous": "-2.1M"
+      },
+      "2026-12-24T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2026-12-31T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2026-12-03T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2026-12-03T15:00|Manufacturers' Shipments, Inventories and Orders (October 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-04T13:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2026-12-07T15:00|Quarterly Financial Report: Manufacturing, Mining, Wholesale Trade, and Selected Service Industries (Q3 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-07T15:00|Quarterly Financial Report: Retail Trade (Q3 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-07T20:00|Consumer Credit (G.19, October 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-08T13:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-09T15:00|Monthly Wholesale Trade (October 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-09T19:00|FOMC Rate Decision": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-09T19:00|Summary of Economic Projections (meeting December 8\u20139, 2026)": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-09T19:30|FOMC press conference (meeting December 8\u20139, 2026)": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-10T13:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2026-12-10T13:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2026-12-10T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2026-12-10T15:00|Quarterly Services Survey (Q3 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-15T13:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2026-12-16T13:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-16T13:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-16T14:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-16T14:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-16T15:00|Manufacturing and Trade Inventories and Sales (October 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-17T13:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-17T13:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-17T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2026-12-18T13:30|U.S. International Transactions and Investment Position, 3rd Quarter 2026": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-22T15:00|Consumer Confidence": {
+        "impact": "medium",
+        "note": "",
+        "source": "Forex Factory"
+      },
+      "2026-12-22T15:00|Preliminary U.S. Imports for Consumption of Steel Products (November 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-22T15:00|Richmond Manufacturing Index": {
+        "impact": "medium",
+        "note": "",
+        "source": "Forex Factory"
+      },
+      "2026-12-23T13:30|Advance Report on Durable Goods (November 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-23T13:30|Core Durable Goods Orders": {
+        "impact": "medium",
+        "note": "",
+        "source": "Forex Factory"
+      },
+      "2026-12-23T13:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-23T13:30|Durable Goods Orders": {
+        "impact": "medium",
+        "note": "",
+        "source": "Forex Factory"
+      },
+      "2026-12-23T13:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-23T13:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-23T13:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q3 2026, third estimate)",
+        "source": "Economy Facts"
+      },
+      "2026-12-23T15:00|New Home Sales": {
+        "impact": "medium",
+        "note": "",
+        "source": "Forex Factory"
+      },
+      "2026-12-23T15:00|New Residential Sales (November 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-23T15:30|Crude Oil Inventories": {
+        "impact": "medium",
+        "note": "",
+        "source": "Forex Factory"
+      },
+      "2026-12-24T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2026-12-30T19:00|FOMC Meeting Minutes": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-31T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      }
+    },
     "partial": true,
     "rows": [
       [
@@ -184,27 +561,238 @@
     ]
   },
   "2027/01": {
-    "checked": "2026-12-24T02:36:14.834261+00:00",
+    "checked": "2026-12-24T02:38:58.130596+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-01-05T15:00|Job Openings and Labor Turnover Survey": {
         "measure": "Job openings",
         "previous": "7.74M"
       },
+      "2027-01-07T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-01-07T13:30|Trade Balance": {
+        "measure": "Goods and services",
+        "previous": "-120.3B"
+      },
       "2027-01-08T13:30|Employment Situation": {
         "measure": "Nonfarm payroll change",
         "previous": "-6K"
+      },
+      "2027-01-08T13:30|Unemployment Rate": {
+        "measure": "Unemployment rate",
+        "previous": "4.0%"
+      },
+      "2027-01-13T13:30|CPI Year over Year": {
+        "measure": "Annual change",
+        "previous": "3.7%"
       },
       "2027-01-13T13:30|Consumer Price Index": {
         "measure": "CPI \u00b7 monthly change",
         "previous": "-0.1%"
       },
+      "2027-01-13T13:30|Core CPI": {
+        "measure": "Monthly change",
+        "previous": "0.2%"
+      },
+      "2027-01-14T13:30|Core PPI": {
+        "measure": "Monthly change",
+        "previous": "0.4%"
+      },
+      "2027-01-14T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2027-01-14T13:30|Producer Price Index": {
         "measure": "Final demand \u00b7 monthly change",
         "previous": "-0.1%"
+      },
+      "2027-01-15T13:30|Retail Sales": {
+        "measure": "Monthly change",
+        "previous": "0.0%"
+      },
+      "2027-01-15T13:30|Retail Sales Ex Autos": {
+        "measure": "Monthly change",
+        "previous": "0.0%"
+      },
+      "2027-01-15T14:15|Capacity Utilization": {
+        "measure": "Utilization",
+        "previous": "76.7%"
+      },
+      "2027-01-15T14:15|Industrial Production": {
+        "measure": "Monthly change",
+        "previous": "-0.1%"
+      },
+      "2027-01-20T13:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2027-01-20T13:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2027-01-21T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-01-27T19:00|FOMC Rate Decision": {
+        "measure": "Upper bound"
+      },
+      "2027-01-28T13:30|Core PCE Price Index": {
+        "measure": "Monthly change"
+      },
+      "2027-01-28T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-01-28T13:30|Personal Income": {
+        "measure": "Monthly change"
+      },
+      "2027-01-28T13:30|Personal Spending": {
+        "measure": "Monthly change"
+      },
+      "2027-01-28T13:30|Real GDP": {
+        "measure": "Annualized q/q"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2027-01-04T15:00|Construction Spending (November 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-07T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-01-07T13:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-07T15:00|Manufacturers' Shipments, Inventories and Orders (November 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-08T13:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-01-08T15:00|Monthly Wholesale Trade (November 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-08T20:00|Consumer Credit (G.19, November 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-13T13:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-01-13T13:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-01-14T13:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-01-14T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-01-15T13:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-15T13:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-15T14:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-15T14:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-15T15:00|Manufacturing and Trade Inventories and Sales (November 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-20T13:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-20T13:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-21T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-01-27T13:30|Advance Report on Durable Goods (December 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-27T15:00|New Residential Sales (December 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-27T15:00|Preliminary U.S. Imports for Consumption of Steel Products (December 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-27T19:00|FOMC Rate Decision": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-28T13:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-28T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-01-28T13:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-28T13:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-28T13:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q4 2026, first estimate)",
+        "source": "Economy Facts"
+      }
+    },
     "partial": false,
     "rows": [
       [
@@ -255,23 +843,222 @@
     "source": "Economy Facts"
   },
   "2027/02": {
-    "checked": "2026-12-24T02:36:14.834261+00:00",
+    "checked": "2026-12-24T02:38:58.130596+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-02-02T15:00|Job Openings and Labor Turnover Survey": {
         "measure": "Job openings"
       },
+      "2027-02-04T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-02-04T13:30|Trade Balance": {
+        "measure": "Goods and services"
+      },
       "2027-02-05T13:30|Employment Situation": {
         "measure": "Nonfarm payroll change"
+      },
+      "2027-02-05T13:30|Unemployment Rate": {
+        "measure": "Unemployment rate"
+      },
+      "2027-02-11T13:30|CPI Year over Year": {
+        "measure": "Annual change"
       },
       "2027-02-11T13:30|Consumer Price Index": {
         "measure": "CPI \u00b7 monthly change"
       },
+      "2027-02-11T13:30|Core CPI": {
+        "measure": "Monthly change"
+      },
+      "2027-02-11T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-02-12T13:30|Core PPI": {
+        "measure": "Monthly change"
+      },
       "2027-02-12T13:30|Producer Price Index": {
         "measure": "Final demand \u00b7 monthly change"
+      },
+      "2027-02-17T13:30|Retail Sales": {
+        "measure": "Monthly change"
+      },
+      "2027-02-17T13:30|Retail Sales Ex Autos": {
+        "measure": "Monthly change"
+      },
+      "2027-02-17T14:15|Capacity Utilization": {
+        "measure": "Utilization"
+      },
+      "2027-02-17T14:15|Industrial Production": {
+        "measure": "Monthly change"
+      },
+      "2027-02-18T13:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2027-02-18T13:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2027-02-18T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-02-25T13:30|Core PCE Price Index": {
+        "measure": "Monthly change"
+      },
+      "2027-02-25T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-02-25T13:30|Personal Income": {
+        "measure": "Monthly change"
+      },
+      "2027-02-25T13:30|Personal Spending": {
+        "measure": "Monthly change"
+      },
+      "2027-02-25T13:30|Real GDP": {
+        "measure": "Annualized q/q"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2027-02-01T15:00|Construction Spending (December 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-02T15:00|Housing Vacancies and Homeownership (Q4 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-03T15:00|Manufacturers' Shipments, Inventories and Orders (December 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-04T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-02-04T13:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-05T13:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-02-05T20:00|Consumer Credit (G.19, December 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-09T15:00|Monthly Wholesale Trade (December 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-11T13:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-02-11T13:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-02-11T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-02-12T13:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-02-17T13:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-17T13:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-17T14:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-17T14:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-17T15:00|Manufacturing and Trade Inventories and Sales (December 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-18T13:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-18T13:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-18T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-02-24T15:00|New Residential Sales (January 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-24T15:00|Preliminary U.S. Imports for Consumption of Steel Products (January 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-25T13:30|Advance Report on Durable Goods (January 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-25T13:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-25T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-02-25T13:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-25T13:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-25T13:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q4 2026, second estimate)",
+        "source": "Economy Facts"
+      }
+    },
     "partial": false,
     "rows": [
       [
@@ -318,26 +1105,240 @@
     "source": "Economy Facts"
   },
   "2027/03": {
-    "checked": "2026-12-24T02:36:14.834261+00:00",
+    "checked": "2026-12-24T02:38:58.130596+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
+      "2027-03-04T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2027-03-05T13:30|Employment Situation": {
         "measure": "Nonfarm payroll change"
+      },
+      "2027-03-05T13:30|Unemployment Rate": {
+        "measure": "Unemployment rate"
+      },
+      "2027-03-09T13:30|Trade Balance": {
+        "measure": "Goods and services"
       },
       "2027-03-09T15:00|Job Openings and Labor Turnover Survey": {
         "measure": "Job openings"
       },
+      "2027-03-10T13:30|CPI Year over Year": {
+        "measure": "Annual change"
+      },
       "2027-03-10T13:30|Consumer Price Index": {
         "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-03-10T13:30|Core CPI": {
+        "measure": "Monthly change"
+      },
+      "2027-03-11T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-03-12T13:30|Core PPI": {
+        "measure": "Monthly change"
       },
       "2027-03-12T13:30|Producer Price Index": {
         "measure": "Final demand \u00b7 monthly change"
       },
+      "2027-03-15T13:15|Capacity Utilization": {
+        "measure": "Utilization"
+      },
+      "2027-03-15T13:15|Industrial Production": {
+        "measure": "Monthly change"
+      },
+      "2027-03-16T12:30|Retail Sales": {
+        "measure": "Monthly change"
+      },
+      "2027-03-16T12:30|Retail Sales Ex Autos": {
+        "measure": "Monthly change"
+      },
+      "2027-03-17T12:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2027-03-17T12:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2027-03-18T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-03-25T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2027-03-30T14:00|Job Openings and Labor Turnover Survey": {
         "measure": "Job openings"
+      },
+      "2027-03-31T12:30|Core PCE Price Index": {
+        "measure": "Monthly change"
+      },
+      "2027-03-31T12:30|Personal Income": {
+        "measure": "Monthly change"
+      },
+      "2027-03-31T12:30|Personal Spending": {
+        "measure": "Monthly change"
+      },
+      "2027-03-31T12:30|Real GDP": {
+        "measure": "Annualized q/q"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2027-03-01T15:00|Construction Spending (January 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-04T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-03-04T15:00|Manufacturers' Shipments, Inventories and Orders (January 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-05T13:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-03-05T20:00|Consumer Credit (G.19, January 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-09T13:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-10T13:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-03-10T13:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-03-10T15:00|Monthly Wholesale Trade (January 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-11T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-03-11T15:00|Quarterly Services Survey (Q4 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-12T13:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-03-15T13:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-15T13:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-16T12:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-16T12:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-16T14:00|Manufacturing and Trade Inventories and Sales (January 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-17T12:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-17T12:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-18T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-03-22T14:00|Quarterly Financial Report: Manufacturing, Mining, Wholesale Trade, and Selected Service Industries (Q4 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-22T14:00|Quarterly Financial Report: Retail Trade (Q4 2026)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-23T14:00|New Residential Sales (February 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-23T14:00|Preliminary U.S. Imports for Consumption of Steel Products (February 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-24T12:30|U.S. International Transactions and Investment Position, 4th Quarter and Year 2026": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-25T12:30|Advance Report on Durable Goods (February 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-25T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-03-31T12:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-31T12:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-31T12:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-31T12:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q4 2026, third estimate)",
+        "source": "Economy Facts"
+      }
+    },
     "partial": false,
     "rows": [
       [
@@ -400,20 +1401,227 @@
     "source": "Economy Facts"
   },
   "2027/04": {
-    "checked": "2026-12-24T02:36:14.834261+00:00",
+    "checked": "2026-12-24T02:38:58.130596+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
+      "2027-04-01T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2027-04-02T12:30|Employment Situation": {
         "measure": "Nonfarm payroll change"
+      },
+      "2027-04-02T12:30|Unemployment Rate": {
+        "measure": "Unemployment rate"
+      },
+      "2027-04-06T12:30|Trade Balance": {
+        "measure": "Goods and services"
+      },
+      "2027-04-08T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-04-13T12:30|CPI Year over Year": {
+        "measure": "Annual change"
       },
       "2027-04-13T12:30|Consumer Price Index": {
         "measure": "CPI \u00b7 monthly change"
       },
+      "2027-04-13T12:30|Core CPI": {
+        "measure": "Monthly change"
+      },
+      "2027-04-14T12:30|Core PPI": {
+        "measure": "Monthly change"
+      },
       "2027-04-14T12:30|Producer Price Index": {
         "measure": "Final demand \u00b7 monthly change"
+      },
+      "2027-04-15T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-04-15T13:15|Capacity Utilization": {
+        "measure": "Utilization"
+      },
+      "2027-04-15T13:15|Industrial Production": {
+        "measure": "Monthly change"
+      },
+      "2027-04-16T12:30|Retail Sales": {
+        "measure": "Monthly change"
+      },
+      "2027-04-16T12:30|Retail Sales Ex Autos": {
+        "measure": "Monthly change"
+      },
+      "2027-04-20T12:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2027-04-20T12:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2027-04-22T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-04-29T12:30|Core PCE Price Index": {
+        "measure": "Monthly change"
+      },
+      "2027-04-29T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-04-29T12:30|Personal Income": {
+        "measure": "Monthly change"
+      },
+      "2027-04-29T12:30|Personal Spending": {
+        "measure": "Monthly change"
+      },
+      "2027-04-29T12:30|Real GDP": {
+        "measure": "Annualized q/q"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2027-04-01T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-04-01T14:00|Construction Spending (February 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-02T12:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-04-02T14:00|Manufacturers' Shipments, Inventories and Orders (February 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-06T12:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-07T19:00|Consumer Credit (G.19, February 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-08T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-04-08T14:00|Monthly Wholesale Trade (February 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-13T12:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-04-13T12:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-04-14T12:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-04-15T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-04-15T13:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-15T13:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-16T12:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-16T12:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-16T14:00|Manufacturing and Trade Inventories and Sales (February 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-20T12:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-20T12:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-22T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-04-23T14:00|New Residential Sales (March 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-23T14:00|Preliminary U.S. Imports for Consumption of Steel Products (March 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-27T12:30|Advance Report on Durable Goods (March 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-27T14:00|Housing Vacancies and Homeownership (Q1 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-29T12:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-29T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-04-29T12:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-29T12:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-29T12:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q1 2027, first estimate)",
+        "source": "Economy Facts"
+      }
+    },
     "partial": false,
     "rows": [
       [
@@ -480,23 +1688,217 @@
     "source": "Economy Facts"
   },
   "2027/05": {
-    "checked": "2026-12-24T02:36:14.834261+00:00",
+    "checked": "2026-12-24T02:38:58.130596+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-05-04T14:00|Job Openings and Labor Turnover Survey": {
         "measure": "Job openings"
       },
+      "2027-05-05T12:30|Trade Balance": {
+        "measure": "Goods and services"
+      },
+      "2027-05-06T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2027-05-07T12:30|Employment Situation": {
         "measure": "Nonfarm payroll change"
+      },
+      "2027-05-07T12:30|Unemployment Rate": {
+        "measure": "Unemployment rate"
+      },
+      "2027-05-12T12:30|CPI Year over Year": {
+        "measure": "Annual change"
       },
       "2027-05-12T12:30|Consumer Price Index": {
         "measure": "CPI \u00b7 monthly change"
       },
+      "2027-05-12T12:30|Core CPI": {
+        "measure": "Monthly change"
+      },
+      "2027-05-13T12:30|Core PPI": {
+        "measure": "Monthly change"
+      },
+      "2027-05-13T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2027-05-13T12:30|Producer Price Index": {
         "measure": "Final demand \u00b7 monthly change"
+      },
+      "2027-05-14T12:30|Retail Sales": {
+        "measure": "Monthly change"
+      },
+      "2027-05-14T12:30|Retail Sales Ex Autos": {
+        "measure": "Monthly change"
+      },
+      "2027-05-17T13:15|Capacity Utilization": {
+        "measure": "Utilization"
+      },
+      "2027-05-17T13:15|Industrial Production": {
+        "measure": "Monthly change"
+      },
+      "2027-05-18T12:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2027-05-18T12:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2027-05-20T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-05-27T12:30|Core PCE Price Index": {
+        "measure": "Monthly change"
+      },
+      "2027-05-27T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-05-27T12:30|Personal Income": {
+        "measure": "Monthly change"
+      },
+      "2027-05-27T12:30|Personal Spending": {
+        "measure": "Monthly change"
+      },
+      "2027-05-27T12:30|Real GDP": {
+        "measure": "Annualized q/q"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2027-05-03T14:00|Construction Spending (March 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-04T14:00|Manufacturers' Shipments, Inventories and Orders (March 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-05T12:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-06T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-05-07T12:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-05-07T19:00|Consumer Credit (G.19, March 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-10T14:00|Monthly Wholesale Trade (March 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-12T12:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-05-12T12:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-05-13T12:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-05-13T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-05-14T12:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-14T12:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-14T14:00|Manufacturing and Trade Inventories and Sales (March 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-17T13:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-17T13:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-18T12:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-18T12:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-20T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-05-25T14:00|New Residential Sales (April 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-25T14:00|Preliminary U.S. Imports for Consumption of Steel Products (April 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-27T12:30|Advance Report on Durable Goods (April 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-27T12:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-27T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-05-27T12:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-27T12:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-27T12:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q1 2027, second estimate)",
+        "source": "Economy Facts"
+      }
+    },
     "partial": false,
     "rows": [
       [
@@ -543,26 +1945,240 @@
     "source": "Economy Facts"
   },
   "2027/06": {
-    "checked": "2026-12-24T02:36:14.834261+00:00",
+    "checked": "2026-12-24T02:38:58.130596+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-06-02T14:00|Job Openings and Labor Turnover Survey": {
         "measure": "Job openings"
       },
+      "2027-06-03T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2027-06-04T12:30|Employment Situation": {
         "measure": "Nonfarm payroll change"
+      },
+      "2027-06-04T12:30|Unemployment Rate": {
+        "measure": "Unemployment rate"
+      },
+      "2027-06-09T12:30|Trade Balance": {
+        "measure": "Goods and services"
+      },
+      "2027-06-10T12:30|CPI Year over Year": {
+        "measure": "Annual change"
       },
       "2027-06-10T12:30|Consumer Price Index": {
         "measure": "CPI \u00b7 monthly change"
       },
+      "2027-06-10T12:30|Core CPI": {
+        "measure": "Monthly change"
+      },
+      "2027-06-10T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-06-11T12:30|Core PPI": {
+        "measure": "Monthly change"
+      },
       "2027-06-11T12:30|Producer Price Index": {
         "measure": "Final demand \u00b7 monthly change"
+      },
+      "2027-06-16T12:30|Retail Sales": {
+        "measure": "Monthly change"
+      },
+      "2027-06-16T12:30|Retail Sales Ex Autos": {
+        "measure": "Monthly change"
+      },
+      "2027-06-16T13:15|Capacity Utilization": {
+        "measure": "Utilization"
+      },
+      "2027-06-16T13:15|Industrial Production": {
+        "measure": "Monthly change"
+      },
+      "2027-06-17T12:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2027-06-17T12:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2027-06-17T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-06-24T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-06-25T12:30|Core PCE Price Index": {
+        "measure": "Monthly change"
+      },
+      "2027-06-25T12:30|Personal Income": {
+        "measure": "Monthly change"
+      },
+      "2027-06-25T12:30|Personal Spending": {
+        "measure": "Monthly change"
+      },
+      "2027-06-25T12:30|Real GDP": {
+        "measure": "Annualized q/q"
       },
       "2027-06-29T14:00|Job Openings and Labor Turnover Survey": {
         "measure": "Job openings"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2027-06-01T14:00|Construction Spending (April 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-03T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-06-03T14:00|Manufacturers' Shipments, Inventories and Orders (April 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-04T12:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-06-07T19:00|Consumer Credit (G.19, April 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-08T14:00|Quarterly Financial Report: Manufacturing, Mining, Wholesale Trade, and Selected Service Industries (Q1 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-08T14:00|Quarterly Financial Report: Retail Trade (Q1 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-09T12:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-09T14:00|Monthly Wholesale Trade (April 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-10T12:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-06-10T12:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-06-10T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-06-10T14:00|Quarterly Services Survey (Q1 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-11T12:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-06-16T12:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-16T12:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-16T13:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-16T13:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-16T14:00|Manufacturing and Trade Inventories and Sales (April 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-17T12:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-17T12:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-17T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-06-24T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-06-24T12:30|U.S. International Transactions and Investment Position, 1st Quarter 2027 and Annual Update": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-24T14:00|New Residential Sales (May 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-24T14:00|Preliminary U.S. Imports for Consumption of Steel Products (May 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-25T12:30|Advance Report on Durable Goods (May 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-25T12:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-25T12:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-25T12:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-25T12:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q1 2027, third estimate)",
+        "source": "Economy Facts"
+      }
+    },
     "partial": false,
     "rows": [
       [
@@ -621,20 +2237,227 @@
     "source": "Economy Facts"
   },
   "2027/07": {
-    "checked": "2026-12-24T02:36:14.834261+00:00",
+    "checked": "2026-12-24T02:38:58.130596+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
+      "2027-07-01T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2027-07-02T12:30|Employment Situation": {
         "measure": "Nonfarm payroll change"
+      },
+      "2027-07-02T12:30|Unemployment Rate": {
+        "measure": "Unemployment rate"
+      },
+      "2027-07-07T12:30|Trade Balance": {
+        "measure": "Goods and services"
+      },
+      "2027-07-08T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-07-14T12:30|CPI Year over Year": {
+        "measure": "Annual change"
       },
       "2027-07-14T12:30|Consumer Price Index": {
         "measure": "CPI \u00b7 monthly change"
       },
+      "2027-07-14T12:30|Core CPI": {
+        "measure": "Monthly change"
+      },
+      "2027-07-15T12:30|Core PPI": {
+        "measure": "Monthly change"
+      },
+      "2027-07-15T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2027-07-15T12:30|Producer Price Index": {
         "measure": "Final demand \u00b7 monthly change"
+      },
+      "2027-07-16T12:30|Retail Sales": {
+        "measure": "Monthly change"
+      },
+      "2027-07-16T12:30|Retail Sales Ex Autos": {
+        "measure": "Monthly change"
+      },
+      "2027-07-16T13:15|Capacity Utilization": {
+        "measure": "Utilization"
+      },
+      "2027-07-16T13:15|Industrial Production": {
+        "measure": "Monthly change"
+      },
+      "2027-07-20T12:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2027-07-20T12:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2027-07-22T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-07-29T12:30|Core PCE Price Index": {
+        "measure": "Monthly change"
+      },
+      "2027-07-29T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-07-29T12:30|Personal Income": {
+        "measure": "Monthly change"
+      },
+      "2027-07-29T12:30|Personal Spending": {
+        "measure": "Monthly change"
+      },
+      "2027-07-29T12:30|Real GDP": {
+        "measure": "Annualized q/q"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2027-07-01T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-07-01T14:00|Construction Spending (May 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-02T12:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-07-02T14:00|Manufacturers' Shipments, Inventories and Orders (May 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-07T12:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-08T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-07-08T19:00|Consumer Credit (G.19, May 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-09T14:00|Monthly Wholesale Trade (May 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-14T12:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-07-14T12:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-07-15T12:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-07-15T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-07-16T12:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-16T12:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-16T13:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-16T13:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-16T14:00|Manufacturing and Trade Inventories and Sales (May 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-20T12:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-20T12:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-22T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-07-26T14:00|New Residential Sales (June 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-26T14:00|Preliminary U.S. Imports for Consumption of Steel Products (June 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-27T14:00|Housing Vacancies and Homeownership (Q2 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-28T12:30|Advance Report on Durable Goods (June 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-29T12:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-29T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-07-29T12:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-29T12:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-29T12:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q2 2027, first estimate)",
+        "source": "Economy Facts"
+      }
+    },
     "partial": false,
     "rows": [
       [
@@ -681,26 +2504,220 @@
     "source": "Economy Facts"
   },
   "2027/08": {
-    "checked": "2026-12-24T02:36:14.834261+00:00",
+    "checked": "2026-12-24T02:38:58.130596+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-08-03T14:00|Job Openings and Labor Turnover Survey": {
         "measure": "Job openings"
       },
+      "2027-08-05T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-08-05T12:30|Trade Balance": {
+        "measure": "Goods and services"
+      },
       "2027-08-06T12:30|Employment Situation": {
         "measure": "Nonfarm payroll change"
+      },
+      "2027-08-06T12:30|Unemployment Rate": {
+        "measure": "Unemployment rate"
+      },
+      "2027-08-10T12:30|Core PPI": {
+        "measure": "Monthly change"
       },
       "2027-08-10T12:30|Producer Price Index": {
         "measure": "Final demand \u00b7 monthly change"
       },
+      "2027-08-11T12:30|CPI Year over Year": {
+        "measure": "Annual change"
+      },
       "2027-08-11T12:30|Consumer Price Index": {
         "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-08-11T12:30|Core CPI": {
+        "measure": "Monthly change"
+      },
+      "2027-08-12T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-08-16T12:30|Retail Sales": {
+        "measure": "Monthly change"
+      },
+      "2027-08-16T12:30|Retail Sales Ex Autos": {
+        "measure": "Monthly change"
+      },
+      "2027-08-17T12:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2027-08-17T12:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2027-08-17T13:15|Capacity Utilization": {
+        "measure": "Utilization"
+      },
+      "2027-08-17T13:15|Industrial Production": {
+        "measure": "Monthly change"
+      },
+      "2027-08-19T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-08-25T12:30|Core PCE Price Index": {
+        "measure": "Monthly change"
+      },
+      "2027-08-25T12:30|Personal Income": {
+        "measure": "Monthly change"
+      },
+      "2027-08-25T12:30|Personal Spending": {
+        "measure": "Monthly change"
+      },
+      "2027-08-25T12:30|Real GDP": {
+        "measure": "Annualized q/q"
+      },
+      "2027-08-26T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
       },
       "2027-08-31T14:00|Job Openings and Labor Turnover Survey": {
         "measure": "Job openings"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2027-08-02T14:00|Construction Spending (June 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-03T14:00|Manufacturers' Shipments, Inventories and Orders (June 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-05T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-08-05T12:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-06T12:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-08-06T19:00|Consumer Credit (G.19, June 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-09T14:00|Monthly Wholesale Trade (June 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-10T12:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-08-11T12:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-08-11T12:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-08-12T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-08-16T12:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-16T12:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-16T14:00|Manufacturing and Trade Inventories and Sales (June 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-17T12:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-17T12:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-17T13:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-17T13:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-19T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-08-24T14:00|New Residential Sales (July 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-24T14:00|Preliminary U.S. Imports for Consumption of Steel Products (July 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-25T12:30|Advance Report on Durable Goods (July 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-25T12:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-25T12:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-25T12:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-25T12:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q2 2027, second estimate)",
+        "source": "Economy Facts"
+      },
+      "2027-08-26T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      }
+    },
     "partial": false,
     "rows": [
       [
@@ -759,20 +2776,242 @@
     "source": "Economy Facts"
   },
   "2027/09": {
-    "checked": "2026-12-24T02:36:14.834261+00:00",
+    "checked": "2026-12-24T02:38:58.130596+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
+      "2027-09-02T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2027-09-03T12:30|Employment Situation": {
         "measure": "Nonfarm payroll change"
+      },
+      "2027-09-03T12:30|Unemployment Rate": {
+        "measure": "Unemployment rate"
+      },
+      "2027-09-08T12:30|Trade Balance": {
+        "measure": "Goods and services"
+      },
+      "2027-09-09T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-09-10T12:30|Core PPI": {
+        "measure": "Monthly change"
       },
       "2027-09-10T12:30|Producer Price Index": {
         "measure": "Final demand \u00b7 monthly change"
       },
+      "2027-09-14T12:30|CPI Year over Year": {
+        "measure": "Annual change"
+      },
       "2027-09-14T12:30|Consumer Price Index": {
         "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-09-14T12:30|Core CPI": {
+        "measure": "Monthly change"
+      },
+      "2027-09-16T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-09-16T12:30|Retail Sales": {
+        "measure": "Monthly change"
+      },
+      "2027-09-16T12:30|Retail Sales Ex Autos": {
+        "measure": "Monthly change"
+      },
+      "2027-09-16T13:15|Capacity Utilization": {
+        "measure": "Utilization"
+      },
+      "2027-09-16T13:15|Industrial Production": {
+        "measure": "Monthly change"
+      },
+      "2027-09-21T12:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2027-09-21T12:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2027-09-23T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-09-30T12:30|Core PCE Price Index": {
+        "measure": "Monthly change"
+      },
+      "2027-09-30T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-09-30T12:30|Personal Income": {
+        "measure": "Monthly change"
+      },
+      "2027-09-30T12:30|Personal Spending": {
+        "measure": "Monthly change"
+      },
+      "2027-09-30T12:30|Real GDP": {
+        "measure": "Annualized q/q"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2027-09-01T14:00|Construction Spending (July 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-02T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-09-02T14:00|Manufacturers' Shipments, Inventories and Orders (July 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-03T12:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-09-07T14:00|Quarterly Financial Report: Manufacturing, Mining, Wholesale Trade, and Selected Service Industries (Q2 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-07T14:00|Quarterly Financial Report: Retail Trade (Q2 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-08T12:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-08T19:00|Consumer Credit (G.19, July 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-09T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-09-09T14:00|Quarterly Services Survey (Q2 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-10T12:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-09-10T14:00|Monthly Wholesale Trade (July 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-14T12:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-09-14T12:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-09-16T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-09-16T12:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-16T12:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-16T13:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-16T13:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-16T14:00|Manufacturing and Trade Inventories and Sales (July 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-21T12:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-21T12:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-22T12:30|U.S. International Transactions and Investment Position, 2nd Quarter 2027": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-23T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-09-24T14:00|New Residential Sales (August 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-24T14:00|Preliminary U.S. Imports for Consumption of Steel Products (August 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-27T12:30|Advance Report on Durable Goods (August 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-30T12:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-30T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-09-30T12:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-30T12:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-30T12:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q2 2027, third estimate)",
+        "source": "Economy Facts"
+      }
+    },
     "partial": false,
     "rows": [
       [
@@ -827,23 +3066,217 @@
     "source": "Economy Facts"
   },
   "2027/10": {
-    "checked": "2026-12-24T02:36:14.834261+00:00",
+    "checked": "2026-12-24T02:38:58.130596+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-10-05T14:00|Job Openings and Labor Turnover Survey": {
         "measure": "Job openings"
       },
+      "2027-10-06T12:30|Trade Balance": {
+        "measure": "Goods and services"
+      },
+      "2027-10-07T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2027-10-08T12:30|Employment Situation": {
         "measure": "Nonfarm payroll change"
+      },
+      "2027-10-08T12:30|Unemployment Rate": {
+        "measure": "Unemployment rate"
+      },
+      "2027-10-14T12:30|CPI Year over Year": {
+        "measure": "Annual change"
       },
       "2027-10-14T12:30|Consumer Price Index": {
         "measure": "CPI \u00b7 monthly change"
       },
+      "2027-10-14T12:30|Core CPI": {
+        "measure": "Monthly change"
+      },
+      "2027-10-14T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-10-15T12:30|Core PPI": {
+        "measure": "Monthly change"
+      },
       "2027-10-15T12:30|Producer Price Index": {
         "measure": "Final demand \u00b7 monthly change"
+      },
+      "2027-10-15T12:30|Retail Sales": {
+        "measure": "Monthly change"
+      },
+      "2027-10-15T12:30|Retail Sales Ex Autos": {
+        "measure": "Monthly change"
+      },
+      "2027-10-18T13:15|Capacity Utilization": {
+        "measure": "Utilization"
+      },
+      "2027-10-18T13:15|Industrial Production": {
+        "measure": "Monthly change"
+      },
+      "2027-10-19T12:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2027-10-19T12:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2027-10-21T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-10-28T12:30|Core PCE Price Index": {
+        "measure": "Monthly change"
+      },
+      "2027-10-28T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-10-28T12:30|Personal Income": {
+        "measure": "Monthly change"
+      },
+      "2027-10-28T12:30|Personal Spending": {
+        "measure": "Monthly change"
+      },
+      "2027-10-28T12:30|Real GDP": {
+        "measure": "Annualized q/q"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2027-10-01T14:00|Construction Spending (August 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-04T14:00|Manufacturers' Shipments, Inventories and Orders (August 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-06T12:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-07T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-10-07T14:00|Monthly Wholesale Trade (August 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-07T19:00|Consumer Credit (G.19, August 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-08T12:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-10-14T12:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-10-14T12:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-10-14T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-10-15T12:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-10-15T12:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-15T12:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-15T14:00|Manufacturing and Trade Inventories and Sales (August 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-18T13:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-18T13:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-19T12:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-19T12:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-21T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-10-26T14:00|New Residential Sales (September 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-26T14:00|Preliminary U.S. Imports for Consumption of Steel Products (September 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-27T12:30|Advance Report on Durable Goods (September 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-28T12:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-28T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-10-28T12:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-28T12:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-28T12:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q3 2027, first estimate)",
+        "source": "Economy Facts"
+      }
+    },
     "partial": false,
     "rows": [
       [
@@ -890,23 +3323,222 @@
     "source": "Economy Facts"
   },
   "2027/11": {
-    "checked": "2026-12-24T02:36:14.834261+00:00",
+    "checked": "2026-12-24T02:38:58.130596+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-11-02T14:00|Job Openings and Labor Turnover Survey": {
         "measure": "Job openings"
       },
+      "2027-11-04T12:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-11-04T12:30|Trade Balance": {
+        "measure": "Goods and services"
+      },
       "2027-11-05T12:30|Employment Situation": {
         "measure": "Nonfarm payroll change"
+      },
+      "2027-11-05T12:30|Unemployment Rate": {
+        "measure": "Unemployment rate"
+      },
+      "2027-11-10T13:30|CPI Year over Year": {
+        "measure": "Annual change"
       },
       "2027-11-10T13:30|Consumer Price Index": {
         "measure": "CPI \u00b7 monthly change"
       },
+      "2027-11-10T13:30|Core CPI": {
+        "measure": "Monthly change"
+      },
+      "2027-11-10T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-11-12T13:30|Core PPI": {
+        "measure": "Monthly change"
+      },
       "2027-11-12T13:30|Producer Price Index": {
         "measure": "Final demand \u00b7 monthly change"
+      },
+      "2027-11-16T13:30|Retail Sales": {
+        "measure": "Monthly change"
+      },
+      "2027-11-16T13:30|Retail Sales Ex Autos": {
+        "measure": "Monthly change"
+      },
+      "2027-11-17T13:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2027-11-17T13:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2027-11-17T14:15|Capacity Utilization": {
+        "measure": "Utilization"
+      },
+      "2027-11-17T14:15|Industrial Production": {
+        "measure": "Monthly change"
+      },
+      "2027-11-18T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-11-24T13:30|Core PCE Price Index": {
+        "measure": "Monthly change"
+      },
+      "2027-11-24T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-11-24T13:30|Personal Income": {
+        "measure": "Monthly change"
+      },
+      "2027-11-24T13:30|Personal Spending": {
+        "measure": "Monthly change"
+      },
+      "2027-11-24T13:30|Real GDP": {
+        "measure": "Annualized q/q"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2027-11-01T14:00|Construction Spending (September 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-02T14:00|Housing Vacancies and Homeownership (Q3 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-03T14:00|Manufacturers' Shipments, Inventories and Orders (September 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-04T12:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-11-04T12:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-05T12:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-11-05T19:00|Consumer Credit (G.19, September 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-08T15:00|Monthly Wholesale Trade (September 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-10T13:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-11-10T13:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-11-10T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-11-12T13:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-11-16T13:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-16T13:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-16T15:00|Manufacturing and Trade Inventories and Sales (September 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-17T13:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-17T13:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-17T14:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-17T14:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-18T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-11-24T13:30|Advance Report on Durable Goods (October 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-24T13:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-24T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-11-24T13:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-24T13:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-24T13:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q3 2027, second estimate)",
+        "source": "Economy Facts"
+      },
+      "2027-11-24T15:00|New Residential Sales (October 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-24T15:00|Preliminary U.S. Imports for Consumption of Steel Products (October 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      }
+    },
     "partial": false,
     "rows": [
       [
@@ -957,23 +3589,245 @@
     "source": "Economy Facts"
   },
   "2027/12": {
-    "checked": "2026-12-24T02:36:14.834261+00:00",
+    "checked": "2026-12-24T02:38:58.130596+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-12-01T15:00|Job Openings and Labor Turnover Survey": {
         "measure": "Job openings"
       },
+      "2027-12-02T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
       "2027-12-03T13:30|Employment Situation": {
         "measure": "Nonfarm payroll change"
+      },
+      "2027-12-03T13:30|Unemployment Rate": {
+        "measure": "Unemployment rate"
+      },
+      "2027-12-07T13:30|Trade Balance": {
+        "measure": "Goods and services"
+      },
+      "2027-12-09T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-12-10T13:30|CPI Year over Year": {
+        "measure": "Annual change"
       },
       "2027-12-10T13:30|Consumer Price Index": {
         "measure": "CPI \u00b7 monthly change"
       },
+      "2027-12-10T13:30|Core CPI": {
+        "measure": "Monthly change"
+      },
+      "2027-12-15T13:30|Core PPI": {
+        "measure": "Monthly change"
+      },
       "2027-12-15T13:30|Producer Price Index": {
         "measure": "Final demand \u00b7 monthly change"
+      },
+      "2027-12-15T13:30|Retail Sales": {
+        "measure": "Monthly change"
+      },
+      "2027-12-15T13:30|Retail Sales Ex Autos": {
+        "measure": "Monthly change"
+      },
+      "2027-12-16T13:30|Building Permits": {
+        "measure": "Annual rate"
+      },
+      "2027-12-16T13:30|Housing Starts": {
+        "measure": "Annual rate"
+      },
+      "2027-12-16T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-12-16T14:15|Capacity Utilization": {
+        "measure": "Utilization"
+      },
+      "2027-12-16T14:15|Industrial Production": {
+        "measure": "Monthly change"
+      },
+      "2027-12-22T13:30|Core PCE Price Index": {
+        "measure": "Monthly change"
+      },
+      "2027-12-22T13:30|Personal Income": {
+        "measure": "Monthly change"
+      },
+      "2027-12-22T13:30|Personal Spending": {
+        "measure": "Monthly change"
+      },
+      "2027-12-22T13:30|Real GDP": {
+        "measure": "Annualized q/q"
+      },
+      "2027-12-23T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
+      },
+      "2027-12-30T13:30|Initial Jobless Claims": {
+        "measure": "Weekly claims"
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
+    "macro": {
+      "2027-12-01T15:00|Construction Spending (October 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-02T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-12-02T15:00|Manufacturers' Shipments, Inventories and Orders (October 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-03T13:30|Unemployment Rate": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-12-06T15:00|Quarterly Financial Report: Manufacturing, Mining, Wholesale Trade, and Selected Service Industries (Q3 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-06T15:00|Quarterly Financial Report: Retail Trade (Q3 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-07T13:30|Trade Balance": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-07T20:00|Consumer Credit (G.19, October 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-08T15:00|Monthly Wholesale Trade (October 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-09T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-12-09T15:00|Quarterly Services Survey (Q3 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-10T13:30|CPI Year over Year": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-12-10T13:30|Core CPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-12-15T13:30|Core PPI": {
+        "impact": "high",
+        "note": "",
+        "source": "BLS via Economy Facts"
+      },
+      "2027-12-15T13:30|Retail Sales": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-15T13:30|Retail Sales Ex Autos": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-15T15:00|Manufacturing and Trade Inventories and Sales (October 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-16T13:30|Building Permits": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-16T13:30|Housing Starts": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-16T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-12-16T14:15|Capacity Utilization": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-16T14:15|Industrial Production": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-17T13:30|U.S. International Transactions and Investment Position, 3rd Quarter 2027": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-22T13:30|Advance Report on Durable Goods (November 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-22T13:30|Core PCE Price Index": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-22T13:30|Personal Income": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-22T13:30|Personal Spending": {
+        "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-22T13:30|Real GDP": {
+        "impact": "high",
+        "note": "GDP report (Q3 2027, third estimate)",
+        "source": "Economy Facts"
+      },
+      "2027-12-22T15:00|New Residential Sales (November 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-23T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      },
+      "2027-12-23T15:00|Preliminary U.S. Imports for Consumption of Steel Products (November 2027)": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-30T13:30|Initial Jobless Claims": {
+        "impact": "high",
+        "note": "Estimated date",
+        "source": "Economy Facts"
+      }
+    },
     "partial": false,
     "rows": [
       [
