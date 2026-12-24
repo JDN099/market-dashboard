@@ -47,3 +47,12 @@ class SharedBudgetTests(unittest.TestCase):
         self.state["credits"] = [self.now - 120] * 800
         self.assertTrue(self.worker().get_quote("SPY")["stale"])
         self.assertEqual(len(self.provider.quote_calls), 1)
+
+    def test_chart_dates(self):
+        from services.market_data import chart_window
+        points = [{"time": day + "T15:00:00+00:00"} for day in (
+            "2025-01-01", "2025-03-31", "2026-02-27", "2026-02-28", "2026-03-31")]
+        self.assertEqual(chart_window(points, "1d"), points[-1:])
+        self.assertEqual(chart_window(points, "1mo"), points[-2:])
+        self.assertEqual(chart_window(points, "3mo"), points[-3:])
+        self.assertEqual(chart_window(points, "1y"), points[1:])

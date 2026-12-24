@@ -1,5 +1,7 @@
 """Cached Twelve Data market-data service used by Flask routes."""
 
+import calendar
+from datetime import date
 import os
 import threading
 
@@ -369,6 +371,23 @@ def error_state(message):
     return "unavailable"
 
 
+def chart_window(points, period):
+    """Use session dates for intraday bars and calendar months for daily bars."""
+    if not points:
+        return []
+    days = [date.fromisoformat(point["time"][:10]) for point in points]
+    end = days[-1]
+    if period in ("1d", "5d"):
+        count = 1 if period == "1d" else 5
+        start = sorted(set(days))[-count:][0]
+    else:
+        months = {"1mo": 1, "3mo": 3, "1y": 12}[period]
+        year, month = divmod(end.year * 12 + end.month - 1 - months, 12)
+        month += 1
+        start = date(year, month, min(end.day, calendar.monthrange(year, month)[1]))
+    return [point for point, day in zip(points, days) if day >= start]
+
+
 class SharedMarketDataService(MarketDataService):
     """Keep a local read cache; merge misses against the latest Neon snapshot."""
 
@@ -464,12 +483,10 @@ class SharedMarketDataService(MarketDataService):
 
     def _get_histories(self, symbols, period, interval):
         history_request_options(period, interval)
-        if interval != "1d":
-            return self._batch(symbols, (period, interval))
         # One daily series supplies every daily range, including search previews.
-        histories, errors = self._batch(symbols, ("1y", "1d"))
-        count = history_request_options(period, interval)[1]
-        return {sym: points[-count:] for sym, points in histories.items()}, errors
+        source = "1y" if interval == "1d" else period
+        histories, errors = self._batch(symbols, (source, interval))
+        return {sym: chart_window(points, period) for sym, points in histories.items()}, errors
 
     def get_history_state(self, symbol, period="1mo", interval="1d"):
         return super().get_history_state(symbol, "1y" if interval == "1d" else period, interval)

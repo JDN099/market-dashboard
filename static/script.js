@@ -584,7 +584,8 @@ async function loadDashboardQuotes(savedSymbolsPromise, retry = true) {
                 const data = await fetchQuoteBatches(extras);
                 DashboardShell.renderMarketFlow(document.getElementById('flow-items'),
                     MARKET_FLOW_SYMBOLS, {...quotes, ...data.quotes}, {...errors, ...data.errors});
-                if (retryFlow && Object.values(data.errors).some(msg => /rate limit/i.test(msg))) {
+                if (retryFlow && (Object.values(data.errors).some(msg => /rate limit/i.test(msg))
+                        || Object.values(data.quotes).some(quote => quote.stale))) {
                     window.setTimeout(() => loadExtras(false).catch(() => {}), 62000);
                 }
             };
