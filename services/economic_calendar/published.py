@@ -42,12 +42,15 @@ def read(data, start, end, countries, importances, now):
             if start <= dt.date() <= end and "US" in countries and impact in importances:
                 fed = entry.get("source") == "FRED" and name in titles
                 facts = entry.get("source") == "Economy Facts" and (not titles or name in titles)
+                metrics = entry.get("figures", {}).get(value + "|" + name, {})
+                detail = " · ".join(filter(None, [metrics.get("measure"), metrics.get("period")]))
                 events.append(CalendarEvent(
                     id=f"bls-list-{value}-{i}", name=name, provider="bls", scheduled_at=dt,
                     importance=impact, country="US", currency="USD",
                     source="BLS via FRED" if fed else ("BLS via Economy Facts" if facts else BLS_SOURCE),
                     source_url="https://fred.stlouisfed.org/releases/calendar" if fed else ("https://economyfacts.us/calendar" if facts else BLS_SCHEDULE_URL),
-                    reporting_period=None, actual=None, forecast=None, previous=None,
+                    reporting_period=detail or None, actual=metrics.get("actual") if dt <= now else None,
+                    forecast=metrics.get("forecast"), previous=metrics.get("previous"),
                 ))
         day = (day + timedelta(days=32)).replace(day=1)
     stale = partial or now - checked > timedelta(hours=36)
