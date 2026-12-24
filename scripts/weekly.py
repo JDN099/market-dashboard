@@ -70,12 +70,14 @@ def claims(day, week, download):
             if "weekly claims" not in item.findtext("title", "").lower():
                 continue
             published = parsedate_to_datetime(item.findtext("pubDate", ""))
-            print("Calendar RSS claims", published.date())
             if published.date() == day:
                 return parse_claims(re.sub("<[^>]*>", " ", unescape(item.findtext("description", ""))), week)
     except (ET.ParseError, OSError, ValueError, TypeError):
         pass
-    from pypdf import PdfReader
+    try:
+        from pypdf import PdfReader
+    except ImportError as exc:
+        raise ValueError("PDF reader unavailable") from exc
     for url in ("https://www.dol.gov/ui/data.pdf", day.strftime("https://oui.doleta.gov/press/%Y/%m%d%y.pdf")):
         try:
             response = subprocess.run(["curl", "--fail", "--silent", "--show-error", "--max-time", "15",
@@ -84,7 +86,6 @@ def claims(day, week, download):
                 print("Calendar report unavailable", url, response.stderr[:80])
                 continue
             page = " ".join(PdfReader(io.BytesIO(response.stdout)).pages[0].extract_text().split())
-            print("Calendar report", page[:240])
             if re.search(day.strftime("%B ") + r"0?" + str(day.day) + day.strftime(", %Y"), page, re.I):
                 return parse_claims(page, week)
         except Exception as exc:

@@ -3,7 +3,6 @@ import re
 from html import unescape
 
 BEA = "https://www.bea.gov/news/current-releases"
-DOL = "https://www.dol.gov/newsroom/releases/ETA"
 
 
 def plain(html):
@@ -17,21 +16,12 @@ def update(data, now, download):
         for ref, info in m.get("macro", {}).items():
             stamp, name = ref.split("|", 1)
             dt = datetime.fromisoformat(stamp).replace(tzinfo=timezone.utc)
-            if name not in ("Core PCE Price Index", "Personal Income", "Personal Spending", "Real GDP", "Initial Jobless Claims"):
+            if name not in ("Core PCE Price Index", "Personal Income", "Personal Spending", "Real GDP"):
                 continue
             if dt <= now and (now - dt).days < 10:
                 metrics = m.setdefault("figures", {}).setdefault(ref, {})
                 if not metrics.get("actual"):
                     pending[name] = (dt.strftime("%B %d, %Y").replace(" 0", " "), metrics)
-    if "Initial Jobless Claims" in pending:
-        day, metrics = pending.pop("Initial Jobless Claims")
-        try:
-            body = plain(download(DOL))
-            match = re.search(re.escape(day) + r" Unemployment Insurance Weekly Claims Report .{0,160}?initial claims was ([\d,]+)", body, re.I)
-            if match:
-                metrics.update(actual=f"{int(match[1].replace(',', '')) / 1000:g}K", origin="DOL")
-        except (OSError, ValueError) as exc:
-            print("Calendar DOL unavailable", str(exc)[:90])
     if not pending:
         return
     try:

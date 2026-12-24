@@ -26,7 +26,7 @@ jobs:
             git fetch origin calendar-data
             git show FETCH_HEAD:calendar.json > calendar.json
           fi
-          python -m pip install --disable-pip-version-check pypdf
+          python -m pip install --disable-pip-version-check pypdf==7.4.2 || echo "::warning::PDF fallback unavailable, continuing with RSS and FRED"
           python scripts/publish_bls.py
       - name: Publish only the validated calendar
         run: |
