@@ -26,7 +26,7 @@ def main():
     now = datetime.now(timezone.utc)
     current = now.strftime("%Y/%m")
     start = (now.date().replace(day=1) - timedelta(days=1)).strftime("%Y/%m")
-    result = {k: v for k, v in old.items() if k >= start}
+    result = {k: dict(v, figures=dict(v.get("figures", {}))) for k, v in old.items() if k >= start}
     backup = json.loads(Path(__file__).with_name("bls_2027.json").read_text())
     for key, rows in backup["months"].items():
         if key >= start:
