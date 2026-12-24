@@ -1,0 +1,37 @@
+name: Refresh sentiment
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 9-17 * * 1-5'
+      timezone: America/New_York
+    - cron: '19 19,22 * * 1-5'
+      timezone: America/New_York
+  push:
+    branches: [main]
+    paths: ['scripts/sentiment.py', 'scripts/earnings_sources.py', '.github/workflows/sentiment.yml']
+permissions:
+  contents: write
+concurrency: marketv-sentiment
+jobs:
+  sentiment:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh and publish sentiment
+        run: |
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/sentiment-data; then
+            git fetch origin sentiment-data
+            git show FETCH_HEAD:sentiment.json > sentiment.json
+            parent=(-p FETCH_HEAD)
+          fi
+          python3 scripts/sentiment.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          data=$(git hash-object -w sentiment.json)
+          config=$(git hash-object -w vercel.json)
+          tree=$(printf '100644 blob %s\tsentiment.json\n100644 blob %s\tvercel.json\n' "$data" "$config" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh US sentiment calendar')
+          git push origin "$commit:refs/heads/sentiment-data"
