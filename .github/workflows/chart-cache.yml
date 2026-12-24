@@ -1,0 +1,55 @@
+name: Refresh default chart cache
+on:
+  schedule:
+    - cron: "17 3,11,19 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/chart-cache.yml]
+permissions: {}
+concurrency: chart-cache
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check daily, hourly and intraday data through the shared credit budget
+        run: |
+          python3 - <<'PY'
+          import json
+          import time
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+
+          symbols = "SPY,QQQ,IWM,DIA,GLD,USO"
+          pending = [
+              "?symbol=SPY&period=1mo&interval=1d",
+              "?symbol=SPY&period=5d&interval=1h",
+              "/batch?symbols=" + symbols,
+          ]
+          for attempt in range(3):
+              if attempt:
+                  time.sleep(65)
+              for path in pending.copy():
+                  req = Request("https://marketv.vercel.app/api/history" + path,
+                                headers={"User-Agent": "MarketV-CacheBot", "Sec-GPC": "1"})
+                  try:
+                      with urlopen(req, timeout=15) as response:
+                          data = json.load(response)
+                      if path.startswith("/batch"):
+                          if not all(data.get("histories", {}).get(s) for s in symbols.split(",")):
+                              print("Incomplete batch, retrying missing symbols")
+                              continue
+                      elif not data.get("points"):
+                          continue
+                      print("Chart available", path)
+                      pending.remove(path)
+                  except HTTPError as exc:
+                      print(path, exc.code)
+                  except (OSError, ValueError) as exc:
+                      print(path, type(exc).__name__)
+              if not pending:
+                  break
+          if pending:
+              raise SystemExit("Unavailable after retries: " + str(pending))
+          PY
