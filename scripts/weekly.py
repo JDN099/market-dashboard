@@ -57,7 +57,7 @@ def parse_claims(text, week):
     return f"{count/1000:g}K", "DOL"
 
 
-def claims(day, week, download):
+def claims(day, week, download, pdf=True):
     import io
     import re
     import subprocess
@@ -75,6 +75,8 @@ def claims(day, week, download):
     except (ET.ParseError, OSError, ValueError, TypeError):
         pass
     try:
+        if not pdf:
+            raise ValueError("Waiting for claims RSS")
         from pypdf import PdfReader
     except ImportError as exc:
         raise ValueError("PDF reader unavailable") from exc

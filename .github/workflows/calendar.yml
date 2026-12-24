@@ -2,11 +2,17 @@ name: Refresh BLS calendar
 on:
   schedule:
     - cron: '30 10 * * *'
+    - cron: '31,36 8,10 * * 1-5'
+      timezone: America/New_York
+    - cron: '1,6 10,14 * * 1-5'
+      timezone: America/New_York
+    - cron: '16,21 9 * * 1-5'
+      timezone: America/New_York
     - cron: '17 13-21 * * 1-5'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/calendar.yml', 'scripts/publish_bls.py', 'scripts/official_figures.py', 'scripts/weekly.py', 'scripts/macro.py', 'scripts/figures.py', 'scripts/fed_calendar.py', 'scripts/economy_facts.py', 'scripts/bls_*.json']
+    paths: ['.github/workflows/calendar.yml', 'scripts/publish_bls.py', 'scripts/official_figures.py', 'scripts/release_window.py', 'scripts/weekly.py', 'scripts/macro.py', 'scripts/figures.py', 'scripts/fed_calendar.py', 'scripts/economy_facts.py', 'scripts/bls_*.json']
 permissions:
   contents: write
 concurrency: marketv-bls
@@ -26,6 +32,12 @@ jobs:
             git fetch origin calendar-data
             git show FETCH_HEAD:calendar.json > calendar.json
           fi
+          case "${{ github.event.schedule }}" in
+            31,*|1,*|16,*)
+              python -m scripts.release_window
+              exit 0
+              ;;
+          esac
           python -m pip install --disable-pip-version-check pypdf==7.4.2 || echo "::warning::PDF fallback unavailable, continuing with RSS and FRED"
           python scripts/publish_bls.py
       - name: Publish only the validated calendar
@@ -35,6 +47,10 @@ jobs:
           blob=$(git hash-object -w calendar.json)
           config=$(git hash-object -w vercel.json)
           tree=$(printf '100644 blob %s\tcalendar.json\n100644 blob %s\tvercel.json\n' "$blob" "$config" | git mktree)
+          if git rev-parse --verify FETCH_HEAD^{tree} >/dev/null 2>&1 && [ "$tree" = "$(git rev-parse FETCH_HEAD^{tree})" ]; then
+            echo 'No changes to publish'
+            exit 0
+          fi
           parent=()
           if git rev-parse --verify FETCH_HEAD:calendar.json >/dev/null 2>/dev/null; then parent=(-p FETCH_HEAD); fi
           commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh BLS release schedule')

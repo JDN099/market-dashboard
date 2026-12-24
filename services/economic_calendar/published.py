@@ -1,5 +1,7 @@
 """Read the Actions snapshot without requiring database credentials."""
 import json
+from dataclasses import replace
+from scripts.release_window import collect, SOURCES
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from time import time
@@ -12,9 +14,10 @@ from .service import CalendarService
 URL = "https://raw.githubusercontent.com/JDN099/market-dashboard/calendar-data/calendar.json"
 
 
-@lru_cache(maxsize=1)
-def download(interval):
-    with urlopen(URL, timeout=4) as response:
+@lru_cache(maxsize=4)
+def download(interval, fast=False):
+    url = f"{URL}?window={interval}" if fast else URL
+    with urlopen(url, timeout=3) as response:
         return json.loads(response.read(500000))
 
 
@@ -47,8 +50,8 @@ def read(data, start, end, countries, importances, now):
                 events.append(CalendarEvent(
                     id=f"bls-list-{value}-{i}", name=name, provider="bls", scheduled_at=dt,
                     importance=impact, country="US", currency="USD",
-                    source="BLS via FRED" if fed else ("BLS via Economy Facts" if facts else BLS_SOURCE),
-                    source_url="https://fred.stlouisfed.org/releases/calendar" if fed else ("https://economyfacts.us/calendar" if facts else BLS_SCHEDULE_URL),
+                    source=metrics.get("origin") or ("BLS via FRED" if fed else ("BLS via Economy Facts" if facts else BLS_SOURCE)),
+                    source_url=SOURCES.get(metrics.get("origin")) or ("https://fred.stlouisfed.org/releases/calendar" if fed else ("https://economyfacts.us/calendar" if facts else BLS_SCHEDULE_URL)),
                     reporting_period=detail or None, actual=metrics.get("actual") if dt <= now else None,
                     forecast=metrics.get("forecast"), previous=metrics.get("previous"),
                 ))
@@ -86,7 +89,27 @@ def read(data, start, end, countries, importances, now):
 class PublishedCalendar(CalendarService):
     def get_events(self, start_date, end_date, countries, importances):
         try:
-            return read(download(int(time() // 900)), start_date, end_date,
-                        countries, importances, self.now())
+            now = self.now()
+            snapshot = download(int(time() // 900))
+            result = read(snapshot, start_date, end_date, countries, importances, now)
         except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError):
             return super().get_events(start_date, end_date, countries, importances)
+        pending = [(e.scheduled_at, e.name) for e in result.events
+                   if e.actual is None and e.scheduled_at <= now < e.scheduled_at + timedelta(hours=1)]
+        if not pending:
+            return result
+        # During release windows, also pick up the latest scheduled publication.
+        try:
+            recent = download(int(time() // 60), fast=True)
+            result = read(recent, start_date, end_date, countries, importances, now)
+        except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError):
+            pass
+        updates = collect([(e.scheduled_at, e.name) for e in result.events if e.actual is None], now)
+        events = []
+        for event in result.events:
+            pair = updates.get((event.scheduled_at, event.name))
+            if pair:
+                value, source = pair
+                event = replace(event, actual=value, source=source, source_url=SOURCES[source])
+            events.append(event)
+        return replace(result, events=events)

@@ -16,18 +16,31 @@ document.addEventListener('DOMContentLoaded', function () {
         selectedDate.textContent = EconomicCalendarUi.formatSelectedDate(dateInput.value);
     }
 
-    async function loadEvents() {
+    let times = [];
+    let lastCheck = 0;
+    let busy = false;
+    let today = EconomicCalendarUi.localDateIso();
+    const known = new Map();
+
+    async function loadEvents(background = false) {
+        const silent = background === true;
+        lastCheck = Date.now();
+        busy = true;
         const currentRequestId = ++requestId;
         updateDateContext();
-        status.textContent = 'Loading data';
-        staleWarning.hidden = true;
-        EconomicCalendarUi.renderState(eventList, 'Loading economic events…', 'loading');
+        if (!silent) {
+            times = [];
+            status.textContent = 'Loading data';
+            staleWarning.hidden = true;
+            EconomicCalendarUi.renderState(eventList, 'Loading economic events…', 'loading');
+        }
         const selectedImportances = importanceInputs.filter((input) => {
             return input.checked;
         }).map((input) => {
             return input.value;
         });
         if (selectedImportances.length === 0) {
+            busy = false;
             status.textContent = 'No impacts selected';
             EconomicCalendarUi.renderState(
                 eventList,
@@ -44,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         try {
-            const response = await fetch(`/api/economic-calendar?${parameters}`);
+            const response = await fetch(`/api/economic-calendar?${parameters}`, {cache: "no-store", signal: AbortSignal.timeout(18000)});
             const data = await response.json();
             if (currentRequestId !== requestId) {
                 return;
@@ -55,6 +68,15 @@ document.addEventListener('DOMContentLoaded', function () {
             const events = Array.isArray(data.events)
                 ? EconomicCalendarUi.filterEventsByLocalDate(data.events, dateInput.value)
                 : [];
+            for (const event of events) {
+                const key = JSON.stringify([event.scheduled_at, event.name]);
+                if (event.actual != null) {
+                    known.set(key, {actual: event.actual, source: event.source, source_url: event.source_url});
+                } else if (known.has(key)) {
+                    Object.assign(event, known.get(key));
+                }
+            }
+            times = events.filter(e => e.actual == null).map(e => Date.parse(e.scheduled_at));
             if (events.length === 0) {
                 EconomicCalendarUi.renderState(
                     eventList,
@@ -67,6 +89,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const meta = data.meta || {};
             status.textContent = meta.stale ? 'Stale data' : 'Official source';
             lastUpdated.textContent = EconomicCalendarUi.formatLastUpdated(meta.last_updated);
+            staleWarning.hidden = !meta.stale;
             if (meta.stale) {
                 staleWarning.textContent = meta.warning || 'Showing stored events because the official source is temporarily unavailable.';
                 staleWarning.hidden = false;
@@ -75,9 +98,15 @@ document.addEventListener('DOMContentLoaded', function () {
             if (currentRequestId !== requestId) {
                 return;
             }
+            if (silent) {
+                status.textContent = 'Refresh delayed';
+                return;
+            }
             EconomicCalendarUi.renderState(eventList, error.message, 'unavailable');
             status.textContent = 'Unavailable';
             lastUpdated.textContent = 'Update unavailable';
+        } finally {
+            if (currentRequestId === requestId) busy = false;
         }
     }
 
@@ -107,6 +136,23 @@ document.addEventListener('DOMContentLoaded', function () {
         input.addEventListener('change', loadEvents);
     }
 
+    function checkSchedule() {
+        if (document.hidden || busy || !dateInput.value) return;
+        const next = EconomicCalendarUi.localDateIso();
+        const rollover = today !== next && dateInput.value === today;
+        today = next;
+        if (rollover) {
+            selectDate(next);
+            return;
+        }
+        const now = Date.now();
+        const ages = times.map(t => now - t).filter(age => age >= 0);
+        const age = Math.min(...ages);
+        const interval = age < 10 * 60000 ? 30000 : age < 60 * 60000 ? 120000 : 900000;
+        if (now - lastCheck >= interval) loadEvents(true);
+    }
+    window.setInterval(checkSchedule, 5000);
+    document.addEventListener('visibilitychange', checkSchedule);
     DashboardShell.init();
     loadEvents();
 });
