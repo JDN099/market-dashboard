@@ -27,6 +27,7 @@ jobs:
             git show FETCH_HEAD:earnings.json > earnings.json
             parent=(-p FETCH_HEAD)
           fi
+          python3 scripts/earnings_sources.py
           python3 scripts/earnings.py
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

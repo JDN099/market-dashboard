@@ -47,7 +47,7 @@ def parse(payload, future=False):
 def fetch(day, future):
     url = "https://api.nasdaq.com/api/calendar/earnings?date=" + day
     req = Request(url, headers={"User-Agent": "MarketV/1.0 (+https://github.com/JDN099/market-dashboard)", "Accept": "application/json"})
-    with urlopen(req, timeout=9) as response:
+    with urlopen(req, timeout=5) as response:
         payload = json.loads(response.read(4000000))
     return parse(payload, future)
 
