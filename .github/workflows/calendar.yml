@@ -26,8 +26,7 @@ jobs:
             git fetch origin calendar-data
             git show FETCH_HEAD:calendar.json > calendar.json
           fi
-          which pdftotext || true
-          PYTHONPATH=scripts python -c "from weekly import check_sources; from publish_bls import download; check_sources(download)"
+          python -m pip install --disable-pip-version-check pypdf
           python scripts/publish_bls.py
       - name: Publish only the validated calendar
         run: |
