@@ -54,3 +54,57 @@ def update(data, now, download):
                         metrics.update(actual=match[2]+"%", previous=match[1]+"%", origin="BEA")
     except (OSError, ValueError) as exc:
         print("Calendar BEA unavailable", str(exc)[:90])
+
+
+def fred_values(data, now, download):
+    """Use dated observations only, keeping the first value we see for a release."""
+    import csv
+    from datetime import datetime, timedelta, timezone
+    for name, series in [("Initial Jobless Claims", "ICSA"), ("New Home Sales", "HSN1F"),
+                         ("Durable Goods Orders", "DGORDER"), ("Core Durable Goods Orders", "ADXTNO")]:
+        pending = []
+        for m in data.values():
+            for ref, info in m.get("macro", {}).items():
+                stamp, title = ref.split("|", 1)
+                if title != name:
+                    continue
+                dt = datetime.fromisoformat(stamp).replace(tzinfo=timezone.utc)
+                if not dt <= now < dt + timedelta(days=14):
+                    continue
+                metrics = m.setdefault("figures", {}).setdefault(ref, {})
+                if not metrics.get("actual"):
+                    pending.append((dt.date(), metrics, info))
+        if not pending:
+            continue
+        try:
+            csv_data = download("https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + series)
+            values = {r["observation_date"]: float(r[series]) for r in csv.DictReader(csv_data.splitlines())
+                      if r[series] not in ("", ".")}
+            print("Calendar FRED", series, max(values))
+            for day, metrics, info in pending:
+                if series == "ICSA":
+                    obs = day - timedelta(days=(day.weekday() - 5) % 7)
+                    prev = obs - timedelta(days=7)
+                    unit = "K"
+                    factor = 1000
+                else:
+                    obs = (day.replace(day=1) - timedelta(days=1)).replace(day=1)
+                    prev = (obs - timedelta(days=1)).replace(day=1)
+                    unit = "K"
+                    factor = 1
+                if obs.isoformat() not in values:
+                    continue
+                current = values[obs.isoformat()]
+                previous = values.get(prev.isoformat())
+                if series in ("DGORDER", "ADXTNO"):
+                    if not previous:
+                        continue
+                    metrics["actual"] = f"{100*(current/previous-1):.1f}%"
+                    metrics["measure"] = "Monthly change"
+                else:
+                    metrics["actual"] = f"{current/factor:g}{unit}"
+                    if previous is not None:
+                        metrics.setdefault("previous", f"{previous/factor:g}{unit}")
+                metrics["origin"] = "FRED"
+        except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
+            print("Calendar FRED unavailable", series, str(exc)[:100])

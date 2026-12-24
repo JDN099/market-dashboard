@@ -70,6 +70,15 @@ def add_macro(data, old, events, weekly, now):
             if kind == "gdp":
                 note = e["title"]
             add(stamp, name, "Economy Facts", "high" if e["importance"] == "headline" else "medium", note)
+    # Announced meeting dates, tentative until confirmed by the Fed.
+    # https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+    from zoneinfo import ZoneInfo
+    for month, day in [(1,27), (3,17), (4,28), (6,9), (7,28), (9,15), (10,27), (11,17)]:
+        key = f"2027/{month:02d}"
+        if not any(ref.endswith("|FOMC Rate Decision") for ref in extra.get(key, {})):
+            meeting = datetime(2027, month, day, 14, tzinfo=ZoneInfo("America/New_York"))
+            add(meeting.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M"),
+                "FOMC Rate Decision", "Federal Reserve", note="Tentative · expected time")
     for stamp in claims:
         add(stamp, "Initial Jobless Claims", "Forex Factory")
     for (stamp, title), row in weekly.items():

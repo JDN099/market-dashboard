@@ -118,6 +118,8 @@ def enrich(result, old, now, download, events=None):
                                   if (stamp, v) in ff), {})
                 for field in ("previous", "forecast"):
                     raw = match.get(field)
+                    if field == "previous" and metrics.get("origin") == "BEA":
+                        continue
                     if isinstance(raw, str) and re.fullmatch(r"[+-]?\d+(?:\.\d+)?" + unit, raw):
                         if field == "forecast" and dt <= now and metrics.get("forecast"):
                             continue
