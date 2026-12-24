@@ -25,7 +25,15 @@ def download(url):
 
 
 def collect(month):
-    html = download(URL.format(month=month))
+    # Read the rendered public schedule with the runner's stock Chrome.
+    page = subprocess.run([
+        "google-chrome", "--headless", "--disable-background-networking",
+        "--disable-extensions", "--dump-dom", URL.format(month=month)
+    ], capture_output=True, timeout=25)
+    html = page.stdout.decode("utf-8", errors="replace")
+    if "access denied" in html.lower() or "ERR_" in html or page.returncode:
+        raise OSError("403 or unavailable calendar page")
+    html = html.replace("<tbody>", "").replace("</tbody>", "")
     rows = []
     for row in re.findall(r'<tr class="release-list-[^"]+">(.*?)</tr>', html, re.S):
         cells = re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)
@@ -51,7 +59,7 @@ def main():
     result = {}
     fresh = 0
     denied = False
-    for index in range(5):
+    for index in range(14):
         if index and not denied:
             time.sleep(2)
         month = day.strftime('%Y/%m')
@@ -62,8 +70,8 @@ def main():
             continue
         try:
             rows = collect(month)
-        except (OSError, ValueError) as exc:
-            denied = "403" in str(exc)
+        except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+            denied = "403" in str(exc) or isinstance(exc, subprocess.TimeoutExpired)
             print(month, type(exc).__name__, str(exc))
             if month in old:
                 result[month] = old[month]
