@@ -21,9 +21,6 @@ def read_fred(download, now):
         table = " ".join(unescape(re.sub("<[^>]*>", " ", html)).split())
         matches = re.findall(r"([A-Z][a-z]+ \d{1,2}, \d{4})[^,]{0,90}?(\d{1,2}:\d\d [ap]m)\s+" + re.escape(name), table, re.I)
         print("FRED", rid, len(matches), "dates")
-        if rid == 10 or not matches:
-            i = max(0, table.find("Sort By"))
-            print("Calendar format:", table[i:i+650])
         for day, hour in matches:
             local = datetime.strptime(day+" "+hour, "%B %d, %Y %I:%M %p").replace(tzinfo=ZoneInfo("America/Chicago"))
             if start <= local.date() <= end:

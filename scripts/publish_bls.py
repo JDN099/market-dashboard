@@ -50,14 +50,20 @@ def main():
     day = now.date().replace(day=1) - timedelta(days=1)
     result = {}
     fresh = 0
+    denied = False
     for index in range(5):
-        if index:
+        if index and not denied:
             time.sleep(2)
         month = day.strftime('%Y/%m')
         day = (day.replace(day=1) + timedelta(days=32)).replace(day=1)
+        if denied:
+            if month in old:
+                result[month] = old[month]
+            continue
         try:
             rows = collect(month)
         except (OSError, ValueError) as exc:
+            denied = "403" in str(exc)
             print(month, type(exc).__name__, str(exc))
             if month in old:
                 result[month] = old[month]
@@ -68,25 +74,33 @@ def main():
     if not fresh:
         time.sleep(2)
         try:
+            if denied:
+                raise OSError("BLS declined access")
             feed = download("https://www.bls.gov/schedule/news_release/bls.ics")
         except OSError:
             from fed_calendar import read_fred
             groups = read_fred(download, now)
-            if not any(key > now.strftime("%Y/%m") for key in groups):
-                raise SystemExit("No future month available from FRED")
             for key, rows in groups.items():
                 print("Secondary dates", key, sorted(rows))
                 if len({title for _, title in rows}) < 3:
                     continue
                 previous = result.get(key, {})
                 names = {title for _, title in rows}
+                # A calendar can have two JOLTS releases in one month. Keep
+                # unconfirmed dates if the secondary source has fewer rows.
+                for title in names.copy():
+                    if sum(r[1] == title for r in previous.get("rows", [])) > sum(r[1] == title for r in rows):
+                        names.remove(title)
+                rows = [r for r in rows if r[1] in names]
+                if len(names) < 3:
+                    continue
                 retained = [row for row in previous.get("rows", []) if row[1] not in names]
                 result[key] = {
                     "checked": now.isoformat(), "rows": sorted(retained + list(map(list, rows))),
                     "source": "FRED", "verified_titles": sorted(names),
                     "bls_checked": previous.get("bls_checked", previous.get("checked")),
                 }
-            if not any(entry["checked"] == now.isoformat() and key > now.strftime("%Y/%m")
+            if not any(entry["checked"] == now.isoformat() and key >= now.strftime("%Y/%m")
                        for key, entry in result.items()):
                 raise SystemExit("Insufficient FRED coverage")
             path.write_text(json.dumps(result, indent=2) + "\n")
