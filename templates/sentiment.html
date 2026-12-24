@@ -6,6 +6,7 @@
     <title>{{ title }} | MarketV</title>
     <link rel="stylesheet" href="/static/style.css">
     <link rel="stylesheet" href="/static/sentiment.css">
+    <script src="/static/analytics.js" defer></script>
 </head>
 <body data-page="{{ page }}">
     <div class="layout">
@@ -37,9 +38,14 @@
             <div id="sent-live" aria-live="polite">
                 <section class="sent-panel sent-lead">
                     <div class="sent-line"><h2>MarketV Fear &amp; Greed</h2><span id="sent-sync"></span></div>
-                    <div class="sent-reading"><strong id="sent-score">—</strong><span>/ 100</span><b id="sent-label">Loading</b></div>
-                    <div class="sent-scale"><i id="sent-marker" hidden></i></div>
-                    <div class="sent-line sent-legend"><span>Extreme fear</span><span>Neutral</span><span>Extreme greed</span></div>
+                    <div class="sent-instrument">
+                        <div class="sent-dial">
+                            <svg id="sent-ticks" viewBox="0 0 240 126" aria-hidden="true"></svg>
+                            <div class="sent-reading"><strong id="sent-score">—</strong> / 100<b id="sent-label">Loading</b></div>
+                            <div class="sent-line"><span>Fear</span><span>Greed</span></div>
+                        </div>
+                        <div id="sent-facts"></div>
+                    </div>
                     <p id="sent-summary"></p>
                 </section>
                 <div id="sent-pair"></div>

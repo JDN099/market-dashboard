@@ -51,14 +51,34 @@
         el('status').textContent=data.fallback?'Saved snapshot':n==null?'Partial data':'Delayed data';
         el('sync').textContent='Last sync '+stamp(data.updated);
         el('score').textContent=n??'—';
-        el('marker').hidden=n==null;
-        el('marker').style.left=(n??50)+'%';
+        const ticks = el('ticks');
+        ticks.replaceChildren();
+        for (let i=0; i<=40; i++) {
+            const tick = document.createElementNS('http://www.w3.org/2000/svg','line');
+            const active = n!=null && i===Math.round(n/2.5);
+            const color = i<16 ? '#ff8188' : i>24 ? '#55d4a0' : '#a1a8b4';
+            const attrs = {x1:120,x2:120,y1:active?4:10,y2:active?32:24,
+                transform:'rotate('+(i*4.5-90)+' 120 120)',stroke:active?'#fff':color,
+                'stroke-width':active?5:4,'stroke-linecap':'round',
+                opacity:active?1:n==null ? .18 : ((i<16 && n<40)||(i>24 && n>60)||(i>=16 && i<=24 && n>=40 && n<=60)) ? .95 : .35};
+            for (const [key,value] of Object.entries(attrs)) tick.setAttribute(key,value);
+            ticks.append(tick);
+        }
         el('label').textContent=n==null?'Score paused':n<20?'Extreme fear':n<40?'Fear':n<=60?'Neutral':n<=80?'Greed':'Extreme greed';
         el('label').className=n==null?'sent-warn':n<40?'sent-down':n>60?'sent-up':'';
         const sectors=Object.entries(s?.values||{}).sort((a,b)=>b[1]-a[1]);
         const green=sectors.filter(([,v])=>v>0).length;
-        el('summary').textContent=n==null?'Waiting for all four readings to be current. Available indicators are shown below.':
-            b.up+' of '+b.total+' S&P 500 listings advanced. '+green+' of '+sectors.length+' US sectors gained. The S&P 500 moved '+pct(momentum.change)+' over 20 sessions.';
+        const facts = el('facts');
+        facts.replaceChildren();
+        facts.hidden = n==null;
+        el('summary').hidden = n!=null;
+        el('summary').textContent = 'Waiting for all four readings to be current. Available indicators are shown below.';
+        if (n!=null) {
+            const fact = (name,value,cls) => line(node('span',name),node('strong',value,cls));
+            facts.append(fact('S&P 500 advancing',b.up+' / '+b.total),
+                fact('US sectors up',green+' / '+sectors.length),
+                fact('S&P 500 · 20 sessions',pct(momentum.change),tone(momentum.change)));
+        }
         el('pair').replaceChildren(history('VIX volatility',vix),history('S&P 500 momentum',momentum));
         for (const [key,title,item] of [['breadth','S&P 500 breadth',b],['sectors','US sectors · 1 day',s]]) {
             el(key).hidden=false;

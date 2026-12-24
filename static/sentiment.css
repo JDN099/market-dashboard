@@ -8,14 +8,21 @@
 .sent-panel a {color:#8dc6fa}
 .sent-panel summary {cursor:pointer}
 .sent-line {display:flex;justify-content:space-between;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.72rem;color:var(--text-muted)}
-.sent-lead {background:linear-gradient(125deg,#141a22,#0f1012 75%)}
-.sent-reading {display:flex;gap:.5rem;align-items:baseline;margin:.6rem 0 .95rem;font-size:.8rem;color:var(--text-muted)}
-.sent-reading strong {color:var(--text);font-size:2.65rem;line-height:1.15;letter-spacing:-.05em}
-.sent-reading b {font-size:1rem;margin-left:.3rem;color:var(--text)}
-.sent-scale,.sent-bar {display:flex;height:9px;border-radius:8px;background:#292a2e;position:relative}
-.sent-scale {background:linear-gradient(90deg,#db586a,#df934f,#d5bf79,#80c598,#31b897)}
-#sent-marker {position:absolute;background:#101215;border:3px solid white;border-radius:100%;width:17px;height:17px;top:50%;transform:translate(-50%,-50%);box-shadow:0 1px 5px #000}
-.sent-legend {margin-top:.6rem}
+.sent-instrument {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.6rem;margin-top:1rem}
+.sent-dial {position:relative;width:min(100%,224px);margin:auto}
+.sent-dial svg {display:block}
+.sent-panel .sent-dial svg {width:100%;height:auto;margin:0 0 4px}
+.sent-reading {position:absolute;bottom:1.4rem;width:100%;text-align:center;font-size:.75rem;color:var(--text-muted)}
+.sent-reading strong {color:var(--text);font-size:2.35rem;letter-spacing:-.05em}
+.sent-reading b {display:block;width:fit-content;margin:4px auto 0;padding:4px 10px;border-radius:6px;background:#ffffff09;font-size:.8rem;color:var(--text)}
+#sent-facts .sent-line {font-size:.78rem;padding:.78rem 0}
+#sent-facts .sent-line + .sent-line {border-top:1px solid var(--border-subtle)}
+#sent-facts strong {color:var(--text);font-weight:600}
+.sent-lead {container-type:inline-size}
+@container (max-width:470px) {
+ .sent-instrument {grid-template-columns:1fr;gap:.5rem}
+}
+.sent-bar {display:flex;height:9px;border-radius:8px;background:#292a2e;position:relative}
 .sent-up {color:#55d4a0!important}
 .sent-down {color:#ff8188!important}
 .sent-warn {color:#f4bd68!important}

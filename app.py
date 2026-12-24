@@ -36,6 +36,7 @@ from services.symbols import (
     SYMBOL_NAMES,
     VALID_SYMBOLS,
 )
+from services import analytics
 from services.watchlist import WatchlistStore
 
 app = Flask(__name__)
@@ -135,6 +136,18 @@ def log_request(response):
     if started_at is not None:
         duration_ms = round((time.perf_counter() - started_at) * 1000, 2)
 
+    if not app.testing and analytics.allowed():
+        if response.status_code == 200 and request.endpoint in {
+            "markets", "watchlist_page", "news_page", "earnings", "economic_calendar", "sentiment"
+        }:
+            current_visitor_id()
+            response.cache_control.private = True
+        if request.path in analytics.ROUTES:
+            try:
+                analytics.record_api(request.path, response.status_code, duration_ms)
+            except Exception:
+                app.logger.warning("API metrics unavailable")
+
     app.logger.info(
         "request_completed",
         extra={
@@ -146,6 +159,22 @@ def log_request(response):
         },
     )
     return response
+
+
+@app.post("/analytics/event")
+def analytics_event():
+    if (request.headers.get("Sec-Fetch-Site") != "same-origin"
+            or request.mimetype != "text/plain" or not 0 < (request.content_length or 0) <= 64):
+        return "", 400
+    label = request.get_data().decode("ascii", errors="replace")
+    if label not in analytics.PAGES | analytics.FEATURES or label in {"watchlist.add", "watchlist.remove"}:
+        return "", 400
+    if analytics.allowed():
+        try:
+            analytics.record_event(label, current_visitor_id())
+        except Exception:
+            app.logger.warning("Usage metrics unavailable")
+    return "", 204
 
 
 def log_provider_failure(provider, error):
