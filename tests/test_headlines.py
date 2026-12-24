@@ -14,8 +14,16 @@ class NewsTests(unittest.TestCase):
             now - age, timezone.utc).isoformat())
             for i, (t, age) in enumerate(zip(titles, [1,2,3,4,5,6,90000,-1]))]
         self.assertEqual([r["title"] for r in news.select(rows, now, 24)],
-                         [titles[0], titles[1], titles[4]])
+                         [titles[0], titles[4], titles[1]])
         self.assertEqual(len(news.select(rows, now, 168)), 4)
+
+    def test_macro_over_sector_noise(self):
+        now = 1800000000
+        titles = ["Bill boosts grocery stocks", "Tesla cuts guidance",
+                  "Treasury yield rises as inflation persists"]
+        rows = [dict(title=t, url=str(i), published_at=datetime.fromtimestamp(
+            now - i * 3600, timezone.utc).isoformat()) for i, t in enumerate(titles)]
+        self.assertEqual(news.select(rows, now, 24), [rows[2], rows[1]])
 
     def test_independent_feed_and_cache(self):
         row = dict(title="Fed cuts rates", published_at=datetime.now(timezone.utc).isoformat(),
