@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/calendar.yml', 'scripts/publish_bls.py', 'scripts/official_figures.py', 'scripts/macro.py', 'scripts/figures.py', 'scripts/fed_calendar.py', 'scripts/economy_facts.py', 'scripts/bls_*.json']
+    paths: ['.github/workflows/calendar.yml', 'scripts/publish_bls.py', 'scripts/official_figures.py', 'scripts/weekly.py', 'scripts/macro.py', 'scripts/figures.py', 'scripts/fed_calendar.py', 'scripts/economy_facts.py', 'scripts/bls_*.json']
 permissions:
   contents: write
 concurrency: marketv-bls
@@ -26,6 +26,7 @@ jobs:
             git fetch origin calendar-data
             git show FETCH_HEAD:calendar.json > calendar.json
           fi
+          PYTHONPATH=scripts python -c "from weekly import check_sources; from publish_bls import download; check_sources(download)"
           python scripts/publish_bls.py
       - name: Publish only the validated calendar
         run: |
