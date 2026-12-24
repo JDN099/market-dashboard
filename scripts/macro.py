@@ -29,6 +29,7 @@ HIGH = {"Core PCE Price Index", "Real GDP", "Retail Sales", "Initial Jobless Cla
 
 def add_macro(data, old, events, weekly, now):
     extra = {}
+    claims = [s for s, title in weekly if title == "Unemployment Claims"]
     def add(stamp, name, source, impact="medium", note=""):
         month = stamp[:7].replace("-", "/")
         if month in data:
@@ -36,6 +37,13 @@ def add_macro(data, old, events, weekly, now):
                 "source": source, "impact": "high" if name in HIGH else impact, "note": note}
     for month, entry in data.items():
         for ref, info in old.get(month, {}).get("macro", {}).items():
+            if ref.split("|")[1].startswith(("Advance Report on Durable Goods", "New Residential Sales")):
+                continue
+            if ref.endswith("|Initial Jobless Claims"):
+                if info["note"] == "Estimated date" and any(abs((datetime.fromisoformat(s)-datetime.fromisoformat(ref[:16])).days) <= 2 for s in claims):
+                    continue
+                if info["source"] == "Forex Factory":
+                    claims.append(ref[:16])
             if not events or ref[:10] < now.date().isoformat() or info["source"] == "Forex Factory":
                 extra.setdefault(month, {})[ref] = info
         for stamp, name in entry["rows"]:
@@ -50,12 +58,20 @@ def add_macro(data, old, events, weekly, now):
         if kind not in KINDS and e.get("importance") not in ("headline", "major"):
             continue
         stamp = datetime.fromisoformat(e["startUtc"]).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+        if kind == "jobless-claims" and any(abs((datetime.fromisoformat(s)-datetime.fromisoformat(stamp)).days) <= 2 for s in claims):
+            continue
         names = KINDS.get(kind, [e["title"]])
+        if e["title"].startswith("Advance Report on Durable Goods"):
+            names = ["Durable Goods Orders", "Core Durable Goods Orders"]
+        elif e["title"].startswith("New Residential Sales"):
+            names = ["New Home Sales"]
         for name in names:
             note = "Estimated date" if e.get("status") == "computed" else ""
             if kind == "gdp":
                 note = e["title"]
             add(stamp, name, "Economy Facts", "high" if e["importance"] == "headline" else "medium", note)
+    for stamp in claims:
+        add(stamp, "Initial Jobless Claims", "Forex Factory")
     for (stamp, title), row in weekly.items():
         if title not in WEEKLY:
             continue
@@ -63,10 +79,8 @@ def add_macro(data, old, events, weekly, now):
         month = stamp[:7].replace("-", "/")
         if month not in data:
             continue
-        if any(ref.startswith(stamp[:10]) and ref.split("|")[1].startswith(name) and info["source"] != "Forex Factory"
-               for ref, info in extra.get(month, {}).items()):
-            continue
-        add(stamp, name, "Forex Factory", "high" if row["impact"] == "High" else "medium")
+        if stamp+"|"+name not in extra.get(month, {}):
+            add(stamp, name, "Forex Factory", "high" if row["impact"] == "High" else "medium")
         data[month].setdefault("figures", {})[stamp+"|"+name] = {
             k: v for k in ("previous", "forecast") if isinstance((v := row.get(k)), str)
             and re.fullmatch(r"[+-]?\d+(?:\.\d+)?[KMB%]?", v)}
