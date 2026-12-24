@@ -14,16 +14,16 @@ def read_fred(download, now):
                       (46, "Producer Price Index"), (192, "Job Openings and Labor Turnover Survey")]:
         time.sleep(2)
         try:
-            html = download(f"https://fred.stlouisfed.org/releases/calendar?rid={rid}&vs={start}&ve={end}")
+            html = download(f"https://fred.stlouisfed.org/releases/calendar?m=&ob=rd&od=asc&y=&rid={rid}&vs={start}&ve={end}")
         except OSError as exc:
             print("FRED", rid, exc)
             continue
         table = " ".join(unescape(re.sub("<[^>]*>", " ", html)).split())
         matches = re.findall(r"([A-Z][a-z]+ \d{1,2}, \d{4})[^,]{0,90}?(\d{1,2}:\d\d [ap]m)\s+" + re.escape(name), table, re.I)
         print("FRED", rid, len(matches), "dates")
-        if not matches:
+        if rid == 10 or not matches:
             i = max(0, table.find("Sort By"))
-            print("Calendar format:", table[i:i+270])
+            print("Calendar format:", table[i:i+650])
         for day, hour in matches:
             local = datetime.strptime(day+" "+hour, "%B %d, %Y %I:%M %p").replace(tzinfo=ZoneInfo("America/Chicago"))
             if start <= local.date() <= end:

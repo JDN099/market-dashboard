@@ -71,9 +71,26 @@ def main():
             feed = download("https://www.bls.gov/schedule/news_release/bls.ics")
         except OSError:
             from fed_calendar import read_fred
-            for key, rows in read_fred(download, now).items():
+            groups = read_fred(download, now)
+            if not any(key > now.strftime("%Y/%m") for key in groups):
+                raise SystemExit("No future month available from FRED")
+            for key, rows in groups.items():
                 print("Secondary dates", key, sorted(rows))
-            raise
+                if len({title for _, title in rows}) < 3:
+                    continue
+                previous = result.get(key, {})
+                names = {title for _, title in rows}
+                retained = [row for row in previous.get("rows", []) if row[1] not in names]
+                result[key] = {
+                    "checked": now.isoformat(), "rows": sorted(retained + list(map(list, rows))),
+                    "source": "FRED", "verified_titles": sorted(names),
+                    "bls_checked": previous.get("bls_checked", previous.get("checked")),
+                }
+            if not any(entry["checked"] == now.isoformat() and key > now.strftime("%Y/%m")
+                       for key, entry in result.items()):
+                raise SystemExit("Insufficient FRED coverage")
+            path.write_text(json.dumps(result, indent=2) + "\n")
+            return
         if not feed.strip().endswith("END:VCALENDAR"):
             raise ValueError("Incomplete feed")
         groups = {}
