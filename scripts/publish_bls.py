@@ -67,7 +67,13 @@ def main():
             fresh += 1
     if not fresh:
         time.sleep(2)
-        feed = download("https://www.bls.gov/schedule/news_release/bls.ics")
+        try:
+            feed = download("https://www.bls.gov/schedule/news_release/bls.ics")
+        except OSError:
+            from fed_calendar import read_fred
+            for key, rows in read_fred(download, now).items():
+                print("Secondary dates", key, sorted(rows))
+            raise
         if not feed.strip().endswith("END:VCALENDAR"):
             raise ValueError("Incomplete feed")
         groups = {}
