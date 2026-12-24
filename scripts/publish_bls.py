@@ -5,17 +5,27 @@ import re
 from datetime import datetime, timezone, timedelta
 from html import unescape
 from pathlib import Path
-from urllib.request import Request, urlopen
+import subprocess
 from zoneinfo import ZoneInfo
 
 HEADERS = {"User-Agent": "MarketV/1.1 (+https://github.com/JDN099/market-dashboard/issues)", "Accept": "text/html,text/calendar,*/*"}
 URL = "https://www.bls.gov/schedule/{month}_sched_list.htm"
 
 
+def download(url):
+    # Use the runner's HTTP/2-capable curl and identify the project to BLS.
+    response = subprocess.run([
+        "curl", "--fail", "--silent", "--show-error", "--max-time", "20",
+        "--max-filesize", "1500000", "--user-agent", HEADERS["User-Agent"],
+        "--header", "Accept: " + HEADERS["Accept"], "--compressed", url,
+    ], capture_output=True)
+    if response.returncode:
+        raise OSError(response.stderr.decode(errors="replace")[:200])
+    return response.stdout.decode("utf-8-sig")
+
+
 def collect(month):
-    request = Request(URL.format(month=month), headers=HEADERS)
-    with urlopen(request, timeout=12) as response:
-        html = response.read(1500000).decode("utf-8")
+    html = download(URL.format(month=month))
     rows = []
     for row in re.findall(r'<tr class="release-list-[^"]+">(.*?)</tr>', html, re.S):
         cells = re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)
@@ -57,8 +67,7 @@ def main():
             fresh += 1
     if not fresh:
         time.sleep(2)
-        with urlopen(Request("https://www.bls.gov/schedule/news_release/bls.ics", headers=HEADERS), timeout=15) as response:
-            feed = response.read().decode("utf-8-sig")
+        feed = download("https://www.bls.gov/schedule/news_release/bls.ics")
         if not feed.strip().endswith("END:VCALENDAR"):
             raise ValueError("Incomplete feed")
         groups = {}
