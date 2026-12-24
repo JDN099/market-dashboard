@@ -27,28 +27,31 @@ def read(data, start, end, countries, importances, now):
         key = day.strftime("%Y/%m")
         entry = data[key]
         stamp = datetime.fromisoformat(entry["checked"])
+        if entry.get("source") == "Economy Facts":
+            stamp = min(stamp, datetime.fromisoformat(entry["generated"]))
         if stamp > now or not entry["rows"] or len(entry["rows"]) > 150:
             raise ValueError("Invalid calendar month")
         checked = min(checked, stamp)
         titles = entry.get("verified_titles", [])
-        partial |= entry.get("source") == "FRED"
+        partial |= entry.get("source") == "FRED" or bool(entry.get("partial"))
         for i, (value, name) in enumerate(entry["rows"]):
             dt = datetime.strptime(value, "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
             if dt.strftime("%Y/%m") != key or not isinstance(name, str) or not name.strip():
                 raise ValueError("Invalid calendar release")
             impact = classify_bls_impact(name)
             if start <= dt.date() <= end and "US" in countries and impact in importances:
-                fed = name in titles
+                fed = entry.get("source") == "FRED" and name in titles
+                facts = entry.get("source") == "Economy Facts" and (not titles or name in titles)
                 events.append(CalendarEvent(
                     id=f"bls-list-{value}-{i}", name=name, provider="bls", scheduled_at=dt,
                     importance=impact, country="US", currency="USD",
-                    source="BLS via FRED" if fed else BLS_SOURCE,
-                    source_url="https://fred.stlouisfed.org/releases/calendar" if fed else BLS_SCHEDULE_URL,
+                    source="BLS via FRED" if fed else ("BLS via Economy Facts" if facts else BLS_SOURCE),
+                    source_url="https://fred.stlouisfed.org/releases/calendar" if fed else ("https://economyfacts.us/calendar" if facts else BLS_SCHEDULE_URL),
                     reporting_period=None, actual=None, forecast=None, previous=None,
                 ))
         day = (day + timedelta(days=32)).replace(day=1)
     stale = partial or now - checked > timedelta(hours=36)
-    warning = ("FRED verified selected releases only. Other BLS dates may have changed."
+    warning = ("Only selected releases were verified. Other BLS dates may have changed."
                if partial else "Showing saved BLS dates. The schedule may have changed.")
     return CalendarResult(events, ["bls"], checked, stale, warning if stale else None)
 

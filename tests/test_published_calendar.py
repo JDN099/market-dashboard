@@ -11,7 +11,7 @@ class PublishedTests(unittest.TestCase):
             return read({"2027/01": month}, now.date(), now.date(), ["US"], ["high"], now)
         self.assertFalse(result().stale)
         month.update(source="FRED", verified_titles=["Employment Situation"])
-        self.assertIn("FRED", result().warning)
+        self.assertIn("selected releases", result().warning)
         self.assertEqual(result().events[0].source, "BLS via FRED")
         month.update(source="BLS", checked=(now - timedelta(days=3)).isoformat())
         self.assertTrue(result().stale)

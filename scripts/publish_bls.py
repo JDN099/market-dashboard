@@ -43,14 +43,34 @@ def main():
         previous = result.get(key, {})
         baseline = backup["months"].get(key, [])
         if baseline:
+            labels = {(stamp, title.rsplit(" (", 1)[0]): title for stamp, title in baseline
+                      if title.endswith(("(Annual)", "(P)", "(R)"))}
+            rows = {(stamp, labels.get((stamp, title), title)) for stamp, title in rows}
             expected = {tuple(row) for row in baseline}
             if expected != rows:
                 print("Calendar differences", key, sorted(rows - expected), sorted(expected - rows))
         print(key, len(rows), "official releases")
-        if len(rows) < max(5, len(previous.get("rows", []))) or len(rows) > 150:
-            print("::warning::Retaining prior calendar for", key)
+        if len(rows) > 150 or generated < previous.get("generated", ""):
+            print("::warning::Ignoring older or invalid feed for", key)
             continue
-        result[key] = {"checked": now.isoformat(), "rows": sorted(rows),
+        if len(rows) < len(previous.get("rows", [])):
+            # Keep unmatched dates when a partial feed omits a series.
+            old_rows = {tuple(row) for row in previous["rows"]}
+            if rows <= old_rows:
+                continue
+            names = {name for _, name in rows}
+            for name in names.copy():
+                if sum(t == name for _, t in old_rows) > sum(t == name for _, t in rows):
+                    names.remove(name)
+            rows = {(d, t) for d, t in rows if t in names} | {(d, t) for d, t in old_rows if t not in names}
+            if rows == old_rows:
+                continue
+            result[key] = {"checked": now.isoformat(), "rows": sorted(rows), "partial": True,
+                           "source": "Economy Facts", "generated": generated, "credit": CREDIT,
+                           "verified_titles": sorted(names)}
+            fresh.append(key)
+            continue
+        result[key] = {"checked": now.isoformat(), "rows": sorted(rows), "partial": len(rows) < 5,
                        "source": "Economy Facts", "generated": generated, "credit": CREDIT}
         fresh.append(key)
     if not fresh:
@@ -69,6 +89,8 @@ def main():
                            "source": "FRED", "verified_titles": sorted(names)}
     if not result:
         raise SystemExit("No schedule available")
+    if not any(entry["checked"] == now.isoformat() for entry in result.values()):
+        raise SystemExit("No fresh data. Keeping published calendar.")
     path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("Calendar months refreshed", fresh)
 
