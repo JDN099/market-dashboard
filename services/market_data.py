@@ -1,6 +1,10 @@
 """Cached Twelve Data market-data service used by Flask routes."""
 
+import os
 import threading
+
+import psycopg2
+from services.shared_cache import shared_state
 import time
 from collections import deque
 from dataclasses import dataclass
@@ -13,10 +17,10 @@ from services.twelve_data import (
 )
 
 
-QUOTE_TTL_SECONDS = 15 * 60
-QUOTE_STALE_TTL_SECONDS = 6 * 60 * 60
+QUOTE_TTL_SECONDS = 30 * 60
+QUOTE_STALE_TTL_SECONDS = 96 * 60 * 60
 HISTORY_TTL_SECONDS = 6 * 60 * 60
-HISTORY_STALE_TTL_SECONDS = 24 * 60 * 60
+HISTORY_STALE_TTL_SECONDS = 96 * 60 * 60
 ERROR_TTL_SECONDS = 60
 MINUTE_CREDIT_LIMIT = 8
 DAILY_CREDIT_LIMIT = 800
@@ -365,4 +369,111 @@ def error_state(message):
     return "unavailable"
 
 
-market_data = MarketDataService()
+class SharedMarketDataService(MarketDataService):
+    """Keep a local read cache; merge misses against the latest Neon snapshot."""
+
+    def __init__(self, **kwargs):
+        kwargs.setdefault("clock", time.time)
+        kwargs.setdefault("provider", TwelveDataClient(timeout=5))
+        super().__init__(**kwargs)
+        self._sync = threading.Lock()
+
+    def _restore(self, state):
+        with self._lock:
+            for name in ("_quotes", "_quote_errors", "_history", "_history_errors"):
+                cache = getattr(self, name)
+                cache.clear()
+                for key, created, value in state.get(name, []):
+                    cache[tuple(key) if isinstance(key, list) else key] = CacheEntry(created, value)
+        credits = state.get("credits", [])
+        self.credit_budget._daily_credits = deque(t for t in credits if t > self.clock() - 86400)
+        self.credit_budget._minute_credits = deque(t for t in credits if t > self.clock() - 60)
+
+    def _save(self, state):
+        now = self.clock()
+        with self._lock:
+            for name, ttl in (("_quotes", self.quote_stale_ttl),
+                              ("_history", self.history_stale_ttl),
+                              ("_quote_errors", self.error_ttl),
+                              ("_history_errors", self.error_ttl)):
+                state[name] = [(key, entry.created_at, entry.value)
+                               for key, entry in getattr(self, name).items()
+                               if now - entry.created_at < ttl]
+        state.update(credits=list(self.credit_budget._daily_credits), _dirty=True)
+
+    def _batch(self, symbols, history=None):
+        symbols = list(dict.fromkeys(symbols))
+        if history:
+            history_request_options(*history)
+        if len(symbols) > MAX_BATCH_SIZE:
+            raise ValueError("Provide no more than 8 symbols per request")
+
+        def cached():
+            return (self._cached_histories(symbols, *history) if history
+                    else self._cached_quotes(symbols))
+
+        with self._sync:
+            hits, missing, errors = cached()
+            if not missing:
+                return hits, errors
+            try:
+                with shared_state("twelve_data") as state:
+                    self._restore(state)
+                    hits, missing, errors = cached()
+                    if not missing:
+                        return hits, errors
+                    budget = self.credit_budget
+                    available = max(0, min(
+                        budget.minute_limit - len(budget._minute_credits),
+                        budget.daily_limit - len(budget._daily_credits),
+                    ))
+                    if state.get("retry_at", 0) > self.clock():
+                        available = 0
+                    # Spend remaining credits on empty cards before refreshing old data.
+                    missing.sort(key=lambda sym: ((sym, *history) in self._history
+                                                  if history else sym in self._quotes))
+                    selected = missing[:available]
+                    if selected:
+                        values, failures = (super()._get_histories(selected, *history) if history
+                                            else super().get_quotes(selected))
+                        hits.update(values)
+                        errors.update(failures)
+                        failures_cache = self._history_errors if history else self._quote_errors
+                        for sym in selected:
+                            key = (sym, *history) if history else sym
+                            if key in failures_cache and failures_cache[key].value == "rate_limited":
+                                state["retry_at"] = self.clock() + 60
+                    for sym in missing[available:]:
+                        if history:
+                            self._use_stale_history_or_error(sym, *history, "rate_limited", hits, errors)
+                        else:
+                            self._use_stale_quote_or_error(sym, "rate_limited", hits, errors)
+                    self._save(state)
+                    return hits, errors
+            except psycopg2.Error:
+                # Don't spend an untracked budget if the shared lock is offline.
+                for symbol in missing:
+                    if history:
+                        self._use_stale_history_or_error(symbol, *history, "unavailable", hits, errors)
+                    else:
+                        self._use_stale_quote_or_error(symbol, "unavailable", hits, errors)
+                return hits, errors
+
+    def get_quotes(self, symbols):
+        return self._batch(symbols)
+
+    def _get_histories(self, symbols, period, interval):
+        history_request_options(period, interval)
+        if interval != "1d":
+            return self._batch(symbols, (period, interval))
+        # One daily series supplies every daily range, including search previews.
+        histories, errors = self._batch(symbols, ("1y", "1d"))
+        count = history_request_options(period, interval)[1]
+        return {sym: points[-count:] for sym, points in histories.items()}, errors
+
+    def get_history_state(self, symbol, period="1mo", interval="1d"):
+        return super().get_history_state(symbol, "1y" if interval == "1d" else period, interval)
+
+
+market_data = (SharedMarketDataService() if os.getenv("DATABASE_URL")
+               else MarketDataService())
