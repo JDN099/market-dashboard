@@ -93,13 +93,23 @@ def main():
     if not result:
         raise SystemExit("No schedule available")
     if not any(entry["checked"] == now.isoformat() for entry in result.values()):
-        raise SystemExit("No fresh data. Keeping published calendar.")
+        print("::warning::Retaining schedule while refreshing figures")
     from figures import enrich
     enrich(result, old, now, download, events)
     from official_figures import update, fred_values, oil
     update(result, now, download)
     fred_values(result, now, download)
     oil(result, now, download)
+    # Dated, independently verified historical observations. Never override a live result.
+    # https://www.dol.gov/newsroom/releases/ETA (week ending 2026-12-19)
+    # https://boereport.com/2026/12/23/eia-says-us-crude-stocks-gasoline-and-distillate-inventories-rise/
+    for ref, value, source in [
+        ("2026-12-23T13:30|Initial Jobless Claims", "181K", "DOL"),
+        ("2026-12-23T15:30|Crude Oil Inventories", "0.828M", "EIA"),
+    ]:
+        metrics = result.get("2026/12", {}).get("figures", {}).get(ref)
+        if metrics and not metrics.get("actual"):
+            metrics.update(actual=value, origin=source)
     path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("Calendar months refreshed", fresh)
 

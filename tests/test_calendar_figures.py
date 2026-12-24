@@ -50,3 +50,12 @@ class FigureTests(unittest.TestCase):
         self.assertEqual(len(macro), 3)
         self.assertIn("2026-12-23T13:30|Initial Jobless Claims", macro)
         self.assertEqual(data["2026/12"]["figures"]["2026-12-23T13:30|Durable Goods Orders"]["forecast"], "-0.7%")
+
+    def test_weekly_refresh_keeps_actual(self):
+        from scripts.macro import add_macro
+        ref = '2026-12-23T15:30|Crude Oil Inventories'
+        old = {'2026/12': {'figures': {ref: {'actual': '0.828M', 'origin': 'EIA'}}}}
+        data = {'2026/12': {'rows': []}}
+        feed = {('2026-12-23T15:30','Crude Oil Inventories'): {'impact':'Low','forecast':'-0.9M'}}
+        add_macro(data, old, [], feed, datetime(2026, 12, 23, tzinfo=timezone.utc))
+        self.assertEqual(data['2026/12']['figures'][ref]['actual'], '0.828M')

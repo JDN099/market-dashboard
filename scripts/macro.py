@@ -97,5 +97,6 @@ def add_macro(data, old, events, weekly, now):
         entry["macro"] = extra.get(month, {})
         for ref in entry["macro"]:
             if ref in old.get(month, {}).get("figures", {}):
-                entry.setdefault("figures", {}).setdefault(ref, old[month]["figures"][ref])
+                figures = entry.setdefault("figures", {})
+                figures[ref] = {**old[month]["figures"][ref], **figures.get(ref, {})}
     print("Calendar additional releases", sum(map(len, extra.values())))
