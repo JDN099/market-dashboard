@@ -1,0 +1,64 @@
+{
+  "retrieved": "2026-12-24T04:28:36+00:00",
+  "source": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+  "months": {
+    "2026/12": [
+      [
+        "2026-12-01T15:00",
+        "Job Openings and Labor Turnover Survey"
+      ],
+      [
+        "2026-12-02T15:00",
+        "County Employment and Wages"
+      ],
+      [
+        "2026-12-02T15:00",
+        "Metropolitan Area Employment and Unemployment (Monthly)"
+      ],
+      [
+        "2026-12-04T13:30",
+        "Employment Situation"
+      ],
+      [
+        "2026-12-08T13:30",
+        "Productivity and Costs (R)"
+      ],
+      [
+        "2026-12-10T13:30",
+        "Consumer Price Index"
+      ],
+      [
+        "2026-12-10T13:30",
+        "Real Earnings"
+      ],
+      [
+        "2026-12-15T13:30",
+        "Producer Price Index"
+      ],
+      [
+        "2026-12-16T15:00",
+        "College Enrollment and Work Activity of High School Graduates"
+      ],
+      [
+        "2026-12-16T15:00",
+        "Employer Costs for Employee Compensation"
+      ],
+      [
+        "2026-12-17T13:30",
+        "U.S. Import and Export Price Indexes"
+      ],
+      [
+        "2026-12-18T15:00",
+        "State Employment and Unemployment (Monthly)"
+      ],
+      [
+        "2026-12-18T15:00",
+        "Work Experience of the Population (Annual)"
+      ],
+      [
+        "2026-12-30T15:00",
+        "Metropolitan Area Employment and Unemployment (Monthly)"
+      ]
+    ]
+  }
+}

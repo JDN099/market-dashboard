@@ -69,6 +69,9 @@ def entries(month):
 
 def enrich(result, old, now, download, events=None):
     ff = fetch(download, FF, weekly)
+    if events is not None and now.weekday() >= 3:
+        upcoming = fetch(download, FF.replace("thisweek", "nextweek"), weekly)
+        ff = {**{k: v for k, v in upcoming.items() if k[0][:10] > now.date().isoformat()}, **ff}
     print("Calendar weekly USD rows", len(ff))
     if events is not None:
         from macro import add_macro
@@ -87,6 +90,7 @@ def enrich(result, old, now, download, events=None):
                     continue
                 ref = stamp + "|" + name
                 metrics = dict(old.get(month, {}).get("figures", {}).get(ref, {}))
+                metrics.update(entry.get("figures", {}).get(ref, {}))
                 dt = datetime.fromisoformat(stamp).replace(tzinfo=timezone.utc)
                 report = reports.get(stamp[:10]) if dt <= now else None
                 if report:

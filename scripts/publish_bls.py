@@ -49,10 +49,19 @@ def main():
     current = now.strftime("%Y/%m")
     start = (now.date().replace(day=1) - timedelta(days=1)).strftime("%Y/%m")
     result = {k: dict(v, figures=dict(v.get("figures", {}))) for k, v in old.items() if k >= start}
-    backup = json.loads(Path(__file__).with_name("bls_2027.json").read_text())
-    for key, rows in backup["months"].items():
-        if key >= start:
-            result.setdefault(key, {"checked": backup["retrieved"], "rows": rows})
+    baseline_rows = {}
+    for path_backup in sorted(Path(__file__).parent.glob("bls_[0-9][0-9][0-9][0-9].json")):
+        backup = json.loads(path_backup.read_text())
+        for key, rows in backup["months"].items():
+            if key < start:
+                continue
+            baseline_rows[key] = rows
+            entry = result.setdefault(key, {})
+            previous = (entry.get("generated") if entry.get("source") == "Economy Facts"
+                        else entry.get("checked"))
+            if backup["retrieved"] > (previous or ""):
+                entry.update(checked=backup["retrieved"], rows=rows, source="BLS",
+                             partial=False, verified_titles=sorted({name for _, name in rows}))
     events = []
     try:
         payload = download(URL)
@@ -68,7 +77,7 @@ def main():
         previous = result.get(key, {})
         if previous.get("source") == "BLS" and generated <= previous["checked"]:
             continue
-        baseline = backup["months"].get(key, [])
+        baseline = baseline_rows.get(key, [])
         if baseline:
             labels = {(stamp, title.rsplit(" (", 1)[0]): title for stamp, title in baseline
                       if title.endswith(("(Annual)", "(P)", "(R)"))}
@@ -101,10 +110,17 @@ def main():
                        "source": "Economy Facts", "generated": generated, "credit": CREDIT}
         fresh.append(key)
     check_bls(result, now, download)
-    if not fresh and result.get(current, {}).get("source") != "BLS":
+    current_entry = result.get(current, {})
+    newest = current_entry.get("checked") if current_entry.get("source") == "BLS" else current_entry.get("generated")
+    if not newest or now - datetime.fromisoformat(newest) > timedelta(hours=36):
         print("::warning::No full months available. Checking limited FRED dates.")
         for key, rows in read_fred(download, now).items():
             if result.get(key, {}).get("source") == "BLS":
+                entry = result[key]
+                for stamp, name in rows:
+                    if [stamp, name] in entry["rows"] or (stamp, name) in entry["rows"]:
+                        metrics = entry.setdefault("figures", {}).setdefault(stamp + "|" + name, {})
+                        metrics["schedule_confirmed"] = now.isoformat()
                 continue
             previous = result.get(key, {})
             names = {title for _, title in rows}

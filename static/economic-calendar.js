@@ -98,6 +98,9 @@ document.addEventListener('DOMContentLoaded', function () {
             if (meta.refresh_attempt) labels.push('Last sync attempt ' + stamp(meta.refresh_attempt));
             if (meta.last_updated) labels.push('BLS schedule ' + stamp(meta.last_updated));
             if (meta.schedule_partial) labels.push('Partial BLS coverage');
+            else if (meta.last_updated && Date.now() - Date.parse(meta.last_updated) > 36 * 3600000) {
+                labels.push('Older BLS schedule');
+            }
             if (published) labels.push(published + ' of ' + events.length + ' actuals');
             lastUpdated.textContent = labels.join(' · ') || 'Update time unavailable';
             staleWarning.hidden = !warning;
