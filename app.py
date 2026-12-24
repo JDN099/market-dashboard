@@ -362,6 +362,8 @@ def economic_calendar_events():
             "last_updated": utc_iso(result.last_updated) if result.last_updated else None,
             "stale": result.stale,
             "warning": result.warning,
+            "refresh_attempt": utc_iso(result.refresh_attempt) if result.refresh_attempt else None,
+            "schedule_partial": result.schedule_partial,
             "timezone": "UTC",
         },
     })
@@ -552,4 +554,3 @@ def remove_from_watchlist():
 
 if __name__ == "__main__":
     app.run(debug=debug_enabled())
-

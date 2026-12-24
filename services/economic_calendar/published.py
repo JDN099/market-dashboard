@@ -25,10 +25,17 @@ def read(data, start, end, countries, importances, now):
     events = []
     checked = now
     partial = False
+    attempts = []
+    def uncertain(metrics, stamp, incomplete=False):
+        confirmed = metrics.get("schedule_confirmed")
+        if confirmed and timedelta(0) <= now - datetime.fromisoformat(confirmed) <= timedelta(hours=36):
+            return False
+        return incomplete or not timedelta(0) <= now - stamp <= timedelta(hours=36)
     day = start.replace(day=1)
     while day <= end:
         key = day.strftime("%Y/%m")
         entry = data[key]
+        attempts.append(datetime.fromisoformat(entry.get("refresh_attempt", entry["checked"])))
         stamp = datetime.fromisoformat(entry["checked"])
         if entry.get("source") == "Economy Facts":
             stamp = min(stamp, datetime.fromisoformat(entry["generated"]))
@@ -53,6 +60,8 @@ def read(data, start, end, countries, importances, now):
                     source=metrics.get("origin") or ("BLS via FRED" if fed else ("BLS via Economy Facts" if facts else BLS_SOURCE)),
                     source_url=SOURCES.get(metrics.get("origin")) or ("https://fred.stlouisfed.org/releases/calendar" if fed else ("https://economyfacts.us/calendar" if facts else BLS_SCHEDULE_URL)),
                     reporting_period=detail or None, actual=metrics.get("actual") if dt <= now else None,
+                    actual_updated=metrics.get("actual_updated"),
+                    timing_uncertain=uncertain(metrics, stamp, bool(entry.get("partial") or entry.get("source") == "FRED") and name not in titles),
                     forecast=metrics.get("forecast"), previous=metrics.get("previous"),
                 ))
         for ref, info in entry.get("macro", {}).items():
@@ -64,6 +73,7 @@ def read(data, start, end, countries, importances, now):
             detail = " · ".join(filter(None, [metrics.get("measure"), metrics.get("period"), info.get("note")]))
             source = metrics.get("origin", info["source"])
             urls = {
+                "BLS": BLS_SCHEDULE_URL,
                 "Forex Factory": "https://www.forexfactory.com/calendar",
                 "Federal Reserve": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
                 "BEA": "https://www.bea.gov/news/current-releases",
@@ -71,7 +81,13 @@ def read(data, start, end, countries, importances, now):
                 "FRED": "https://fred.stlouisfed.org/",
                 "EIA": "https://www.eia.gov/petroleum/supply/weekly/",
             }
+            macro_stamp = stamp
+            if "Economy Facts" in info["source"]:
+                macro_stamp = datetime.fromisoformat(entry.get("macro_generated", entry.get("generated", entry["checked"])))
             events.append(CalendarEvent(
+                actual_updated=metrics.get("actual_updated"),
+                timing_uncertain=uncertain(metrics, macro_stamp,
+                    bool(info.get("note", "").startswith(("Estimated", "Tentative"))) or info["source"] == "Forex Factory"),
                 id=f"macro-{value}-{name}", name=name, provider=source.lower().replace(" ", ""),
                 scheduled_at=dt, importance=info["impact"], country="US", currency="USD",
                 source=source, source_url=urls.get(source, "https://economyfacts.us/calendar"),
@@ -80,10 +96,10 @@ def read(data, start, end, countries, importances, now):
             ))
         day = (day + timedelta(days=32)).replace(day=1)
     events.sort(key=lambda e: (e.scheduled_at, {"high":0,"medium":1,"low":2}[e.importance]))
-    stale = partial or now - checked > timedelta(hours=36)
+    stale = partial or now - checked > timedelta(hours=36) or any(e.timing_uncertain and e.actual is None for e in events)
     warning = ("Only selected releases were verified. Other release dates may have changed."
                if partial else "The schedule may be outdated. Figures refresh separately.")
-    return CalendarResult(events, sorted({e.provider for e in events} or {"bls"}), checked, stale, warning if stale else None)
+    return CalendarResult(events, sorted({e.provider for e in events} or {"bls"}), checked, stale, warning if stale else None, min(attempts, default=None), partial)
 
 
 class PublishedCalendar(CalendarService):
@@ -110,6 +126,6 @@ class PublishedCalendar(CalendarService):
             pair = updates.get((event.scheduled_at, event.name))
             if pair:
                 value, source = pair
-                event = replace(event, actual=value, source=source, source_url=SOURCES[source])
+                event = replace(event, actual=value, actual_updated=None, source=source, source_url=SOURCES[source])
             events.append(event)
         return replace(result, events=events)

@@ -20,6 +20,28 @@ def download(url):
     return response.stdout.decode("utf-8-sig")
 
 
+def check_bls(result, now, download):
+    """Verify current and next month independently of the rolling aggregator."""
+    from bls_month import parse_month, URL as month_url
+    first = now.date().replace(day=1)
+    for date in (first, first + timedelta(days=32)):
+        key = date.strftime("%Y/%m")
+        try:
+            rows = sorted(set(parse_month(download(month_url.format(month=key)))))
+            names = {name for _, name in rows}
+            required = {"Consumer Price Index", "Producer Price Index", "Employment Situation"}
+            if (not 5 <= len(rows) <= 150 or not required <= names
+                    or any(not stamp.startswith(key.replace("/", "-")) for stamp, _ in rows)):
+                raise ValueError("Incomplete BLS schedule")
+        except (OSError, ValueError, TypeError) as exc:
+            print("::warning::BLS list unavailable", key, type(exc).__name__)
+            continue
+        entry = result.setdefault(key, {})
+        entry.update(rows=rows, checked=now.isoformat(), partial=False,
+                     source="BLS", verified_titles=sorted(names))
+        print("Verified BLS list", key, len(rows))
+
+
 def main():
     path = Path("calendar.json")
     old = json.loads(path.read_text()) if path.exists() else {}
@@ -44,6 +66,8 @@ def main():
         if key < current:
             continue
         previous = result.get(key, {})
+        if previous.get("source") == "BLS" and generated <= previous["checked"]:
+            continue
         baseline = backup["months"].get(key, [])
         if baseline:
             labels = {(stamp, title.rsplit(" (", 1)[0]): title for stamp, title in baseline
@@ -76,9 +100,12 @@ def main():
         result[key] = {"checked": now.isoformat(), "rows": sorted(rows), "partial": len(rows) < 5,
                        "source": "Economy Facts", "generated": generated, "credit": CREDIT}
         fresh.append(key)
-    if not fresh:
+    check_bls(result, now, download)
+    if not fresh and result.get(current, {}).get("source") != "BLS":
         print("::warning::No full months available. Checking limited FRED dates.")
         for key, rows in read_fred(download, now).items():
+            if result.get(key, {}).get("source") == "BLS":
+                continue
             previous = result.get(key, {})
             names = {title for _, title in rows}
             for title in names.copy():
@@ -101,6 +128,19 @@ def main():
     refresh(result, now, download)
     update(result, now, download)
     fred_values(result, now, download)
+    for key, entry in result.items():
+        entry["refresh_attempt"] = now.isoformat()
+        if events:
+            entry["macro_generated"] = generated
+        elif "macro_generated" in old.get(key, {}):
+            entry["macro_generated"] = old[key]["macro_generated"]
+        for ref, metrics in entry.get("figures", {}).items():
+            before = old.get(key, {}).get("figures", {}).get(ref, {})
+            if metrics.get("actual") is not None:
+                if metrics["actual"] != before.get("actual"):
+                    metrics["actual_updated"] = now.isoformat()
+                elif before.get("actual_updated"):
+                    metrics["actual_updated"] = before["actual_updated"]
     path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("Calendar months refreshed", fresh)
 

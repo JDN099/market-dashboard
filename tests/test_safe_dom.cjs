@@ -159,3 +159,10 @@ test('ETF detail shows asset type and a stale-data label', () => {
         true
     );
 });
+
+test('quote observation and retrieval dates are distinct', () => {
+    const quote = {provider_timestamp: '2026-12-23T00:00:00+00:00', fetched_at: 1798117200};
+    assert.match(MarketDom.quoteTime(quote), /Quote Dec 23 · Fetched /);
+    assert.match(MarketDom.quoteTime(quote, true), /^Fetched/);
+    assert.equal(MarketDom.quoteTime({}), '');
+});

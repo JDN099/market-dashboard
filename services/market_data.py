@@ -99,7 +99,7 @@ class MarketDataService:
         self.history_ttl = history_ttl
         self.history_stale_ttl = history_stale_ttl
         self.error_ttl = error_ttl
-        self.clock = clock or time.monotonic
+        self.clock = clock or time.time
         self.credit_budget = credit_budget or CreditBudget(clock=self.clock)
         self._quotes = {}
         self._quote_errors = {}
@@ -152,7 +152,7 @@ class MarketDataService:
 
             for symbol in missing:
                 if symbol in fetched:
-                    quotes[symbol] = quote_state(fetched[symbol], stale=False)
+                    quotes[symbol] = quote_state(fetched[symbol], stale=False, fetched_at=now)
                     continue
                 provider_error_value = provider_errors.get(
                     symbol,
@@ -272,12 +272,12 @@ class MarketDataService:
             for symbol in symbols:
                 entry = self._quotes.get(symbol)
                 if entry and now - entry.created_at < self.quote_ttl:
-                    quotes[symbol] = quote_state(entry.value, stale=False)
+                    quotes[symbol] = quote_state(entry.value, stale=False, fetched_at=entry.created_at)
                     continue
                 recent_error = self._quote_errors.get(symbol)
                 if recent_error and now - recent_error.created_at < self.error_ttl:
                     if entry and now - entry.created_at < self.quote_stale_ttl:
-                        quotes[symbol] = quote_state(entry.value, stale=True)
+                        quotes[symbol] = quote_state(entry.value, stale=True, fetched_at=entry.created_at)
                     else:
                         errors[symbol] = state_message(recent_error.value)
                     continue
@@ -314,7 +314,7 @@ class MarketDataService:
             entry = self._quotes.get(symbol)
             self._quote_errors[symbol] = CacheEntry(now, state)
         if entry and now - entry.created_at < self.quote_stale_ttl:
-            quotes[symbol] = quote_state(entry.value, stale=True)
+            quotes[symbol] = quote_state(entry.value, stale=True, fetched_at=entry.created_at)
         else:
             errors[symbol] = state_message(state)
 
@@ -340,8 +340,10 @@ class MarketDataService:
             errors[symbol] = state_message(state, history=True)
 
 
-def quote_state(quote, stale):
+def quote_state(quote, stale, fetched_at=None):
     result = dict(quote)
+    if fetched_at and fetched_at > 1_000_000_000:
+        result["fetched_at"] = int(fetched_at)
     result["provider"] = "Twelve Data"
     result["delayed"] = True
     result["stale"] = stale

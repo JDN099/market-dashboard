@@ -48,7 +48,7 @@ def add_macro(data, old, events, weekly, now):
                 extra.setdefault(month, {})[ref] = info
         for stamp, name in entry["rows"]:
             for related in RELATED.get(name, []):
-                add(stamp, related, "BLS via Economy Facts")
+                add(stamp, related, "BLS" if entry.get("source") == "BLS" else "BLS via Economy Facts")
     for e in events:
         kind = e.get("kind")
         if e.get("agency") == "bls" or e.get("allDay") or not e.get("startUtc"):
@@ -96,6 +96,9 @@ def add_macro(data, old, events, weekly, now):
     for month, entry in data.items():
         entry["macro"] = extra.get(month, {})
         for ref in entry["macro"]:
+            stamp, name = ref.split("|", 1)
+            if any(s == stamp and WEEKLY.get(t) == name for s, t in weekly):
+                entry.setdefault("figures", {}).setdefault(ref, {})["schedule_confirmed"] = now.isoformat()
             if ref in old.get(month, {}).get("figures", {}):
                 figures = entry.setdefault("figures", {})
                 figures[ref] = {**old[month]["figures"][ref], **figures.get(ref, {})}

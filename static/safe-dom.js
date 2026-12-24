@@ -78,6 +78,26 @@ const MarketDom = (() => {
         return articleElement;
     }
 
+    function quoteTime(quote, compact = false) {
+        const stamp = quote.provider_timestamp;
+        const date = value => new Date(typeof value === 'number' ? value * 1000 : value);
+        const format = (value, dayOnly = false) => {
+            const d = date(value);
+            if (!Number.isFinite(d.getTime())) return '';
+            const options = {month: 'short', day: 'numeric'};
+            if (dayOnly) options.timeZone = 'UTC';
+            else Object.assign(options, {hour: 'numeric', minute: '2-digit', timeZoneName: 'short'});
+            return d.toLocaleString('en-US', options);
+        };
+        const parts = [];
+        if (stamp && !compact) {
+            const label = format(stamp, typeof stamp === 'string' && stamp.includes('T00:00:00'));
+            if (label) parts.push('Quote ' + label);
+        }
+        if (quote.fetched_at) parts.push('Fetched ' + format(quote.fetched_at));
+        return parts.join(' · ');
+    }
+
     function renderQuoteDetail(container, quote, formatters, domDocument = document) {
         const hasChange = Number.isFinite(quote.change);
         const isPositive = hasChange && quote.change >= 0;
@@ -96,6 +116,12 @@ const MarketDom = (() => {
         const name = domDocument.createElement('p');
         name.textContent = String(quote.name || quote.symbol || '');
         identity.append(eyebrow, symbol, name);
+        const timing = quoteTime(quote);
+        if (timing) {
+            const note = domDocument.createElement('p');
+            note.textContent = (quote.stale ? 'Cached' : 'Delayed') + ' · ' + timing;
+            identity.appendChild(note);
+        }
         if (quote.stale) {
             const state = domDocument.createElement('span');
             state.className = 'data-state-label data-state-label--stale';
@@ -149,6 +175,7 @@ const MarketDom = (() => {
     }
 
     return {
+        quoteTime,
         safeArticleUrl,
         renderNewsState,
         createNewsArticle,

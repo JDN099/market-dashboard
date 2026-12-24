@@ -52,4 +52,5 @@ class WindowTests(unittest.TestCase):
             with patch.object(rw, "lookup", return_value={"Consumer Price Index":("0.3%","BLS")}):
                 rw.publish(path, self.dt+timedelta(minutes=2))
             metrics = json.loads(path.read_text())["2027/01"]["figures"][ref]
+            self.assertEqual(metrics.pop("actual_updated"), (self.dt + timedelta(minutes=2)).isoformat())
             self.assertEqual(metrics, dict(actual="0.3%", forecast="0.2%", origin="BLS"))

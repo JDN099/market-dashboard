@@ -184,7 +184,7 @@ def publish(path, now):
     updates = collect(due, now, timeout=20)
     for key, (value, origin) in updates.items():
         month, ref = due[key]
-        month.setdefault("figures", {}).setdefault(ref, {}).update(actual=value, origin=origin)
+        month.setdefault("figures", {}).setdefault(ref, {}).update(actual=value, origin=origin, actual_updated=now.isoformat())
     if updates:
         path.write_text(json.dumps(data, indent=2, sort_keys=True)+"\n")
     print("Release window updates", len(updates))

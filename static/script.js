@@ -260,6 +260,7 @@ function renderSelectedHistory(detail, quote, retry = true) {
         start.textContent = MarketCharts.formatHistoryDate(points[0].time, period);
         const end = document.createElement('span');
         end.textContent = MarketCharts.formatHistoryDate(points[points.length - 1].time, period);
+        end.textContent = 'Last bar · ' + end.textContent;
         dates.append(start, end);
         content.replaceChildren(chart, dates);
     }).catch((error) => {
@@ -303,6 +304,12 @@ function buildCard(quote, selected = false) {
     footer.className = 'card-footer';
     footer.append(movement, sparkline);
     card.append(heading, price, footer);
+    if (quote.fetched_at) {
+        const stamp = document.createElement('small');
+        stamp.textContent = MarketDom.quoteTime(quote, true);
+        stamp.title = MarketDom.quoteTime(quote);
+        card.appendChild(stamp);
+    }
 
     if (quote.stale) {
         const state = document.createElement('span');

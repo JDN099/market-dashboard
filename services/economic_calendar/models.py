@@ -24,6 +24,8 @@ class CalendarEvent:
     source: str
     source_url: str
     status: str = "scheduled"
+    actual_updated: str | None = None
+    timing_uncertain: bool = False
 
     def to_dict(self):
         return {
@@ -40,6 +42,8 @@ class CalendarEvent:
             "source": self.source,
             "source_url": self.source_url,
             "status": self.status,
+            "actual_updated": self.actual_updated,
+            "timing_uncertain": self.timing_uncertain,
         }
 
 
@@ -50,3 +54,5 @@ class CalendarResult:
     last_updated: datetime | None
     stale: bool = False
     warning: str | None = None
+    refresh_attempt: datetime | None = None
+    schedule_partial: bool = False

@@ -116,6 +116,8 @@ def enrich(result, old, now, download, events=None):
                 if slug == "gdp":
                     match = next((ff[(stamp, v)] for v in ("Advance GDP q/q", "Prelim GDP q/q", "Final GDP q/q")
                                   if (stamp, v) in ff), {})
+                if match:
+                    metrics["schedule_confirmed"] = now.isoformat()
                 for field in ("previous", "forecast"):
                     raw = match.get(field)
                     if field == "previous" and metrics.get("origin") == "BEA":

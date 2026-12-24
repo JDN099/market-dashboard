@@ -118,6 +118,14 @@ const EconomicCalendarUi = (() => {
             period.textContent = String(event.reporting_period);
             identity.appendChild(period);
         }
+        if ((event.actual != null && event.actual_updated) ||
+                (event.actual == null && event.timing_uncertain)) {
+            const timing = domDocument.createElement('span');
+            timing.className = 'calendar-reporting-period';
+            timing.textContent = event.actual == null ? 'Time unconfirmed'
+                : formatLastUpdated(event.actual_updated, options).replace(/^Updated /, 'Result recorded ');
+            identity.appendChild(timing);
+        }
         const sourceUrl = safeSourceUrl(event.source_url);
         if (sourceUrl) {
             const source = domDocument.createElement('a');

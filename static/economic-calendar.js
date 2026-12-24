@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
             for (const event of events) {
                 const key = JSON.stringify([event.scheduled_at, event.name]);
                 if (event.actual != null) {
-                    known.set(key, {actual: event.actual, source: event.source, source_url: event.source_url});
+                    known.set(key, {actual: event.actual, actual_updated: event.actual_updated, source: event.source, source_url: event.source_url});
                 } else if (known.has(key)) {
                     Object.assign(event, known.get(key));
                 }
@@ -87,12 +87,24 @@ document.addEventListener('DOMContentLoaded', function () {
                 EconomicCalendarUi.renderEvents(eventList, events);
             }
             const meta = data.meta || {};
-            status.textContent = meta.stale ? 'Stale data' : 'Official source';
-            lastUpdated.textContent = EconomicCalendarUi.formatLastUpdated(meta.last_updated);
-            staleWarning.hidden = !meta.stale;
-            if (meta.stale) {
-                staleWarning.textContent = meta.warning || 'Showing stored events because the official source is temporarily unavailable.';
-                staleWarning.hidden = false;
+            const published = events.filter(e => e.actual != null).length;
+            const complete = events.length > 0 && published === events.length;
+            const uncertain = events.some(e => e.actual == null && e.timing_uncertain);
+            const warning = uncertain || (meta.stale && (!events.length || !meta.refresh_attempt));
+            status.textContent = complete ? 'Results published' : warning ? 'Check schedule'
+                : published ? 'Partial results' : 'Scheduled';
+            const stamp = value => EconomicCalendarUi.formatLastUpdated(value).replace(/^Updated /, '');
+            const labels = [];
+            if (meta.refresh_attempt) labels.push('Last sync attempt ' + stamp(meta.refresh_attempt));
+            if (meta.last_updated) labels.push('BLS schedule ' + stamp(meta.last_updated));
+            if (meta.schedule_partial) labels.push('Partial BLS coverage');
+            if (published) labels.push(published + ' of ' + events.length + ' actuals');
+            lastUpdated.textContent = labels.join(' · ') || 'Update time unavailable';
+            staleWarning.hidden = !warning;
+            if (warning) {
+                staleWarning.textContent = uncertain
+                    ? 'Some release times could not be confirmed recently. Check the source before relying on them.'
+                    : meta.warning || 'The schedule may be out of date.';
             }
         } catch (error) {
             if (currentRequestId !== requestId) {
