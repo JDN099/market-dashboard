@@ -73,7 +73,7 @@
       }
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2026-11-03T15:00",
@@ -118,7 +118,7 @@
     ]
   },
   "2026/12": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T04:28:36+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2026-12-01T15:00|Job Openings and Labor Turnover Survey": {
@@ -230,12 +230,12 @@
       "2026-12-22T15:00|Consumer Confidence": {
         "forecast": "101.6",
         "previous": "103.3",
-        "schedule_confirmed": "2026-12-24T04:28:00.467030+00:00"
+        "schedule_confirmed": "2026-12-24T04:29:35.133100+00:00"
       },
       "2026-12-22T15:00|Richmond Manufacturing Index": {
         "forecast": "4",
         "previous": "3",
-        "schedule_confirmed": "2026-12-24T04:28:00.467030+00:00"
+        "schedule_confirmed": "2026-12-24T04:29:35.133100+00:00"
       },
       "2026-12-23T13:30|Core Durable Goods Orders": {
         "actual": "-0.2%",
@@ -243,7 +243,7 @@
         "measure": "Monthly change",
         "origin": "FRED",
         "previous": "0.5%",
-        "schedule_confirmed": "2026-12-24T04:28:00.467030+00:00"
+        "schedule_confirmed": "2026-12-24T04:29:35.133100+00:00"
       },
       "2026-12-23T13:30|Core PCE Price Index": {
         "actual": "0.2%",
@@ -251,7 +251,7 @@
         "measure": "Monthly change",
         "origin": "BEA",
         "previous": "0.3%",
-        "schedule_confirmed": "2026-12-24T04:28:00.467030+00:00",
+        "schedule_confirmed": "2026-12-24T04:29:35.133100+00:00",
         "weekly": true
       },
       "2026-12-23T13:30|Durable Goods Orders": {
@@ -260,7 +260,7 @@
         "measure": "Monthly change",
         "origin": "FRED",
         "previous": "0.2%",
-        "schedule_confirmed": "2026-12-24T04:28:00.467030+00:00"
+        "schedule_confirmed": "2026-12-24T04:29:35.133100+00:00"
       },
       "2026-12-23T13:30|Initial Jobless Claims": {
         "actual": "181K",
@@ -269,7 +269,7 @@
         "observed_week": "2026-12-19",
         "origin": "DOL",
         "previous": "181K",
-        "schedule_confirmed": "2026-12-24T04:28:00.467030+00:00",
+        "schedule_confirmed": "2026-12-24T04:29:35.133100+00:00",
         "weekly": true
       },
       "2026-12-23T13:30|Personal Income": {
@@ -278,7 +278,7 @@
         "measure": "Monthly change",
         "origin": "BEA",
         "previous": "0.8%",
-        "schedule_confirmed": "2026-12-24T04:28:00.467030+00:00",
+        "schedule_confirmed": "2026-12-24T04:29:35.133100+00:00",
         "weekly": true
       },
       "2026-12-23T13:30|Personal Spending": {
@@ -287,7 +287,7 @@
         "measure": "Monthly change",
         "origin": "BEA",
         "previous": "0.2%",
-        "schedule_confirmed": "2026-12-24T04:28:00.467030+00:00",
+        "schedule_confirmed": "2026-12-24T04:29:35.133100+00:00",
         "weekly": true
       },
       "2026-12-23T13:30|Real GDP": {
@@ -296,7 +296,7 @@
         "measure": "Annualized q/q",
         "origin": "BEA",
         "previous": "4.3%",
-        "schedule_confirmed": "2026-12-24T04:28:00.467030+00:00",
+        "schedule_confirmed": "2026-12-24T04:29:35.133100+00:00",
         "weekly": true
       },
       "2026-12-23T15:00|New Home Sales": {
@@ -304,7 +304,7 @@
         "forecast": "655K",
         "origin": "FRED",
         "previous": "701K",
-        "schedule_confirmed": "2026-12-24T04:28:00.467030+00:00"
+        "schedule_confirmed": "2026-12-24T04:29:35.133100+00:00"
       },
       "2026-12-23T15:30|Crude Oil Inventories": {
         "actual": "0.828M",
@@ -312,7 +312,7 @@
         "observed_week": "2026-12-18",
         "origin": "EIA",
         "previous": "-2.1M",
-        "schedule_confirmed": "2026-12-24T04:28:00.467030+00:00"
+        "schedule_confirmed": "2026-12-24T04:29:35.133100+00:00"
       },
       "2026-12-24T13:30|Initial Jobless Claims": {
         "measure": "Weekly claims"
@@ -336,7 +336,7 @@
       "2026-12-04T13:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2026-12-07T15:00|Quarterly Financial Report: Manufacturing, Mining, Wholesale Trade, and Selected Service Industries (Q3 2026)": {
         "impact": "medium",
@@ -381,12 +381,12 @@
       "2026-12-10T13:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2026-12-10T13:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2026-12-10T13:30|Initial Jobless Claims": {
         "impact": "high",
@@ -401,7 +401,7 @@
       "2026-12-15T13:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2026-12-16T13:30|Retail Sales": {
         "impact": "high",
@@ -520,8 +520,8 @@
       }
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
-    "partial": true,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "partial": false,
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2026-12-01T15:00",
@@ -538,10 +538,6 @@
       [
         "2026-12-04T13:30",
         "Employment Situation"
-      ],
-      [
-        "2026-12-08T13:30",
-        "Productivity and Costs"
       ],
       [
         "2026-12-08T13:30",
@@ -577,10 +573,6 @@
       ],
       [
         "2026-12-18T15:00",
-        "Work Experience of the Population"
-      ],
-      [
-        "2026-12-18T15:00",
         "Work Experience of the Population (Annual)"
       ],
       [
@@ -588,24 +580,25 @@
         "Metropolitan Area Employment and Unemployment (Monthly)"
       ]
     ],
-    "source": "Economy Facts",
+    "source": "BLS",
     "verified_titles": [
       "College Enrollment and Work Activity of High School Graduates",
       "Consumer Price Index",
       "County Employment and Wages",
       "Employer Costs for Employee Compensation",
       "Employment Situation",
+      "Job Openings and Labor Turnover Survey",
       "Metropolitan Area Employment and Unemployment (Monthly)",
       "Producer Price Index",
-      "Productivity and Costs",
+      "Productivity and Costs (R)",
       "Real Earnings",
       "State Employment and Unemployment (Monthly)",
       "U.S. Import and Export Price Indexes",
-      "Work Experience of the Population"
+      "Work Experience of the Population (Annual)"
     ]
   },
   "2027/01": {
-    "checked": "2026-12-24T04:28:00.467030+00:00",
+    "checked": "2026-12-24T02:27:12.079755+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-01-05T15:00|Job Openings and Labor Turnover Survey": {
@@ -719,7 +712,7 @@
       "2027-01-08T13:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-01-08T15:00|Monthly Wholesale Trade (November 2026)": {
         "impact": "medium",
@@ -734,17 +727,17 @@
       "2027-01-13T13:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-01-13T13:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-01-14T13:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-01-14T13:30|Initial Jobless Claims": {
         "impact": "high",
@@ -844,7 +837,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2027-01-05T15:00",
@@ -891,10 +884,23 @@
         "Employment Cost Index"
       ]
     ],
-    "source": "Economy Facts"
+    "source": "BLS",
+    "verified_titles": [
+      "Consumer Price Index",
+      "Employment Cost Index",
+      "Employment Situation",
+      "Job Openings and Labor Turnover Survey",
+      "Occupational Requirements in the United States",
+      "Producer Price Index",
+      "Quarterly Data Series on Business Employment Dynamics",
+      "Real Earnings",
+      "State Employment and Unemployment (Monthly)",
+      "U.S. Import and Export Price Indexes",
+      "Usual Weekly Earnings of Wage and Salary Workers"
+    ]
   },
   "2027/02": {
-    "checked": "2026-12-24T04:28:00.467030+00:00",
+    "checked": "2026-12-24T02:27:12.079755+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-02-02T15:00|Job Openings and Labor Turnover Survey": {
@@ -997,7 +1003,7 @@
       "2027-02-05T13:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-02-05T20:00|Consumer Credit (G.19, December 2026)": {
         "impact": "medium",
@@ -1012,12 +1018,12 @@
       "2027-02-11T13:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-02-11T13:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-02-11T13:30|Initial Jobless Claims": {
         "impact": "high",
@@ -1027,7 +1033,7 @@
       "2027-02-12T13:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-02-17T13:30|Retail Sales": {
         "impact": "high",
@@ -1117,7 +1123,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2027-02-02T15:00",
@@ -1160,10 +1166,22 @@
         "Major Work Stoppages (Annual)"
       ]
     ],
-    "source": "Economy Facts"
+    "source": "BLS",
+    "verified_titles": [
+      "Consumer Price Index",
+      "Employment Situation",
+      "Job Openings and Labor Turnover Survey",
+      "Major Work Stoppages (Annual)",
+      "Metropolitan Area Employment and Unemployment (Monthly)",
+      "Producer Price Index",
+      "Productivity and Costs (P)",
+      "Real Earnings",
+      "U.S. Import and Export Price Indexes",
+      "Union Membership (Annual)"
+    ]
   },
   "2027/03": {
-    "checked": "2026-12-24T04:28:00.467030+00:00",
+    "checked": "2026-12-24T02:27:12.079755+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-03-04T13:30|Initial Jobless Claims": {
@@ -1262,7 +1280,7 @@
       "2027-03-05T13:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-03-05T20:00|Consumer Credit (G.19, January 2027)": {
         "impact": "medium",
@@ -1277,12 +1295,12 @@
       "2027-03-10T13:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-03-10T13:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-03-10T15:00|Monthly Wholesale Trade (January 2027)": {
         "impact": "medium",
@@ -1302,7 +1320,7 @@
       "2027-03-12T13:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-03-15T13:15|Capacity Utilization": {
         "impact": "high",
@@ -1412,7 +1430,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2027-03-03T15:00",
@@ -1471,10 +1489,24 @@
         "Job Openings and Labor Turnover Survey"
       ]
     ],
-    "source": "Economy Facts"
+    "source": "BLS",
+    "verified_titles": [
+      "Consumer Price Index",
+      "County Employment and Wages",
+      "Employer Costs for Employee Compensation",
+      "Employment Situation",
+      "Job Openings and Labor Turnover Survey",
+      "Metropolitan Area Employment and Unemployment (Monthly)",
+      "People with a Disability: Labor Force Characteristics",
+      "Producer Price Index",
+      "Productivity and Costs (R)",
+      "Real Earnings",
+      "State Employment and Unemployment (Monthly)",
+      "U.S. Import and Export Price Indexes"
+    ]
   },
   "2027/04": {
-    "checked": "2026-12-24T04:28:00.467030+00:00",
+    "checked": "2026-12-24T02:27:12.079755+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-04-01T12:30|Initial Jobless Claims": {
@@ -1565,7 +1597,7 @@
       "2027-04-02T12:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-04-02T14:00|Manufacturers' Shipments, Inventories and Orders (February 2027)": {
         "impact": "medium",
@@ -1595,17 +1627,17 @@
       "2027-04-13T12:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-04-13T12:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-04-14T12:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-04-15T12:30|Initial Jobless Claims": {
         "impact": "high",
@@ -1710,7 +1742,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2027-04-02T12:30",
@@ -1773,10 +1805,26 @@
         "Employment Cost Index"
       ]
     ],
-    "source": "Economy Facts"
+    "source": "BLS",
+    "verified_titles": [
+      "College Enrollment and Work Activity of High School Graduates",
+      "Consumer Price Index",
+      "Employment Characteristics of Families",
+      "Employment Cost Index",
+      "Employment Situation",
+      "Employment Situation of Veterans",
+      "Metropolitan Area Employment and Unemployment (Monthly)",
+      "Occupational Employment and Wages",
+      "Producer Price Index",
+      "Quarterly Data Series on Business Employment Dynamics",
+      "Real Earnings",
+      "State Employment and Unemployment (Monthly)",
+      "U.S. Import and Export Price Indexes",
+      "Usual Weekly Earnings of Wage and Salary Workers"
+    ]
   },
   "2027/05": {
-    "checked": "2026-12-24T04:28:00.467030+00:00",
+    "checked": "2026-12-24T02:27:12.079755+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-05-04T14:00|Job Openings and Labor Turnover Survey": {
@@ -1874,7 +1922,7 @@
       "2027-05-07T12:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-05-07T19:00|Consumer Credit (G.19, March 2027)": {
         "impact": "medium",
@@ -1889,17 +1937,17 @@
       "2027-05-12T12:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-05-12T12:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-05-13T12:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-05-13T12:30|Initial Jobless Claims": {
         "impact": "high",
@@ -1994,7 +2042,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2027-05-04T14:00",
@@ -2037,10 +2085,22 @@
         "County Employment and Wages"
       ]
     ],
-    "source": "Economy Facts"
+    "source": "BLS",
+    "verified_titles": [
+      "Consumer Price Index",
+      "County Employment and Wages",
+      "Employment Situation",
+      "Job Openings and Labor Turnover Survey",
+      "Labor Force Characteristics of Foreign-born Workers",
+      "Producer Price Index",
+      "Productivity and Costs (P)",
+      "Real Earnings",
+      "State Employment and Unemployment (Monthly)",
+      "U.S. Import and Export Price Indexes"
+    ]
   },
   "2027/06": {
-    "checked": "2026-12-24T04:28:00.467030+00:00",
+    "checked": "2026-12-24T02:27:12.079755+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-06-02T14:00|Job Openings and Labor Turnover Survey": {
@@ -2139,7 +2199,7 @@
       "2027-06-04T12:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-06-07T19:00|Consumer Credit (G.19, April 2027)": {
         "impact": "medium",
@@ -2174,12 +2234,12 @@
       "2027-06-10T12:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-06-10T12:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-06-10T12:30|Initial Jobless Claims": {
         "impact": "high",
@@ -2194,7 +2254,7 @@
       "2027-06-11T12:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-06-16T12:30|Retail Sales": {
         "impact": "high",
@@ -2289,7 +2349,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2027-06-02T14:00",
@@ -2344,10 +2404,23 @@
         "Metropolitan Area Employment and Unemployment (Monthly)"
       ]
     ],
-    "source": "Economy Facts"
+    "source": "BLS",
+    "verified_titles": [
+      "American Time Use Survey",
+      "Consumer Price Index",
+      "Employer Costs for Employee Compensation",
+      "Employment Situation",
+      "Job Openings and Labor Turnover Survey",
+      "Metropolitan Area Employment and Unemployment (Monthly)",
+      "Producer Price Index",
+      "Productivity and Costs (R)",
+      "Real Earnings",
+      "State Employment and Unemployment (Monthly)",
+      "U.S. Import and Export Price Indexes"
+    ]
   },
   "2027/07": {
-    "checked": "2026-12-24T04:28:00.467030+00:00",
+    "checked": "2026-12-24T02:27:12.079755+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-07-01T12:30|Initial Jobless Claims": {
@@ -2438,7 +2511,7 @@
       "2027-07-02T12:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-07-02T14:00|Manufacturers' Shipments, Inventories and Orders (May 2027)": {
         "impact": "medium",
@@ -2468,17 +2541,17 @@
       "2027-07-14T12:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-07-14T12:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-07-15T12:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-07-15T12:30|Initial Jobless Claims": {
         "impact": "high",
@@ -2583,7 +2656,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2027-07-02T12:30",
@@ -2626,10 +2699,22 @@
         "Employment Cost Index"
       ]
     ],
-    "source": "Economy Facts"
+    "source": "BLS",
+    "verified_titles": [
+      "Consumer Price Index",
+      "Employment Cost Index",
+      "Employment Situation",
+      "Metropolitan Area Employment and Unemployment (Monthly)",
+      "Producer Price Index",
+      "Quarterly Data Series on Business Employment Dynamics",
+      "Real Earnings",
+      "State Employment and Unemployment (Monthly)",
+      "U.S. Import and Export Price Indexes",
+      "Usual Weekly Earnings of Wage and Salary Workers"
+    ]
   },
   "2027/08": {
-    "checked": "2026-12-24T04:28:00.467030+00:00",
+    "checked": "2026-12-24T02:27:12.079755+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-08-03T14:00|Job Openings and Labor Turnover Survey": {
@@ -2730,7 +2815,7 @@
       "2027-08-06T12:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-08-06T19:00|Consumer Credit (G.19, June 2027)": {
         "impact": "medium",
@@ -2745,17 +2830,17 @@
       "2027-08-10T12:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-08-11T12:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-08-11T12:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-08-12T12:30|Initial Jobless Claims": {
         "impact": "high",
@@ -2850,7 +2935,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2027-08-03T14:00",
@@ -2905,10 +2990,24 @@
         "Job Openings and Labor Turnover Survey"
       ]
     ],
-    "source": "Economy Facts"
+    "source": "BLS",
+    "verified_titles": [
+      "Consumer Price Index",
+      "County Employment and Wages",
+      "Current Employment Statistics Preliminary Benchmark (National)",
+      "Current Employment Statistics Preliminary Benchmark (State and Area)",
+      "Employment Situation",
+      "Job Openings and Labor Turnover Survey",
+      "Producer Price Index",
+      "Productivity and Costs (P)",
+      "Real Earnings",
+      "State Employment and Unemployment (Monthly)",
+      "Summer Youth Labor Force",
+      "U.S. Import and Export Price Indexes"
+    ]
   },
   "2027/09": {
-    "checked": "2026-12-24T04:28:00.467030+00:00",
+    "checked": "2026-12-24T02:27:12.079755+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-09-02T12:30|Initial Jobless Claims": {
@@ -3004,7 +3103,7 @@
       "2027-09-03T12:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-09-07T14:00|Quarterly Financial Report: Manufacturing, Mining, Wholesale Trade, and Selected Service Industries (Q2 2027)": {
         "impact": "medium",
@@ -3039,7 +3138,7 @@
       "2027-09-10T12:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-09-10T14:00|Monthly Wholesale Trade (July 2027)": {
         "impact": "medium",
@@ -3049,12 +3148,12 @@
       "2027-09-14T12:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-09-14T12:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-09-15T18:00|FOMC Rate Decision": {
         "impact": "high",
@@ -3159,7 +3258,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2027-09-01T14:00",
@@ -3210,10 +3309,23 @@
         "Metropolitan Area Employment and Unemployment (Monthly)"
       ]
     ],
-    "source": "Economy Facts"
+    "source": "BLS",
+    "verified_titles": [
+      "Consumer Price Index",
+      "Employee Benefits in the United States",
+      "Employer Costs for Employee Compensation",
+      "Employment Situation",
+      "Metropolitan Area Employment and Unemployment (Monthly)",
+      "Producer Price Index",
+      "Productivity and Costs (R)",
+      "Real Earnings",
+      "State Employment and Unemployment (Monthly)",
+      "U.S. Import and Export Price Indexes",
+      "Unpaid Eldercare in the United States"
+    ]
   },
   "2027/10": {
-    "checked": "2026-12-24T04:28:00.467030+00:00",
+    "checked": "2026-12-24T02:27:12.079755+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-10-05T14:00|Job Openings and Labor Turnover Survey": {
@@ -3324,17 +3436,17 @@
       "2027-10-08T12:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-10-14T12:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-10-14T12:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-10-14T12:30|Initial Jobless Claims": {
         "impact": "high",
@@ -3344,7 +3456,7 @@
       "2027-10-15T12:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-10-15T12:30|Retail Sales": {
         "impact": "high",
@@ -3439,7 +3551,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2027-10-05T14:00",
@@ -3482,10 +3594,22 @@
         "Employment Cost Index"
       ]
     ],
-    "source": "Economy Facts"
+    "source": "BLS",
+    "verified_titles": [
+      "Consumer Price Index",
+      "Employment Cost Index",
+      "Employment Situation",
+      "Job Openings and Labor Turnover Survey",
+      "Producer Price Index",
+      "Quarterly Data Series on Business Employment Dynamics",
+      "Real Earnings",
+      "State Employment and Unemployment (Monthly)",
+      "U.S. Import and Export Price Indexes",
+      "Usual Weekly Earnings of Wage and Salary Workers"
+    ]
   },
   "2027/11": {
-    "checked": "2026-12-24T04:28:00.467030+00:00",
+    "checked": "2026-12-24T02:27:12.079755+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-11-02T14:00|Job Openings and Labor Turnover Survey": {
@@ -3591,7 +3715,7 @@
       "2027-11-05T12:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-11-05T19:00|Consumer Credit (G.19, September 2027)": {
         "impact": "medium",
@@ -3606,12 +3730,12 @@
       "2027-11-10T13:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-11-10T13:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-11-10T13:30|Initial Jobless Claims": {
         "impact": "high",
@@ -3621,7 +3745,7 @@
       "2027-11-12T13:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-11-16T13:30|Retail Sales": {
         "impact": "high",
@@ -3716,7 +3840,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2027-11-02T14:00",
@@ -3763,10 +3887,23 @@
         "State Employment and Unemployment (Monthly)"
       ]
     ],
-    "source": "Economy Facts"
+    "source": "BLS",
+    "verified_titles": [
+      "Consumer Price Index",
+      "Employer-Reported Workplace Injuries and Illnesses (Annual)",
+      "Employment Situation",
+      "Job Openings and Labor Turnover Survey",
+      "Metropolitan Area Employment and Unemployment (Monthly)",
+      "Occupational Requirements in the United States",
+      "Producer Price Index",
+      "Productivity and Costs (P)",
+      "Real Earnings",
+      "State Employment and Unemployment (Monthly)",
+      "U.S. Import and Export Price Indexes"
+    ]
   },
   "2027/12": {
-    "checked": "2026-12-24T04:28:00.467030+00:00",
+    "checked": "2026-12-24T02:27:12.079755+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-12-01T15:00|Job Openings and Labor Turnover Survey": {
@@ -3862,7 +3999,7 @@
       "2027-12-03T13:30|Unemployment Rate": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-12-06T15:00|Quarterly Financial Report: Manufacturing, Mining, Wholesale Trade, and Selected Service Industries (Q3 2027)": {
         "impact": "medium",
@@ -3902,17 +4039,17 @@
       "2027-12-10T13:30|CPI Year over Year": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-12-10T13:30|Core CPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-12-15T13:30|Core PPI": {
         "impact": "high",
         "note": "",
-        "source": "BLS via Economy Facts"
+        "source": "BLS"
       },
       "2027-12-15T13:30|Retail Sales": {
         "impact": "high",
@@ -4012,7 +4149,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T04:28:00.467030+00:00",
+    "refresh_attempt": "2026-12-24T04:29:35.133100+00:00",
     "rows": [
       [
         "2027-12-01T15:00",
@@ -4067,6 +4204,21 @@
         "Work Experience of the Population (Annual)"
       ]
     ],
-    "source": "Economy Facts"
+    "source": "BLS",
+    "verified_titles": [
+      "Census of Fatal Occupational Injuries",
+      "Consumer Price Index",
+      "County Employment and Wages",
+      "Employer Costs for Employee Compensation",
+      "Employment Situation",
+      "Job Openings and Labor Turnover Survey",
+      "Metropolitan Area Employment and Unemployment (Monthly)",
+      "Producer Price Index",
+      "Productivity and Costs (R)",
+      "Real Earnings",
+      "State Employment and Unemployment (Monthly)",
+      "U.S. Import and Export Price Indexes",
+      "Work Experience of the Population (Annual)"
+    ]
   }
 }
