@@ -18,3 +18,17 @@ class PublishedTests(unittest.TestCase):
         month["rows"][0][0] = "2027-02-08T13:30"
         with self.assertRaises(ValueError):
             result()
+
+    def test_macro_time_filter_and_zero(self):
+        now = datetime(2026, 12, 23, 15, tzinfo=timezone.utc)
+        ref = "2026-12-23T13:30|Core PCE Price Index"
+        month = {"checked": now.isoformat(), "rows": [["2026-12-23T15:00", "Real Earnings"]],
+                 "macro": {ref: {"impact": "high", "source": "Economy Facts"}},
+                 "figures": {ref: {"actual": "0.0%", "forecast": "0.2%", "previous": "0.3%"}}}
+        def result(at):
+            return read({"2026/12": month}, now.date(), now.date(), ["US"], ["high"], at).events
+        self.assertEqual(result(now)[0].actual, "0.0%")
+        self.assertEqual(result(now)[0].forecast, "0.2%")
+        self.assertEqual(result(now)[0].previous, "0.3%")
+        month["checked"] = now.replace(hour=10).isoformat()
+        self.assertIsNone(result(now.replace(hour=12))[0].actual)

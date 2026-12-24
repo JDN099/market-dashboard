@@ -52,11 +52,27 @@ def read(data, start, end, countries, importances, now):
                     reporting_period=detail or None, actual=metrics.get("actual") if dt <= now else None,
                     forecast=metrics.get("forecast"), previous=metrics.get("previous"),
                 ))
+        for ref, info in entry.get("macro", {}).items():
+            value, name = ref.split("|", 1)
+            dt = datetime.strptime(value, "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+            if not (start <= dt.date() <= end and "US" in countries and info["impact"] in importances):
+                continue
+            metrics = entry.get("figures", {}).get(ref, {})
+            detail = " · ".join(filter(None, [metrics.get("measure"), metrics.get("period"), info.get("note")]))
+            weekly = info["source"] == "Forex Factory"
+            events.append(CalendarEvent(
+                id=f"macro-{value}-{name}", name=name, provider="forexfactory" if weekly else "economyfacts",
+                scheduled_at=dt, importance=info["impact"], country="US", currency="USD",
+                source=info["source"], source_url="https://www.forexfactory.com/calendar" if weekly else "https://economyfacts.us/calendar",
+                reporting_period=detail or None, actual=metrics.get("actual") if dt <= now else None,
+                forecast=metrics.get("forecast"), previous=metrics.get("previous"),
+            ))
         day = (day + timedelta(days=32)).replace(day=1)
+    events.sort(key=lambda e: (e.scheduled_at, {"high":0,"medium":1,"low":2}[e.importance]))
     stale = partial or now - checked > timedelta(hours=36)
-    warning = ("Only selected releases were verified. Other BLS dates may have changed."
-               if partial else "Showing saved BLS dates. The schedule may have changed.")
-    return CalendarResult(events, ["bls"], checked, stale, warning if stale else None)
+    warning = ("Only selected releases were verified. Other release dates may have changed."
+               if partial else "The schedule may be outdated. Figures refresh separately.")
+    return CalendarResult(events, sorted({e.provider for e in events} or {"bls"}), checked, stale, warning if stale else None)
 
 
 class PublishedCalendar(CalendarService):
