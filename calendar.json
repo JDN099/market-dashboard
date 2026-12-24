@@ -1,6 +1,32 @@
 {
   "2026/11": {
     "checked": "2026-12-23T10:52:09.460892+00:00",
+    "figures": {
+      "2026-11-03T15:00|Job Openings and Labor Turnover Survey": {
+        "actual": "7.52M",
+        "measure": "Job openings",
+        "period": "September 2026",
+        "previous": "7.08M"
+      },
+      "2026-11-06T13:30|Employment Situation": {
+        "actual": "165K",
+        "measure": "Nonfarm payroll change",
+        "period": "October 2026",
+        "previous": "29K"
+      },
+      "2026-11-10T13:30|Consumer Price Index": {
+        "actual": "0.4%",
+        "measure": "CPI \u00b7 monthly change",
+        "period": "October 2026",
+        "previous": "0.6%"
+      },
+      "2026-11-13T13:30|Producer Price Index": {
+        "actual": "0.3%",
+        "measure": "Final demand \u00b7 monthly change",
+        "period": "October 2026",
+        "previous": "1.3%"
+      }
+    },
     "rows": [
       [
         "2026-11-03T15:00",
@@ -47,6 +73,32 @@
   "2026/12": {
     "checked": "2026-12-24T02:30:40.119780+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2026-12-01T15:00|Job Openings and Labor Turnover Survey": {
+        "actual": "7.74M",
+        "measure": "Job openings",
+        "period": "October 2026",
+        "previous": "7.52M"
+      },
+      "2026-12-04T13:30|Employment Situation": {
+        "actual": "-6K",
+        "measure": "Nonfarm payroll change",
+        "period": "November 2026",
+        "previous": "165K"
+      },
+      "2026-12-10T13:30|Consumer Price Index": {
+        "actual": "-0.1%",
+        "measure": "CPI \u00b7 monthly change",
+        "period": "November 2026",
+        "previous": "0.4%"
+      },
+      "2026-12-15T13:30|Producer Price Index": {
+        "actual": "-0.1%",
+        "measure": "Final demand \u00b7 monthly change",
+        "period": "November 2026",
+        "previous": "0.3%"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": true,
     "rows": [
@@ -132,8 +184,26 @@
     ]
   },
   "2027/01": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T02:36:14.834261+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2027-01-05T15:00|Job Openings and Labor Turnover Survey": {
+        "measure": "Job openings",
+        "previous": "7.74M"
+      },
+      "2027-01-08T13:30|Employment Situation": {
+        "measure": "Nonfarm payroll change",
+        "previous": "-6K"
+      },
+      "2027-01-13T13:30|Consumer Price Index": {
+        "measure": "CPI \u00b7 monthly change",
+        "previous": "-0.1%"
+      },
+      "2027-01-14T13:30|Producer Price Index": {
+        "measure": "Final demand \u00b7 monthly change",
+        "previous": "-0.1%"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
     "rows": [
@@ -185,8 +255,22 @@
     "source": "Economy Facts"
   },
   "2027/02": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T02:36:14.834261+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2027-02-02T15:00|Job Openings and Labor Turnover Survey": {
+        "measure": "Job openings"
+      },
+      "2027-02-05T13:30|Employment Situation": {
+        "measure": "Nonfarm payroll change"
+      },
+      "2027-02-11T13:30|Consumer Price Index": {
+        "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-02-12T13:30|Producer Price Index": {
+        "measure": "Final demand \u00b7 monthly change"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
     "rows": [
@@ -234,8 +318,25 @@
     "source": "Economy Facts"
   },
   "2027/03": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T02:36:14.834261+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2027-03-05T13:30|Employment Situation": {
+        "measure": "Nonfarm payroll change"
+      },
+      "2027-03-09T15:00|Job Openings and Labor Turnover Survey": {
+        "measure": "Job openings"
+      },
+      "2027-03-10T13:30|Consumer Price Index": {
+        "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-03-12T13:30|Producer Price Index": {
+        "measure": "Final demand \u00b7 monthly change"
+      },
+      "2027-03-30T14:00|Job Openings and Labor Turnover Survey": {
+        "measure": "Job openings"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
     "rows": [
@@ -299,8 +400,19 @@
     "source": "Economy Facts"
   },
   "2027/04": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T02:36:14.834261+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2027-04-02T12:30|Employment Situation": {
+        "measure": "Nonfarm payroll change"
+      },
+      "2027-04-13T12:30|Consumer Price Index": {
+        "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-04-14T12:30|Producer Price Index": {
+        "measure": "Final demand \u00b7 monthly change"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
     "rows": [
@@ -368,8 +480,22 @@
     "source": "Economy Facts"
   },
   "2027/05": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T02:36:14.834261+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2027-05-04T14:00|Job Openings and Labor Turnover Survey": {
+        "measure": "Job openings"
+      },
+      "2027-05-07T12:30|Employment Situation": {
+        "measure": "Nonfarm payroll change"
+      },
+      "2027-05-12T12:30|Consumer Price Index": {
+        "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-05-13T12:30|Producer Price Index": {
+        "measure": "Final demand \u00b7 monthly change"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
     "rows": [
@@ -417,8 +543,25 @@
     "source": "Economy Facts"
   },
   "2027/06": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T02:36:14.834261+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2027-06-02T14:00|Job Openings and Labor Turnover Survey": {
+        "measure": "Job openings"
+      },
+      "2027-06-04T12:30|Employment Situation": {
+        "measure": "Nonfarm payroll change"
+      },
+      "2027-06-10T12:30|Consumer Price Index": {
+        "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-06-11T12:30|Producer Price Index": {
+        "measure": "Final demand \u00b7 monthly change"
+      },
+      "2027-06-29T14:00|Job Openings and Labor Turnover Survey": {
+        "measure": "Job openings"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
     "rows": [
@@ -478,8 +621,19 @@
     "source": "Economy Facts"
   },
   "2027/07": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T02:36:14.834261+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2027-07-02T12:30|Employment Situation": {
+        "measure": "Nonfarm payroll change"
+      },
+      "2027-07-14T12:30|Consumer Price Index": {
+        "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-07-15T12:30|Producer Price Index": {
+        "measure": "Final demand \u00b7 monthly change"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
     "rows": [
@@ -527,8 +681,25 @@
     "source": "Economy Facts"
   },
   "2027/08": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T02:36:14.834261+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2027-08-03T14:00|Job Openings and Labor Turnover Survey": {
+        "measure": "Job openings"
+      },
+      "2027-08-06T12:30|Employment Situation": {
+        "measure": "Nonfarm payroll change"
+      },
+      "2027-08-10T12:30|Producer Price Index": {
+        "measure": "Final demand \u00b7 monthly change"
+      },
+      "2027-08-11T12:30|Consumer Price Index": {
+        "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-08-31T14:00|Job Openings and Labor Turnover Survey": {
+        "measure": "Job openings"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
     "rows": [
@@ -588,8 +759,19 @@
     "source": "Economy Facts"
   },
   "2027/09": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T02:36:14.834261+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2027-09-03T12:30|Employment Situation": {
+        "measure": "Nonfarm payroll change"
+      },
+      "2027-09-10T12:30|Producer Price Index": {
+        "measure": "Final demand \u00b7 monthly change"
+      },
+      "2027-09-14T12:30|Consumer Price Index": {
+        "measure": "CPI \u00b7 monthly change"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
     "rows": [
@@ -645,8 +827,22 @@
     "source": "Economy Facts"
   },
   "2027/10": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T02:36:14.834261+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2027-10-05T14:00|Job Openings and Labor Turnover Survey": {
+        "measure": "Job openings"
+      },
+      "2027-10-08T12:30|Employment Situation": {
+        "measure": "Nonfarm payroll change"
+      },
+      "2027-10-14T12:30|Consumer Price Index": {
+        "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-10-15T12:30|Producer Price Index": {
+        "measure": "Final demand \u00b7 monthly change"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
     "rows": [
@@ -694,8 +890,22 @@
     "source": "Economy Facts"
   },
   "2027/11": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T02:36:14.834261+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2027-11-02T14:00|Job Openings and Labor Turnover Survey": {
+        "measure": "Job openings"
+      },
+      "2027-11-05T12:30|Employment Situation": {
+        "measure": "Nonfarm payroll change"
+      },
+      "2027-11-10T13:30|Consumer Price Index": {
+        "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-11-12T13:30|Producer Price Index": {
+        "measure": "Final demand \u00b7 monthly change"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
     "rows": [
@@ -747,8 +957,22 @@
     "source": "Economy Facts"
   },
   "2027/12": {
-    "checked": "2026-12-24T02:30:40.119780+00:00",
+    "checked": "2026-12-24T02:36:14.834261+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
+    "figures": {
+      "2027-12-01T15:00|Job Openings and Labor Turnover Survey": {
+        "measure": "Job openings"
+      },
+      "2027-12-03T13:30|Employment Situation": {
+        "measure": "Nonfarm payroll change"
+      },
+      "2027-12-10T13:30|Consumer Price Index": {
+        "measure": "CPI \u00b7 monthly change"
+      },
+      "2027-12-15T13:30|Producer Price Index": {
+        "measure": "Final demand \u00b7 monthly change"
+      }
+    },
     "generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
     "rows": [
