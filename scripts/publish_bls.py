@@ -1,5 +1,6 @@
 """Build a rolling public schedule without database credentials."""
 import json
+import time
 import re
 from datetime import datetime, timezone, timedelta
 from html import unescape
@@ -7,11 +8,12 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+HEADERS = {"User-Agent": "MarketV/1.1 (+https://github.com/JDN099/market-dashboard/issues)", "Accept": "text/html,text/calendar,*/*"}
 URL = "https://www.bls.gov/schedule/{month}_sched_list.htm"
 
 
 def collect(month):
-    request = Request(URL.format(month=month), headers={"User-Agent": "MarketV/1.0 economic-calendar (student portfolio project)"})
+    request = Request(URL.format(month=month), headers=HEADERS)
     with urlopen(request, timeout=12) as response:
         html = response.read(1500000).decode("utf-8")
     rows = []
@@ -38,7 +40,9 @@ def main():
     day = now.date().replace(day=1) - timedelta(days=1)
     result = {}
     fresh = 0
-    for _ in range(5):
+    for index in range(5):
+        if index:
+            time.sleep(2)
         month = day.strftime('%Y/%m')
         day = (day.replace(day=1) + timedelta(days=32)).replace(day=1)
         try:
@@ -52,7 +56,8 @@ def main():
             result[month] = {"checked": now.isoformat(), "rows": rows}
             fresh += 1
     if not fresh:
-        with urlopen("https://www.bls.gov/schedule/news_release/bls.ics", timeout=15) as response:
+        time.sleep(2)
+        with urlopen(Request("https://www.bls.gov/schedule/news_release/bls.ics", headers=HEADERS), timeout=15) as response:
             feed = response.read().decode("utf-8-sig")
         if not feed.strip().endswith("END:VCALENDAR"):
             raise ValueError("Incomplete feed")
