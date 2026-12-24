@@ -12,7 +12,10 @@ from services.economic_calendar.service import (
 from services.economic_calendar.store import EconomicCalendarStore
 
 
-economic_calendar_service = CalendarService(
+from .published import PublishedCalendar
+
+
+economic_calendar_service = PublishedCalendar(
     provider=BlsCalendarProvider(),
     store=EconomicCalendarStore(),
 )
