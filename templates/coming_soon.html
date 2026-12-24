@@ -20,7 +20,7 @@
                 <a class="nav-item" href="/markets">Markets</a>
                 <a class="nav-item" href="/watchlist-page">Watchlist</a>
                 <a class="nav-item" href="/economic-calendar">Economic Calendar</a>
-                <a class="nav-item nav-item-with-badge {% if page == 'earnings' %}active{% endif %}" href="/earnings" {% if page == 'earnings' %}aria-current="page"{% endif %}><span>Earnings</span><span class="nav-coming-soon">Coming Soon</span></a>
+                <a class="nav-item" href="/earnings">Earnings</a>
                 <a class="nav-item nav-item-with-badge {% if page == 'sentiment' %}active{% endif %}" href="/sentiment" {% if page == 'sentiment' %}aria-current="page"{% endif %}><span>Sentiment</span><span class="nav-coming-soon">Coming Soon</span></a>
                 <a class="nav-item" href="/news-page">News</a>
             </nav>
@@ -33,13 +33,8 @@
             </header>
             <section class="coming-soon-panel">
                 <span class="coming-soon-label">Coming Soon</span>
-                {% if page == 'earnings' %}
-                <h2>Earnings Calendar — Coming Soon</h2>
-                <p>Track upcoming reports, EPS estimates, reported results and revenue surprises.</p>
-                {% else %}
                 <h2>Market Sentiment — Coming Soon</h2>
                 <p>A cross-market view of volatility, breadth, momentum and risk appetite.</p>
-                {% endif %}
             </section>
             <p class="educational-notice" role="note">For educational purposes only. Not financial advice. Market data provided by <a href="https://twelvedata.com/" target="_blank" rel="noopener noreferrer">Twelve Data</a>.</p>
             <div class="market-flow">

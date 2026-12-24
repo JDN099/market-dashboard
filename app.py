@@ -275,10 +275,19 @@ def economic_calendar():
     )
 
 
+@app.route("/api/earnings")
+def earnings_data():
+    from services.earnings import snapshot
+    try:
+        return jsonify(snapshot()), 200, {"Cache-Control": "public, max-age=60, s-maxage=180"}
+    except (OSError, ValueError, TypeError, KeyError):
+        return jsonify(error="The earnings calendar is temporarily unavailable."), 503
+
+
 @app.route("/earnings")
 def earnings():
     return render_template(
-        "coming_soon.html",
+        "earnings.html",
         page="earnings",
         title=PAGE_TITLES["earnings"],
         market_config=MARKET_CONFIG,

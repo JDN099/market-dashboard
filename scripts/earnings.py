@@ -1,6 +1,6 @@
 """Rolling US earnings calendar. Dates and sessions use New York time."""
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 import json
 from pathlib import Path
 import re
@@ -69,7 +69,7 @@ def fetch(day, future):
         rows.append(dict(symbol=symbol, name=name, fiscalQuarterEnding=period,
             epsForecast=est, eps=actual, marketCap=int(value),
             time={"Before open":"time-pre-market","After close":"time-after-hours"}.get(session)))
-    if not rows and not re.search(r"no (?:companies|earnings|reports)|0 companies",page,re.I):
+    if not rows and not re.search(r"no (?:companies|earnings|reports)|\b0 companies",page,re.I):
         raise ValueError("No recognizable calendar table: " + str(len(table.rows)))
     return parse({"data":{"rows":rows}}, future)
 
@@ -102,7 +102,7 @@ def main():
             success += 1
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
             print(key, type(exc).__name__, str(exc)[:100])
-            if not success and offset >= -3:
+            if not success and not previous and offset >= -3:
                 break
         finally:
             time.sleep(1)
