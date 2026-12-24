@@ -59,11 +59,18 @@ def read(data, start, end, countries, importances, now):
                 continue
             metrics = entry.get("figures", {}).get(ref, {})
             detail = " · ".join(filter(None, [metrics.get("measure"), metrics.get("period"), info.get("note")]))
-            weekly = info["source"] == "Forex Factory"
+            source = metrics.get("origin", info["source"])
+            urls = {
+                "Forex Factory": "https://www.forexfactory.com/calendar",
+                "Federal Reserve": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+                "BEA": "https://www.bea.gov/news/current-releases",
+                "DOL": "https://www.dol.gov/newsroom/releases/ETA",
+                "FRED": "https://fred.stlouisfed.org/",
+            }
             events.append(CalendarEvent(
-                id=f"macro-{value}-{name}", name=name, provider="forexfactory" if weekly else "economyfacts",
+                id=f"macro-{value}-{name}", name=name, provider=source.lower().replace(" ", ""),
                 scheduled_at=dt, importance=info["impact"], country="US", currency="USD",
-                source=info["source"], source_url="https://www.forexfactory.com/calendar" if weekly else "https://economyfacts.us/calendar",
+                source=source, source_url=urls.get(source, "https://economyfacts.us/calendar"),
                 reporting_period=detail or None, actual=metrics.get("actual") if dt <= now else None,
                 forecast=metrics.get("forecast"), previous=metrics.get("previous"),
             ))

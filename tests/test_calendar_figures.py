@@ -35,3 +35,18 @@ class FigureTests(unittest.TestCase):
         self.assertEqual(format_value(-6, 'K'), '-6K')
         self.assertEqual(format_value(7739, 'M'), '7.74M')
         self.assertIsNone(format_value(None, '%'))
+
+    def test_weekly_claims_holiday_and_duplicate_orders(self):
+        from scripts.macro import add_macro
+        data = {"2026/12": {"rows": []}}
+        events = [dict(kind="jobless-claims", startUtc="2026-12-24T13:30:00Z",
+                       status="computed", title="Claims", importance="headline"),
+                  dict(kind="durable", startUtc="2026-12-23T13:30:00Z",
+                       status="official", title="Advance Report on Durable Goods", importance="major")]
+        ff = {("2026-12-23T13:30","Unemployment Claims"): {},
+              ("2026-12-23T13:30","Durable Goods Orders m/m"): {"impact":"High","forecast":"-0.7%"}}
+        add_macro(data, {}, events, ff, datetime(2026, 12, 23, tzinfo=timezone.utc))
+        macro = data["2026/12"]["macro"]
+        self.assertEqual(len(macro), 3)
+        self.assertIn("2026-12-23T13:30|Initial Jobless Claims", macro)
+        self.assertEqual(data["2026/12"]["figures"]["2026-12-23T13:30|Durable Goods Orders"]["forecast"], "-0.7%")
