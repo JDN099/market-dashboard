@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/calendar.yml', 'scripts/publish_bls.py', 'scripts/figures.py', 'scripts/fed_calendar.py', 'scripts/economy_facts.py', 'scripts/bls_*.json']
+    paths: ['.github/workflows/calendar.yml', 'scripts/publish_bls.py', 'scripts/macro.py', 'scripts/figures.py', 'scripts/fed_calendar.py', 'scripts/economy_facts.py', 'scripts/bls_*.json']
 permissions:
   contents: write
 concurrency: marketv-bls

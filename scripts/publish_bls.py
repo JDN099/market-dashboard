@@ -31,8 +31,11 @@ def main():
     for key, rows in backup["months"].items():
         if key >= start:
             result.setdefault(key, {"checked": backup["retrieved"], "rows": rows})
+    events = []
     try:
-        groups, generated = parse(download(URL), now)
+        payload = download(URL)
+        groups, generated = parse(payload, now)
+        events = json.loads(payload)["events"]
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print("::warning::Economy Facts unavailable", type(exc).__name__, str(exc)[:100])
         groups = {}
@@ -92,7 +95,7 @@ def main():
     if not any(entry["checked"] == now.isoformat() for entry in result.values()):
         raise SystemExit("No fresh data. Keeping published calendar.")
     from figures import enrich
-    enrich(result, old, now, download)
+    enrich(result, old, now, download, events)
     path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("Calendar months refreshed", fresh)
 
