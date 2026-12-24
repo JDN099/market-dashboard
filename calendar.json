@@ -167,7 +167,10 @@
         "previous": "0.3%"
       },
       "2026-12-10T13:30|Initial Jobless Claims": {
-        "measure": "Weekly claims"
+        "actual": "195K",
+        "measure": "Weekly claims",
+        "origin": "FRED",
+        "previous": "181K"
       },
       "2026-12-15T13:30|Core PPI": {
         "actual": "0.4%",
@@ -212,7 +215,10 @@
         "measure": "Annual rate"
       },
       "2026-12-17T13:30|Initial Jobless Claims": {
-        "measure": "Weekly claims"
+        "actual": "181K",
+        "measure": "Weekly claims",
+        "origin": "FRED",
+        "previous": "195K"
       },
       "2026-12-22T15:00|Consumer Confidence": {
         "forecast": "101.6",
@@ -223,7 +229,10 @@
         "previous": "3"
       },
       "2026-12-23T13:30|Core Durable Goods Orders": {
+        "actual": "-0.2%",
         "forecast": "0.4%",
+        "measure": "Monthly change",
+        "origin": "FRED",
         "previous": "0.5%"
       },
       "2026-12-23T13:30|Core PCE Price Index": {
@@ -235,7 +244,10 @@
         "weekly": true
       },
       "2026-12-23T13:30|Durable Goods Orders": {
+        "actual": "-1.6%",
         "forecast": "-0.7%",
+        "measure": "Monthly change",
+        "origin": "FRED",
         "previous": "0.2%"
       },
       "2026-12-23T13:30|Initial Jobless Claims": {
@@ -269,7 +281,9 @@
         "weekly": true
       },
       "2026-12-23T15:00|New Home Sales": {
+        "actual": "562K",
         "forecast": "655K",
+        "origin": "FRED",
         "previous": "701K"
       },
       "2026-12-23T15:30|Crude Oil Inventories": {
@@ -565,7 +579,7 @@
     ]
   },
   "2027/01": {
-    "checked": "2026-12-24T02:40:39.295330+00:00",
+    "checked": "2026-12-24T02:42:02.597685+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-01-05T15:00|Job Openings and Labor Turnover Survey": {
@@ -852,7 +866,7 @@
     "source": "Economy Facts"
   },
   "2027/02": {
-    "checked": "2026-12-24T02:40:39.295330+00:00",
+    "checked": "2026-12-24T02:42:02.597685+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-02-02T15:00|Job Openings and Labor Turnover Survey": {
@@ -1119,7 +1133,7 @@
     "source": "Economy Facts"
   },
   "2027/03": {
-    "checked": "2026-12-24T02:40:39.295330+00:00",
+    "checked": "2026-12-24T02:42:02.597685+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-03-04T13:30|Initial Jobless Claims": {
@@ -1172,6 +1186,9 @@
       },
       "2027-03-17T12:30|Housing Starts": {
         "measure": "Annual rate"
+      },
+      "2027-03-17T18:00|FOMC Rate Decision": {
+        "measure": "Upper bound"
       },
       "2027-03-18T12:30|Initial Jobless Claims": {
         "measure": "Weekly claims"
@@ -1291,6 +1308,11 @@
         "impact": "high",
         "note": "",
         "source": "Economy Facts"
+      },
+      "2027-03-17T18:00|FOMC Rate Decision": {
+        "impact": "high",
+        "note": "Tentative \u00b7 expected time",
+        "source": "Federal Reserve"
       },
       "2027-03-18T12:30|Initial Jobless Claims": {
         "impact": "high",
@@ -1420,7 +1442,7 @@
     "source": "Economy Facts"
   },
   "2027/04": {
-    "checked": "2026-12-24T02:40:39.295330+00:00",
+    "checked": "2026-12-24T02:42:02.597685+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-04-01T12:30|Initial Jobless Claims": {
@@ -1476,6 +1498,9 @@
       },
       "2027-04-22T12:30|Initial Jobless Claims": {
         "measure": "Weekly claims"
+      },
+      "2027-04-28T18:00|FOMC Rate Decision": {
+        "measure": "Upper bound"
       },
       "2027-04-29T12:30|Core PCE Price Index": {
         "measure": "Monthly change"
@@ -1620,6 +1645,11 @@
         "note": "",
         "source": "Economy Facts"
       },
+      "2027-04-28T18:00|FOMC Rate Decision": {
+        "impact": "high",
+        "note": "Tentative \u00b7 expected time",
+        "source": "Federal Reserve"
+      },
       "2027-04-29T12:30|Core PCE Price Index": {
         "impact": "high",
         "note": "",
@@ -1712,7 +1742,7 @@
     "source": "Economy Facts"
   },
   "2027/05": {
-    "checked": "2026-12-24T02:40:39.295330+00:00",
+    "checked": "2026-12-24T02:42:02.597685+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-05-04T14:00|Job Openings and Labor Turnover Survey": {
@@ -1974,7 +2004,7 @@
     "source": "Economy Facts"
   },
   "2027/06": {
-    "checked": "2026-12-24T02:40:39.295330+00:00",
+    "checked": "2026-12-24T02:42:02.597685+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-06-02T14:00|Job Openings and Labor Turnover Survey": {
@@ -1991,6 +2021,9 @@
       },
       "2027-06-09T12:30|Trade Balance": {
         "measure": "Goods and services"
+      },
+      "2027-06-09T18:00|FOMC Rate Decision": {
+        "measure": "Upper bound"
       },
       "2027-06-10T12:30|CPI Year over Year": {
         "measure": "Annual change"
@@ -2096,6 +2129,11 @@
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
+      },
+      "2027-06-09T18:00|FOMC Rate Decision": {
+        "impact": "high",
+        "note": "Tentative \u00b7 expected time",
+        "source": "Federal Reserve"
       },
       "2027-06-10T12:30|CPI Year over Year": {
         "impact": "high",
@@ -2271,7 +2309,7 @@
     "source": "Economy Facts"
   },
   "2027/07": {
-    "checked": "2026-12-24T02:40:39.295330+00:00",
+    "checked": "2026-12-24T02:42:02.597685+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-07-01T12:30|Initial Jobless Claims": {
@@ -2327,6 +2365,9 @@
       },
       "2027-07-22T12:30|Initial Jobless Claims": {
         "measure": "Weekly claims"
+      },
+      "2027-07-28T18:00|FOMC Rate Decision": {
+        "measure": "Upper bound"
       },
       "2027-07-29T12:30|Core PCE Price Index": {
         "measure": "Monthly change"
@@ -2471,6 +2512,11 @@
         "note": "",
         "source": "Economy Facts"
       },
+      "2027-07-28T18:00|FOMC Rate Decision": {
+        "impact": "high",
+        "note": "Tentative \u00b7 expected time",
+        "source": "Federal Reserve"
+      },
       "2027-07-29T12:30|Core PCE Price Index": {
         "impact": "high",
         "note": "",
@@ -2543,7 +2589,7 @@
     "source": "Economy Facts"
   },
   "2027/08": {
-    "checked": "2026-12-24T02:40:39.295330+00:00",
+    "checked": "2026-12-24T02:42:02.597685+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-08-03T14:00|Job Openings and Labor Turnover Survey": {
@@ -2820,7 +2866,7 @@
     "source": "Economy Facts"
   },
   "2027/09": {
-    "checked": "2026-12-24T02:40:39.295330+00:00",
+    "checked": "2026-12-24T02:42:02.597685+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-09-02T12:30|Initial Jobless Claims": {
@@ -2852,6 +2898,9 @@
       },
       "2027-09-14T12:30|Core CPI": {
         "measure": "Monthly change"
+      },
+      "2027-09-15T18:00|FOMC Rate Decision": {
+        "measure": "Upper bound"
       },
       "2027-09-16T12:30|Initial Jobless Claims": {
         "measure": "Weekly claims"
@@ -2964,6 +3013,11 @@
         "impact": "high",
         "note": "",
         "source": "BLS via Economy Facts"
+      },
+      "2027-09-15T18:00|FOMC Rate Decision": {
+        "impact": "high",
+        "note": "Tentative \u00b7 expected time",
+        "source": "Federal Reserve"
       },
       "2027-09-16T12:30|Initial Jobless Claims": {
         "impact": "high",
@@ -3115,7 +3169,7 @@
     "source": "Economy Facts"
   },
   "2027/10": {
-    "checked": "2026-12-24T02:40:39.295330+00:00",
+    "checked": "2026-12-24T02:42:02.597685+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-10-05T14:00|Job Openings and Labor Turnover Survey": {
@@ -3171,6 +3225,9 @@
       },
       "2027-10-21T12:30|Initial Jobless Claims": {
         "measure": "Weekly claims"
+      },
+      "2027-10-27T18:00|FOMC Rate Decision": {
+        "measure": "Upper bound"
       },
       "2027-10-28T12:30|Core PCE Price Index": {
         "measure": "Monthly change"
@@ -3305,6 +3362,11 @@
         "note": "",
         "source": "Economy Facts"
       },
+      "2027-10-27T18:00|FOMC Rate Decision": {
+        "impact": "high",
+        "note": "Tentative \u00b7 expected time",
+        "source": "Federal Reserve"
+      },
       "2027-10-28T12:30|Core PCE Price Index": {
         "impact": "high",
         "note": "",
@@ -3377,7 +3439,7 @@
     "source": "Economy Facts"
   },
   "2027/11": {
-    "checked": "2026-12-24T02:40:39.295330+00:00",
+    "checked": "2026-12-24T02:42:02.597685+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-11-02T14:00|Job Openings and Labor Turnover Survey": {
@@ -3430,6 +3492,9 @@
       },
       "2027-11-17T14:15|Industrial Production": {
         "measure": "Monthly change"
+      },
+      "2027-11-17T19:00|FOMC Rate Decision": {
+        "measure": "Upper bound"
       },
       "2027-11-18T13:30|Initial Jobless Claims": {
         "measure": "Weekly claims"
@@ -3547,6 +3612,11 @@
         "note": "",
         "source": "Economy Facts"
       },
+      "2027-11-17T19:00|FOMC Rate Decision": {
+        "impact": "high",
+        "note": "Tentative \u00b7 expected time",
+        "source": "Federal Reserve"
+      },
       "2027-11-18T13:30|Initial Jobless Claims": {
         "impact": "high",
         "note": "Estimated date",
@@ -3648,7 +3718,7 @@
     "source": "Economy Facts"
   },
   "2027/12": {
-    "checked": "2026-12-24T02:40:39.295330+00:00",
+    "checked": "2026-12-24T02:42:02.597685+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-12-01T15:00|Job Openings and Labor Turnover Survey": {
