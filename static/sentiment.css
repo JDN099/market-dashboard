@@ -35,7 +35,8 @@
 .sent-sector strong {text-align:right;font-weight:500}
 .sent-sector .sent-bar {height:6px;margin:0}
 .sent-sector .sent-bar i {position:absolute;height:100%;border-radius:6px}
-.sent-sector .sent-bar:after {content:"";position:absolute;left:50%;height:10px;top:-2px;border-left:1px solid #aaa}
+/* The center marker separates declines from advances. */
+.sent-sector .sent-bar::after {content:"";position:absolute;inset:0 auto 0 50%;width:1px;background:var(--text-muted)}
 #sent-sectors h2 {margin-bottom:.5rem}
 @media(max-width:620px) {
  #sent-pair {grid-template-columns:minmax(0,1fr)}
@@ -47,6 +48,6 @@
 .sent-panel .sent-line {font-size:.78rem}
 .sent-panel .sent-value {font-size:1.75rem}
 .sent-sector + .sent-sector {border-top:1px solid var(--border-subtle)}
-.sent-sector .sent-bar {background:linear-gradient(to right,#232529 49.6%,#737780 49.6% 50.4%,#232529 50.4%)}
+.sent-sector .sent-bar {background:#232529}
 #sent-trend svg {height:78px}
 #sent-trend p {color:var(--text-muted)}

@@ -32,7 +32,11 @@
         <main class="main-content">
             <div class="page-header">
                 <div class="page-kicker-row">
-                    <span class="page-kicker">{% if page == 'markets' %}U.S. market snapshot{% else %}Market dashboard{% endif %}</span>
+                    {% if page == 'markets' %}
+                    <span class="page-kicker">U.S. market snapshot</span>
+                    {% else %}
+                    <span class="page-kicker">Market dashboard</span>
+                    {% endif %}
                     <span class="data-delay-badge">Delayed market data</span>
                 </div>
                 <h1>{{ title }}</h1>
