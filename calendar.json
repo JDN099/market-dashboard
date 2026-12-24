@@ -73,7 +73,7 @@
       }
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2026-11-03T15:00",
@@ -230,12 +230,12 @@
       "2026-12-22T15:00|Consumer Confidence": {
         "forecast": "101.6",
         "previous": "103.3",
-        "schedule_confirmed": "2026-12-24T17:24:44.604281+00:00"
+        "schedule_confirmed": "2026-12-24T19:33:34.213376+00:00"
       },
       "2026-12-22T15:00|Richmond Manufacturing Index": {
         "forecast": "4",
         "previous": "3",
-        "schedule_confirmed": "2026-12-24T17:24:44.604281+00:00"
+        "schedule_confirmed": "2026-12-24T19:33:34.213376+00:00"
       },
       "2026-12-23T13:30|Core Durable Goods Orders": {
         "actual": "-0.2%",
@@ -243,7 +243,7 @@
         "measure": "Monthly change",
         "origin": "FRED",
         "previous": "0.5%",
-        "schedule_confirmed": "2026-12-24T17:24:44.604281+00:00"
+        "schedule_confirmed": "2026-12-24T19:33:34.213376+00:00"
       },
       "2026-12-23T13:30|Core PCE Price Index": {
         "actual": "0.2%",
@@ -251,7 +251,7 @@
         "measure": "Monthly change",
         "origin": "BEA",
         "previous": "0.3%",
-        "schedule_confirmed": "2026-12-24T17:24:44.604281+00:00",
+        "schedule_confirmed": "2026-12-24T19:33:34.213376+00:00",
         "weekly": true
       },
       "2026-12-23T13:30|Durable Goods Orders": {
@@ -260,7 +260,7 @@
         "measure": "Monthly change",
         "origin": "FRED",
         "previous": "0.2%",
-        "schedule_confirmed": "2026-12-24T17:24:44.604281+00:00"
+        "schedule_confirmed": "2026-12-24T19:33:34.213376+00:00"
       },
       "2026-12-23T13:30|Initial Jobless Claims": {
         "actual": "181K",
@@ -269,7 +269,7 @@
         "observed_week": "2026-12-19",
         "origin": "DOL",
         "previous": "181K",
-        "schedule_confirmed": "2026-12-24T17:24:44.604281+00:00",
+        "schedule_confirmed": "2026-12-24T19:33:34.213376+00:00",
         "weekly": true
       },
       "2026-12-23T13:30|Personal Income": {
@@ -278,7 +278,7 @@
         "measure": "Monthly change",
         "origin": "BEA",
         "previous": "0.8%",
-        "schedule_confirmed": "2026-12-24T17:24:44.604281+00:00",
+        "schedule_confirmed": "2026-12-24T19:33:34.213376+00:00",
         "weekly": true
       },
       "2026-12-23T13:30|Personal Spending": {
@@ -287,7 +287,7 @@
         "measure": "Monthly change",
         "origin": "BEA",
         "previous": "0.2%",
-        "schedule_confirmed": "2026-12-24T17:24:44.604281+00:00",
+        "schedule_confirmed": "2026-12-24T19:33:34.213376+00:00",
         "weekly": true
       },
       "2026-12-23T13:30|Real GDP": {
@@ -296,7 +296,7 @@
         "measure": "Annualized q/q",
         "origin": "BEA",
         "previous": "4.3%",
-        "schedule_confirmed": "2026-12-24T17:24:44.604281+00:00",
+        "schedule_confirmed": "2026-12-24T19:33:34.213376+00:00",
         "weekly": true
       },
       "2026-12-23T15:00|New Home Sales": {
@@ -304,7 +304,7 @@
         "forecast": "655K",
         "origin": "FRED",
         "previous": "701K",
-        "schedule_confirmed": "2026-12-24T17:24:44.604281+00:00"
+        "schedule_confirmed": "2026-12-24T19:33:34.213376+00:00"
       },
       "2026-12-23T15:30|Crude Oil Inventories": {
         "actual": "0.828M",
@@ -312,7 +312,7 @@
         "observed_week": "2026-12-18",
         "origin": "EIA",
         "previous": "-2.1M",
-        "schedule_confirmed": "2026-12-24T17:24:44.604281+00:00"
+        "schedule_confirmed": "2026-12-24T19:33:34.213376+00:00"
       },
       "2026-12-24T13:30|Initial Jobless Claims": {
         "measure": "Weekly claims"
@@ -521,7 +521,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2026-12-01T15:00",
@@ -837,7 +837,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2027-01-05T15:00",
@@ -1123,7 +1123,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2027-02-02T15:00",
@@ -1430,7 +1430,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2027-03-03T15:00",
@@ -1742,7 +1742,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2027-04-02T12:30",
@@ -2042,7 +2042,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2027-05-04T14:00",
@@ -2349,7 +2349,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2027-06-02T14:00",
@@ -2656,7 +2656,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2027-07-02T12:30",
@@ -2935,7 +2935,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2027-08-03T14:00",
@@ -3258,7 +3258,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2027-09-01T14:00",
@@ -3551,7 +3551,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2027-10-05T14:00",
@@ -3840,7 +3840,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2027-11-02T14:00",
@@ -4149,7 +4149,7 @@
     },
     "macro_generated": "2026-12-16T21:39:24.508000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-24T17:24:44.604281+00:00",
+    "refresh_attempt": "2026-12-24T19:33:34.213376+00:00",
     "rows": [
       [
         "2027-12-01T15:00",
