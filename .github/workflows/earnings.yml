@@ -1,0 +1,37 @@
+name: Refresh earnings
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13 6,7,8,9,12,15,16,17,18,19,21 * * 1-5'
+      timezone: America/New_York
+    - cron: '23 12 * * 0,6'
+      timezone: America/New_York
+  push:
+    branches: [main]
+    paths: ['scripts/earnings.py', '.github/workflows/earnings.yml']
+permissions:
+  contents: write
+concurrency: marketv-earnings
+jobs:
+  earnings:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh and publish earnings
+        run: |
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/earnings-data; then
+            git fetch origin earnings-data
+            git show FETCH_HEAD:earnings.json > earnings.json
+            parent=(-p FETCH_HEAD)
+          fi
+          python3 scripts/earnings.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          data=$(git hash-object -w earnings.json)
+          config=$(git hash-object -w vercel.json)
+          tree=$(printf '100644 blob %s\tearnings.json\n100644 blob %s\tvercel.json\n' "$data" "$config" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh US earnings calendar')
+          git push origin "$commit:refs/heads/earnings-data"
