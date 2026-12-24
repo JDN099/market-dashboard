@@ -45,11 +45,33 @@ def parse(payload, future=False):
 
 
 def fetch(day, future):
-    url = "https://api.nasdaq.com/api/calendar/earnings?date=" + day
-    req = Request(url, headers={"User-Agent": "MarketV/1.0 (+https://github.com/JDN099/market-dashboard)", "Accept": "application/json"})
-    with urlopen(req, timeout=5) as response:
-        payload = json.loads(response.read(4000000))
-    return parse(payload, future)
+    from earnings_sources import Table
+    url = "https://therighttrader.com/earnings-calendar/date/" + day
+    req = Request(url, headers={"User-Agent": "MarketV/1.0 (+https://github.com/JDN099/market-dashboard)"})
+    with urlopen(req, timeout=8) as response:
+        page = response.read(4000000).decode("utf8", "replace")
+    expected = datetime.fromisoformat(day).strftime("%B %d, %Y").replace(" 0", " ")
+    table = Table()
+    table.feed(page)
+    if expected not in page and day not in page:
+        raise ValueError("Mismatched day")
+    rows = []
+    for cells in table.rows:
+        if len(cells) != 7:
+            continue
+        company, session, size, period, est, actual, _ = [" ".join(v.split()) for v in cells]
+        symbol, _, name = company.partition(" ")
+        if not re.fullmatch(r"[A-Z][A-Z0-9.-]{0,11}", symbol):
+            continue
+        cap = re.fullmatch(r"[$]([0-9,.]+)([KMBT])", size)
+        scale = {"K":1e3,"M":1e6,"B":1e9,"T":1e12}
+        value = (amount(cap[1]) or 0) * scale[cap[2]] if cap else 0
+        rows.append(dict(symbol=symbol, name=name, fiscalQuarterEnding=period,
+            epsForecast=est, eps=actual, marketCap=int(value),
+            time={"Before open":"time-pre-market","After close":"time-after-hours"}.get(session)))
+    if not rows and not re.search(r"no (?:companies|earnings|reports)|0 companies",page,re.I):
+        raise ValueError("No recognizable calendar table: " + str(len(table.rows)))
+    return parse({"data":{"rows":rows}}, future)
 
 
 def main():
@@ -80,10 +102,10 @@ def main():
             success += 1
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
             print(key, type(exc).__name__, str(exc)[:100])
-            if not success and offset >= -5:
+            if not success and offset >= -3:
                 break
         finally:
-            time.sleep(0.6)
+            time.sleep(1)
     if not success or not any(x["rows"] for x in days.values()):
         raise SystemExit("No usable earnings refresh. Preserving previous publication.")
     path.write_text(json.dumps(dict(updated=now.isoformat(), days=days), separators=(",", ":")))

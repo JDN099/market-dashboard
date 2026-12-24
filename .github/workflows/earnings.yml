@@ -8,7 +8,7 @@ on:
       timezone: America/New_York
   push:
     branches: [main]
-    paths: ['scripts/earnings.py', '.github/workflows/earnings.yml']
+    paths: ['scripts/earnings.py', 'scripts/earnings_sources.py', '.github/workflows/earnings.yml']
 permissions:
   contents: write
 concurrency: marketv-earnings
@@ -27,7 +27,6 @@ jobs:
             git show FETCH_HEAD:earnings.json > earnings.json
             parent=(-p FETCH_HEAD)
           fi
-          python3 scripts/earnings_sources.py
           python3 scripts/earnings.py
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
