@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | MarketV</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/sentiment.css">
+</head>
+<body data-page="{{ page }}">
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand-wrap">
+                <a class="brand" href="/markets">MarketV</a>
+                <button class="mobile-nav-toggle" type="button" data-mobile-nav-toggle aria-expanded="false" aria-controls="primary-navigation">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="mobile-nav-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+            <nav class="side-nav" id="primary-navigation" aria-label="Primary navigation">
+                <a class="nav-item" href="/markets">Markets</a>
+                <a class="nav-item" href="/watchlist-page">Watchlist</a>
+                <a class="nav-item" href="/economic-calendar">Economic Calendar</a>
+                <a class="nav-item" href="/earnings">Earnings</a>
+                <a class="nav-item active" href="/sentiment" aria-current="page">Sentiment</a>
+                <a class="nav-item" href="/news-page">News</a>
+            </nav>
+        </aside>
+
+        <main class="main-content calendar-page sentiment">
+            <header class="page-header">
+                <div class="page-kicker-row"><span class="page-kicker">US equities</span>
+                    <span class="data-delay-badge" id="sent-status">Checking data</span></div>
+                <h1>Market Sentiment</h1>
+                <p class="market-intro">Track risk appetite across US stocks, sectors and options markets.</p>
+            </header>
+            <div id="sent-live" aria-live="polite">
+                <section class="sent-panel sent-lead">
+                    <div class="sent-line"><h2>MarketV Fear &amp; Greed</h2><span id="sent-sync"></span></div>
+                    <div class="sent-reading"><strong id="sent-score">—</strong><span>/ 100</span><b id="sent-label">Loading</b></div>
+                    <div class="sent-scale"><i id="sent-marker" hidden></i></div>
+                    <div class="sent-line sent-legend"><span>Extreme fear</span><span>Neutral</span><span>Extreme greed</span></div>
+                    <p id="sent-summary"></p>
+                </section>
+                <div id="sent-pair"></div>
+                <section class="sent-panel" id="sent-breadth" hidden></section>
+                <section class="sent-panel" id="sent-sectors" hidden></section>
+            </div>
+            <details class="sent-panel sent-notes">
+                <summary>How MarketV calculates the score</summary>
+                <p>MarketV averages four equally weighted readings. Each ranges from 0 to 100. The score describes recent conditions and does not predict returns.</p>
+                <ul>
+                    <li>Volatility starts at 100 for a VIX of 10 and falls five points for each additional VIX point.</li>
+                    <li>Momentum starts at 50 and adds five points for each percentage point of S&amp;P 500 return over 20 trading sessions.</li>
+                    <li>Breadth measures the percentage of S&amp;P 500 listings advancing today. Sector participation measures the share of 11 US sectors gaining. Both give unchanged entries half credit.</li>
+                </ul>
+                <p>0–19 extreme fear · 20–39 fear · 40–60 neutral · 61–80 greed · 81–100 extreme greed.</p>
+                <p>Daily closes and delayed market snapshots can reflect different times. A missing signal, a check older than 36 hours or a close over five calendar days old pauses the score.</p>
+                <p>Sources · <a href="https://www.cboe.com/tradable_products/vix/vix_historical_data/">Cboe VIX</a> · <a href="https://fred.stlouisfed.org/series/SP500">S&amp;P Dow Jones Indices via FRED</a> · <a href="https://fred.stlouisfed.org/series/VIXCLS">VIX via FRED</a> · Stock Analysis <a href="https://stockanalysis.com/list/sp-500-stocks/">constituents</a> and <a href="https://stockanalysis.com/stocks/industry/sectors/">sectors</a></p>
+            </details>
+            <p class="educational-notice" role="note">For educational purposes only. Not financial advice. Market flow quotes provided by <a href="https://twelvedata.com/" target="_blank" rel="noopener noreferrer">Twelve Data</a>.</p>
+
+            <div class="market-flow">
+                <div class="market-flow-label">Market flow</div>
+                <div class="flow-items" id="flow-items">
+                    <span class="flow-pill"><strong>Market data</strong> Loading…</span>
+                </div>
+            </div>
+        </main>
+
+        <aside class="news-panel">
+            <div class="panel-header">
+                <div class="panel-title-group">
+                    <h5>Market News</h5>
+                    <span class="delay-label" id="news-status">Delayed</span>
+                </div>
+                <a class="panel-chip" href="/news-page">View all</a>
+            </div>
+            <div class="news-list" id="news-list" aria-live="polite">
+                <p class="news-state">Loading market news…</p>
+            </div>
+        </aside>
+    </div>
+
+    <script id="market-config" type="application/json">{{ market_config | tojson }}</script>
+    <script src="/static/navigation.js"></script>
+    <script src="/static/safe-dom.js"></script>
+    <script src="/static/market-ui.js"></script>
+    <script src="/static/dashboard-shell.js"></script>
+    <script src="/static/sentiment.js"></script>
+</body>
+</html>

@@ -416,7 +416,8 @@ class CalendarRouteTests(unittest.TestCase):
         self.assertIn("U.S. Bureau of Labor Statistics", calendar)
         self.assertIn("Earnings Calendar", earnings)
         self.assertNotIn("Earnings Calendar — Coming Soon", earnings)
-        self.assertIn("Market Sentiment — Coming Soon", sentiment)
+        self.assertIn("Market Sentiment", sentiment)
+        self.assertNotIn("Coming Soon", sentiment)
         self.assertNotIn('/static/script.js', earnings)
         self.assertNotIn('/static/economic-calendar.js', earnings)
 

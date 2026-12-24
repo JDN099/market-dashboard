@@ -294,10 +294,20 @@ def earnings():
     )
 
 
+@app.route("/api/sentiment")
+def market_sentiment_data():
+    from services.sentiment import snapshot, summarize
+    try:
+        return jsonify(summarize(snapshot(), datetime.now(timezone.utc))), 200, {
+            "Cache-Control": "public, max-age=60, s-maxage=180"}
+    except (OSError, ValueError, TypeError, KeyError, ZeroDivisionError):
+        return jsonify(error="Market sentiment temporarily unavailable."), 503
+
+
 @app.route("/sentiment")
 def sentiment():
     return render_template(
-        "coming_soon.html",
+        "sentiment.html",
         page="sentiment",
         title=PAGE_TITLES["sentiment"],
         market_config=MARKET_CONFIG,

@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 7
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Refresh and publish sentiment
         run: |
           parent=()
@@ -33,5 +33,5 @@ jobs:
           data=$(git hash-object -w sentiment.json)
           config=$(git hash-object -w vercel.json)
           tree=$(printf '100644 blob %s\tsentiment.json\n100644 blob %s\tvercel.json\n' "$data" "$config" | git mktree)
-          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh US sentiment calendar')
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh US market sentiment')
           git push origin "$commit:refs/heads/sentiment-data"

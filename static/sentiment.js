@@ -1,0 +1,111 @@
+'use strict';
+(() => {
+    const el = id => document.getElementById('sent-'+id);
+    const node = (tag, text, cls) => {
+        const n = document.createElement(tag);
+        if (text != null) n.textContent = text;
+        if (cls) n.className = cls;
+        return n;
+    };
+    const line = (...children) => {
+        const n = node('div', null, 'sent-line');
+        n.append(...children);
+        return n;
+    };
+    const tone = v => v>0 ? 'sent-up' : v<0 ? 'sent-down' : '';
+    const pct = v => (v>0?'+':'')+v.toFixed(2)+'%';
+    const stamp = d => new Date(d).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+    const score = item => node('span',item ? item.stale ? 'Older data' : item.score+' / 100' : 'Unavailable',item?.stale?'sent-warn':'');
+    const chart = (item,title) => {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns,'svg');
+        svg.setAttribute('viewBox','0 0 300 54');
+        svg.setAttribute('preserveAspectRatio','none');
+        svg.setAttribute('role','img');
+        svg.setAttribute('aria-label',title+' over 20 sessions, '+pct(item.change));
+        const values = item.history;
+        const min = Math.min(...values), span = Math.max(...values)-min;
+        const poly = document.createElementNS(ns,'polyline');
+        poly.setAttribute('points',values.map((x,i)=>[2+i*296/(values.length-1),span?50-(x-min)*46/span:27].join(',')).join(' '));
+        poly.setAttribute('stroke','#76bafa');
+        poly.setAttribute('stroke-width','2');
+        poly.setAttribute('fill','none');
+        poly.setAttribute('vector-effect','non-scaling-stroke');
+        svg.append(poly);
+        return svg;
+    };
+    function history(title,item) {
+        const box=node('section',null,'sent-panel');
+        box.append(line(node('h2',title),score(item)));
+        if (!item) return box;
+        const close=item.close.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+        const stat=line(node('strong',close,'sent-value'),node('span',pct(item.change)+' · 20 sessions',tone(item.change)));
+        stat.classList.add('sent-stat');
+        const day=new Date(item.date).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+        box.append(stat,chart(item,title),line(node('span',item.source+' · '+day+' close'),node('span','Checked '+stamp(item.checked))));
+        return box;
+    }
+    function render(data) {
+        const {breadth:b,sectors:s,vix,momentum}=data.indicators;
+        const n=data.score;
+        el('status').textContent=data.fallback?'Saved snapshot':n==null?'Partial data':'Delayed data';
+        el('sync').textContent='Last sync '+stamp(data.updated);
+        el('score').textContent=n??'—';
+        el('marker').hidden=n==null;
+        el('marker').style.left=(n??50)+'%';
+        el('label').textContent=n==null?'Score paused':n<20?'Extreme fear':n<40?'Fear':n<=60?'Neutral':n<=80?'Greed':'Extreme greed';
+        el('label').className=n==null?'sent-warn':n<40?'sent-down':n>60?'sent-up':'';
+        const sectors=Object.entries(s?.values||{}).sort((a,b)=>b[1]-a[1]);
+        const green=sectors.filter(([,v])=>v>0).length;
+        el('summary').textContent=n==null?'Waiting for all four readings to be current. Available indicators are shown below.':
+            b.up+' of '+b.total+' S&P 500 listings advanced. '+green+' of '+sectors.length+' US sectors gained. The S&P 500 moved '+pct(momentum.change)+' over 20 sessions.';
+        el('pair').replaceChildren(history('VIX volatility',vix),history('S&P 500 momentum',momentum));
+        for (const [key,title,item] of [['breadth','S&P 500 breadth',b],['sectors','US sectors · 1 day',s]]) {
+            el(key).hidden=false;
+            el(key).replaceChildren(line(node('h2',title),score(item)));
+            if(item) el(key).append(line(node('span','Stock Analysis · Checked '+stamp(item.checked))));
+        }
+        if (b) {
+            const bar=node('div',null,'sent-bar');
+            const labels=line();
+            for (const [label,count,cls] of [['Advancing',b.up,'sent-up'],['Flat',b.flat,''],['Declining',b.down,'sent-down']]) {
+                const segment=node('i',null,cls);
+                segment.style.width=count/b.total*100+'%';
+                bar.append(segment);
+                labels.append(node('span',label+' '+count,cls));
+            }
+            el('breadth').append(bar,labels);
+        }
+        const max=Math.max(0.01,...sectors.map(([,v])=>Math.abs(v)));
+        for (const [name,change] of sectors) {
+            const row=node('div',null,'sent-sector');
+            const bar=node('div',null,'sent-bar');
+            const fill=node('i',null,tone(change));
+            fill.style.width=Math.abs(change)/max*50+'%';
+            fill.style[change<0?'right':'left']='50%';
+            bar.append(fill);
+            row.append(node('span',name),bar,node('strong',pct(change),tone(change)));
+            el('sectors').append(row);
+        }
+    }
+    let busy=false;
+    async function refresh() {
+        if (busy || document.hidden) return;
+        busy=true;
+        try {
+            const response=await fetch('/api/sentiment',{signal:AbortSignal.timeout(14000)});
+            if (!response.ok) throw Error();
+            render(await response.json());
+        } catch {
+            el('status').textContent='Refresh delayed';
+            if (!el('sync').textContent) {
+                el('label').textContent='Unavailable';
+                el('summary').textContent='Waiting for a valid snapshot. This page will retry automatically.';
+            }
+        } finally {busy=false;}
+    }
+    DashboardShell.init();
+    refresh();
+    window.setInterval(refresh,300000);
+    document.addEventListener('visibilitychange',refresh);
+})();
