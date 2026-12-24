@@ -227,8 +227,10 @@
         "previous": "0.5%"
       },
       "2026-12-23T13:30|Core PCE Price Index": {
+        "actual": "0.2%",
         "forecast": "0.2%",
         "measure": "Monthly change",
+        "origin": "BEA",
         "previous": "0.3%",
         "weekly": true
       },
@@ -236,21 +238,33 @@
         "forecast": "-0.7%",
         "previous": "0.2%"
       },
+      "2026-12-23T13:30|Initial Jobless Claims": {
+        "forecast": "190K",
+        "measure": "Weekly claims",
+        "previous": "181K",
+        "weekly": true
+      },
       "2026-12-23T13:30|Personal Income": {
+        "actual": "0.3%",
         "forecast": "0.3%",
         "measure": "Monthly change",
-        "previous": "0.7%",
+        "origin": "BEA",
+        "previous": "0.8%",
         "weekly": true
       },
       "2026-12-23T13:30|Personal Spending": {
+        "actual": "0.4%",
         "forecast": "0.3%",
         "measure": "Monthly change",
-        "previous": "0.3%",
+        "origin": "BEA",
+        "previous": "0.2%",
         "weekly": true
       },
       "2026-12-23T13:30|Real GDP": {
+        "actual": "4.3%",
         "forecast": "4.3%",
         "measure": "Annualized q/q",
+        "origin": "BEA",
         "previous": "4.3%",
         "weekly": true
       },
@@ -411,15 +425,10 @@
         "note": "",
         "source": "Forex Factory"
       },
-      "2026-12-23T13:30|Advance Report on Durable Goods (November 2026)": {
-        "impact": "medium",
-        "note": "",
-        "source": "Economy Facts"
-      },
       "2026-12-23T13:30|Core Durable Goods Orders": {
         "impact": "medium",
         "note": "",
-        "source": "Forex Factory"
+        "source": "Economy Facts"
       },
       "2026-12-23T13:30|Core PCE Price Index": {
         "impact": "high",
@@ -428,6 +437,11 @@
       },
       "2026-12-23T13:30|Durable Goods Orders": {
         "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2026-12-23T13:30|Initial Jobless Claims": {
+        "impact": "high",
         "note": "",
         "source": "Forex Factory"
       },
@@ -449,22 +463,12 @@
       "2026-12-23T15:00|New Home Sales": {
         "impact": "medium",
         "note": "",
-        "source": "Forex Factory"
-      },
-      "2026-12-23T15:00|New Residential Sales (November 2026)": {
-        "impact": "medium",
-        "note": "",
         "source": "Economy Facts"
       },
       "2026-12-23T15:30|Crude Oil Inventories": {
         "impact": "medium",
         "note": "",
         "source": "Forex Factory"
-      },
-      "2026-12-24T13:30|Initial Jobless Claims": {
-        "impact": "high",
-        "note": "Estimated date",
-        "source": "Economy Facts"
       },
       "2026-12-30T19:00|FOMC Meeting Minutes": {
         "impact": "high",
@@ -561,7 +565,7 @@
     ]
   },
   "2027/01": {
-    "checked": "2026-12-24T02:38:58.130596+00:00",
+    "checked": "2026-12-24T02:40:39.295330+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-01-05T15:00|Job Openings and Labor Turnover Survey": {
@@ -747,12 +751,17 @@
         "note": "Estimated date",
         "source": "Economy Facts"
       },
-      "2027-01-27T13:30|Advance Report on Durable Goods (December 2026)": {
+      "2027-01-27T13:30|Core Durable Goods Orders": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-01-27T15:00|New Residential Sales (December 2026)": {
+      "2027-01-27T13:30|Durable Goods Orders": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-01-27T15:00|New Home Sales": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -843,7 +852,7 @@
     "source": "Economy Facts"
   },
   "2027/02": {
-    "checked": "2026-12-24T02:38:58.130596+00:00",
+    "checked": "2026-12-24T02:40:39.295330+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-02-02T15:00|Job Openings and Labor Turnover Survey": {
@@ -1018,7 +1027,7 @@
         "note": "Estimated date",
         "source": "Economy Facts"
       },
-      "2027-02-24T15:00|New Residential Sales (January 2027)": {
+      "2027-02-24T15:00|New Home Sales": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -1028,13 +1037,18 @@
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-02-25T13:30|Advance Report on Durable Goods (January 2027)": {
+      "2027-02-25T13:30|Core Durable Goods Orders": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
       "2027-02-25T13:30|Core PCE Price Index": {
         "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-02-25T13:30|Durable Goods Orders": {
+        "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
@@ -1105,7 +1119,7 @@
     "source": "Economy Facts"
   },
   "2027/03": {
-    "checked": "2026-12-24T02:38:58.130596+00:00",
+    "checked": "2026-12-24T02:40:39.295330+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-03-04T13:30|Initial Jobless Claims": {
@@ -1293,7 +1307,7 @@
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-03-23T14:00|New Residential Sales (February 2027)": {
+      "2027-03-23T14:00|New Home Sales": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -1308,7 +1322,12 @@
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-03-25T12:30|Advance Report on Durable Goods (February 2027)": {
+      "2027-03-25T12:30|Core Durable Goods Orders": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-03-25T12:30|Durable Goods Orders": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -1401,7 +1420,7 @@
     "source": "Economy Facts"
   },
   "2027/04": {
-    "checked": "2026-12-24T02:38:58.130596+00:00",
+    "checked": "2026-12-24T02:40:39.295330+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-04-01T12:30|Initial Jobless Claims": {
@@ -1576,7 +1595,7 @@
         "note": "Estimated date",
         "source": "Economy Facts"
       },
-      "2027-04-23T14:00|New Residential Sales (March 2027)": {
+      "2027-04-23T14:00|New Home Sales": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -1586,7 +1605,12 @@
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-04-27T12:30|Advance Report on Durable Goods (March 2027)": {
+      "2027-04-27T12:30|Core Durable Goods Orders": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-04-27T12:30|Durable Goods Orders": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -1688,7 +1712,7 @@
     "source": "Economy Facts"
   },
   "2027/05": {
-    "checked": "2026-12-24T02:38:58.130596+00:00",
+    "checked": "2026-12-24T02:40:39.295330+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-05-04T14:00|Job Openings and Labor Turnover Survey": {
@@ -1858,7 +1882,7 @@
         "note": "Estimated date",
         "source": "Economy Facts"
       },
-      "2027-05-25T14:00|New Residential Sales (April 2027)": {
+      "2027-05-25T14:00|New Home Sales": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -1868,13 +1892,18 @@
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-05-27T12:30|Advance Report on Durable Goods (April 2027)": {
+      "2027-05-27T12:30|Core Durable Goods Orders": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
       "2027-05-27T12:30|Core PCE Price Index": {
         "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-05-27T12:30|Durable Goods Orders": {
+        "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
@@ -1945,7 +1974,7 @@
     "source": "Economy Facts"
   },
   "2027/06": {
-    "checked": "2026-12-24T02:38:58.130596+00:00",
+    "checked": "2026-12-24T02:40:39.295330+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-06-02T14:00|Job Openings and Labor Turnover Survey": {
@@ -2143,7 +2172,7 @@
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-06-24T14:00|New Residential Sales (May 2027)": {
+      "2027-06-24T14:00|New Home Sales": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -2153,13 +2182,18 @@
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-06-25T12:30|Advance Report on Durable Goods (May 2027)": {
+      "2027-06-25T12:30|Core Durable Goods Orders": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
       "2027-06-25T12:30|Core PCE Price Index": {
         "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-06-25T12:30|Durable Goods Orders": {
+        "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
@@ -2237,7 +2271,7 @@
     "source": "Economy Facts"
   },
   "2027/07": {
-    "checked": "2026-12-24T02:38:58.130596+00:00",
+    "checked": "2026-12-24T02:40:39.295330+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-07-01T12:30|Initial Jobless Claims": {
@@ -2412,7 +2446,7 @@
         "note": "Estimated date",
         "source": "Economy Facts"
       },
-      "2027-07-26T14:00|New Residential Sales (June 2027)": {
+      "2027-07-26T14:00|New Home Sales": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -2427,7 +2461,12 @@
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-07-28T12:30|Advance Report on Durable Goods (June 2027)": {
+      "2027-07-28T12:30|Core Durable Goods Orders": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-07-28T12:30|Durable Goods Orders": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -2504,7 +2543,7 @@
     "source": "Economy Facts"
   },
   "2027/08": {
-    "checked": "2026-12-24T02:38:58.130596+00:00",
+    "checked": "2026-12-24T02:40:39.295330+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-08-03T14:00|Job Openings and Labor Turnover Survey": {
@@ -2677,7 +2716,7 @@
         "note": "Estimated date",
         "source": "Economy Facts"
       },
-      "2027-08-24T14:00|New Residential Sales (July 2027)": {
+      "2027-08-24T14:00|New Home Sales": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -2687,13 +2726,18 @@
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-08-25T12:30|Advance Report on Durable Goods (July 2027)": {
+      "2027-08-25T12:30|Core Durable Goods Orders": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
       "2027-08-25T12:30|Core PCE Price Index": {
         "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-08-25T12:30|Durable Goods Orders": {
+        "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
@@ -2776,7 +2820,7 @@
     "source": "Economy Facts"
   },
   "2027/09": {
-    "checked": "2026-12-24T02:38:58.130596+00:00",
+    "checked": "2026-12-24T02:40:39.295330+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-09-02T12:30|Initial Jobless Claims": {
@@ -2971,7 +3015,7 @@
         "note": "Estimated date",
         "source": "Economy Facts"
       },
-      "2027-09-24T14:00|New Residential Sales (August 2027)": {
+      "2027-09-24T14:00|New Home Sales": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -2981,7 +3025,12 @@
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-09-27T12:30|Advance Report on Durable Goods (August 2027)": {
+      "2027-09-27T12:30|Core Durable Goods Orders": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-09-27T12:30|Durable Goods Orders": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -3066,7 +3115,7 @@
     "source": "Economy Facts"
   },
   "2027/10": {
-    "checked": "2026-12-24T02:38:58.130596+00:00",
+    "checked": "2026-12-24T02:40:39.295330+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-10-05T14:00|Job Openings and Labor Turnover Survey": {
@@ -3236,7 +3285,7 @@
         "note": "Estimated date",
         "source": "Economy Facts"
       },
-      "2027-10-26T14:00|New Residential Sales (September 2027)": {
+      "2027-10-26T14:00|New Home Sales": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -3246,7 +3295,12 @@
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-10-27T12:30|Advance Report on Durable Goods (September 2027)": {
+      "2027-10-27T12:30|Core Durable Goods Orders": {
+        "impact": "medium",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-10-27T12:30|Durable Goods Orders": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -3323,7 +3377,7 @@
     "source": "Economy Facts"
   },
   "2027/11": {
-    "checked": "2026-12-24T02:38:58.130596+00:00",
+    "checked": "2026-12-24T02:40:39.295330+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-11-02T14:00|Job Openings and Labor Turnover Survey": {
@@ -3498,13 +3552,18 @@
         "note": "Estimated date",
         "source": "Economy Facts"
       },
-      "2027-11-24T13:30|Advance Report on Durable Goods (October 2027)": {
+      "2027-11-24T13:30|Core Durable Goods Orders": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
       "2027-11-24T13:30|Core PCE Price Index": {
         "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-11-24T13:30|Durable Goods Orders": {
+        "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
@@ -3528,7 +3587,7 @@
         "note": "GDP report (Q3 2027, second estimate)",
         "source": "Economy Facts"
       },
-      "2027-11-24T15:00|New Residential Sales (October 2027)": {
+      "2027-11-24T15:00|New Home Sales": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
@@ -3589,7 +3648,7 @@
     "source": "Economy Facts"
   },
   "2027/12": {
-    "checked": "2026-12-24T02:38:58.130596+00:00",
+    "checked": "2026-12-24T02:40:39.295330+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-12-01T15:00|Job Openings and Labor Turnover Survey": {
@@ -3782,13 +3841,18 @@
         "note": "",
         "source": "Economy Facts"
       },
-      "2027-12-22T13:30|Advance Report on Durable Goods (November 2027)": {
+      "2027-12-22T13:30|Core Durable Goods Orders": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
       "2027-12-22T13:30|Core PCE Price Index": {
         "impact": "high",
+        "note": "",
+        "source": "Economy Facts"
+      },
+      "2027-12-22T13:30|Durable Goods Orders": {
+        "impact": "medium",
         "note": "",
         "source": "Economy Facts"
       },
@@ -3807,7 +3871,7 @@
         "note": "GDP report (Q3 2027, third estimate)",
         "source": "Economy Facts"
       },
-      "2027-12-22T15:00|New Residential Sales (November 2027)": {
+      "2027-12-22T15:00|New Home Sales": {
         "impact": "medium",
         "note": "",
         "source": "Economy Facts"
