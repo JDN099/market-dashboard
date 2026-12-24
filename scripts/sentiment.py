@@ -81,10 +81,25 @@ def closes(key):
                 change=round((last/rows[0][1]-1)*100,2), history=[x for _,x in rows])
 
 
+def archive(publication, history):
+    if not __package__:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from services.sentiment import summarize
+    from zoneinfo import ZoneInfo
+    stamp = datetime.fromisoformat(publication["updated"])
+    score = summarize(publication, stamp)["score"]
+    if score is not None:
+        history[stamp.astimezone(ZoneInfo("America/New_York")).date().isoformat()] = score
+
+
 def main():
     path = Path("sentiment.json")
     old = json.loads(path.read_text()) if path.exists() else {}
     now = datetime.now(timezone.utc)
+    history = dict(old.get("history", {}))
+    if old.get("updated") and old.get("indicators"):
+        archive(old, history)
     data = old.get("indicators", {})
     success = 0
     for key, fn in (("breadth",breadth),("sectors",sectors),("vix",lambda:closes("VIX")),
@@ -100,7 +115,10 @@ def main():
             print("::warning::",key,type(exc).__name__,str(exc)[:120])
     if not success:
         raise SystemExit("All sources unavailable. Retaining previous publication.")
-    path.write_text(json.dumps(dict(updated=now.isoformat(),indicators=data),allow_nan=False))
+    publication = dict(updated=now.isoformat(), indicators=data)
+    archive(publication, history)
+    publication["history"] = {d: history[d] for d in sorted(history)[-90:]}
+    path.write_text(json.dumps(publication, allow_nan=False))
 
 
 if __name__=="__main__":

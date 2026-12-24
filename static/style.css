@@ -5,9 +5,9 @@
     --text: #f8f5f1;
     --text-secondary: rgba(248, 245, 241, 0.82);
     --text-muted: rgba(248, 245, 241, 0.56);
-    --accent: #4184bf;
-    --positive: #08a64d;
-    --negative: #d94040;
+    --accent: #86bff3;
+    --positive: #55d4a0;
+    --negative: #ff8188;
     --warning: #f2a516;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
@@ -102,7 +102,7 @@ select:focus-visible,
     padding: 0.5rem 0.65rem;
     border-radius: 8px;
     border: 1px solid transparent;
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     transition: 0.15s ease;
@@ -130,7 +130,7 @@ select:focus-visible,
 
 .nav-coming-soon {
     color: var(--warning);
-    font-size: 0.42rem;
+    font-size: 0.75rem;
     letter-spacing: 0.05em;
     white-space: nowrap;
 }
@@ -159,7 +159,7 @@ select:focus-visible,
 
 .page-kicker {
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
 }
@@ -169,7 +169,7 @@ select:focus-visible,
     align-items: center;
     gap: 0.35rem;
     color: var(--warning);
-    font-size: 0.56rem;
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -335,7 +335,7 @@ select:focus-visible,
 .dropdown-identity small {
     overflow: hidden;
     color: var(--text-muted);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -348,7 +348,7 @@ select:focus-visible,
 }
 
 .dropdown-quote small {
-    font-size: 0.67rem;
+    font-size: 0.75rem;
 }
 
 .dropdown-chart-wrap {
@@ -362,7 +362,7 @@ select:focus-visible,
 
 .sparkline-label {
     color: var(--text-muted);
-    font-size: 0.54rem;
+    font-size: 0.75rem;
     letter-spacing: 0.04em;
     line-height: 1;
 }
@@ -437,7 +437,7 @@ select:focus-visible,
     align-items: center;
     gap: 0.55rem;
     color: var(--text-muted);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
 }
 
 .watchlist-count {
@@ -455,7 +455,7 @@ select:focus-visible,
     border: 1px solid var(--border-subtle);
     border-radius: 7px;
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     padding: 0.35rem 0.45rem;
     min-height: 44px;
 }
@@ -486,7 +486,7 @@ select:focus-visible,
     border-radius: 999px;
     padding: 0.32rem 0.62rem;
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     letter-spacing: 0.04em;
 }
 
@@ -544,7 +544,7 @@ select:focus-visible,
 
 .ticker-card h5 {
     color: var(--text-muted);
-    font-size: 0.58rem;
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     margin-bottom: 0.5rem;
@@ -602,7 +602,7 @@ select:focus-visible,
     border: 1px solid rgba(245, 158, 11, 0.24);
     border-radius: 999px;
     color: #f0b75a;
-    font-size: 0.58rem;
+    font-size: 0.75rem;
     letter-spacing: 0.05em;
     margin-top: 0.35rem;
     padding: 0.18rem 0.4rem;
@@ -621,7 +621,7 @@ select:focus-visible,
     border: none;
     border-radius: 999px;
     color: var(--text-muted);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     cursor: pointer;
     width: 32px;
     height: 32px;
@@ -661,7 +661,7 @@ select:focus-visible,
 .detail-metrics span {
     display: block;
     color: var(--text-muted);
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
@@ -692,7 +692,7 @@ select:focus-visible,
 .detail-price span {
     display: block;
     margin-top: 0.32rem;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
 }
 
@@ -727,7 +727,7 @@ select:focus-visible,
 .history-heading h3 {
     margin: 0;
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -741,7 +741,7 @@ select:focus-visible,
 }
 
 .history-change {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
     font-weight: 700;
 }
@@ -757,7 +757,7 @@ select:focus-visible,
     border-radius: 6px;
     color: var(--text-muted);
     cursor: pointer;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
     padding: 0.28rem 0.42rem;
     min-width: 40px;
     min-height: 40px;
@@ -803,14 +803,14 @@ select:focus-visible,
     justify-content: space-between;
     margin-top: 0.25rem;
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: 0.75rem;
 }
 
 .educational-notice {
     margin-top: auto;
     margin-bottom: -0.35rem;
     color: var(--text-muted);
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     line-height: 1.4;
 }
 
@@ -835,7 +835,7 @@ select:focus-visible,
 
 .market-flow-label {
     color: var(--text-muted);
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -859,7 +859,7 @@ select:focus-visible,
     border-radius: 999px;
     padding: 0.32rem 0.4rem;
     color: var(--text-secondary);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     white-space: nowrap;
     flex: 0 0 auto;
 }
@@ -883,9 +883,9 @@ select:focus-visible,
     margin-bottom: 0.9rem;
 }
 
-.panel-header h5 {
+.panel-header h2 {
     margin: 0;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
     line-height: 1;
     text-transform: uppercase;
@@ -898,7 +898,7 @@ select:focus-visible,
     border: 1px solid rgba(65, 132, 191, 0.3);
     border-radius: 999px;
     padding: 0.24rem 0.5rem;
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     text-decoration: none;
@@ -939,7 +939,7 @@ select:focus-visible,
     border-radius: 999px;
     padding: 0.22rem 0.46rem;
     margin-bottom: 0.6rem;
-    font-size: 0.58rem;
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -964,7 +964,7 @@ select:focus-visible,
     justify-content: space-between;
     gap: 0.5rem;
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     margin-bottom: 0.55rem;
 }
 
@@ -977,7 +977,7 @@ select:focus-visible,
 
 .news-priority {
     border-radius: 999px;
-    font-size: 0.55rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     padding: 0.16rem 0.34rem;
@@ -1007,7 +1007,7 @@ select:focus-visible,
     border-radius: 999px;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     letter-spacing: 0.06em;
     min-height: 44px;
     padding: 0.42rem 0.7rem;
@@ -1103,7 +1103,7 @@ select:focus-visible,
     border-radius: 8px;
     color: var(--text-secondary);
     font: inherit;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     padding: 0.55rem 0.65rem;
 }
 
@@ -1129,7 +1129,7 @@ select:focus-visible,
 
 .calendar-field > span {
     color: var(--text-muted);
-    font-size: 0.56rem;
+    font-size: 0.75rem;
     letter-spacing: 0.09em;
     text-transform: uppercase;
 }
@@ -1149,7 +1149,7 @@ select:focus-visible,
 
 .calendar-impact-filter legend {
     color: var(--text-muted);
-    font-size: 0.56rem;
+    font-size: 0.75rem;
     letter-spacing: 0.09em;
     margin-bottom: 0.3rem;
     text-transform: uppercase;
@@ -1165,7 +1165,7 @@ select:focus-visible,
     border-radius: 8px;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
     padding: 0.45rem 0.55rem;
 }
 
@@ -1200,7 +1200,7 @@ select:focus-visible,
 
 .calendar-context span {
     color: var(--text-muted);
-    font-size: 0.65rem;
+    font-size: 0.75rem;
 }
 
 .calendar-context-details {
@@ -1221,7 +1221,7 @@ select:focus-visible,
     border: 1px solid rgba(242, 165, 22, 0.25);
     border-radius: 8px;
     color: var(--warning);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     line-height: 1.45;
     padding: 0.65rem 0.75rem;
 }
@@ -1244,7 +1244,7 @@ select:focus-visible,
 .calendar-table-header {
     color: var(--text-muted);
     border-bottom: 1px solid var(--border-subtle);
-    font-size: 0.56rem;
+    font-size: 0.75rem;
     letter-spacing: 0.09em;
     padding: 0.65rem 0.85rem;
     text-transform: uppercase;
@@ -1261,7 +1261,7 @@ select:focus-visible,
 
 .calendar-event time {
     color: var(--text-secondary);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
 }
 
 .calendar-event-identity h3 {
@@ -1274,7 +1274,7 @@ select:focus-visible,
 
 .calendar-event-identity span {
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
 }
@@ -1293,7 +1293,7 @@ select:focus-visible,
 .calendar-source-link {
     display: block;
     color: var(--accent);
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     margin-top: 0.28rem;
     text-decoration: none;
 }
@@ -1307,7 +1307,7 @@ select:focus-visible,
 .calendar-impact {
     justify-self: start;
     border-radius: 999px;
-    font-size: 0.55rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     padding: 0.25rem 0.42rem;
@@ -1336,7 +1336,7 @@ select:focus-visible,
 
 .calendar-event-metric strong {
     color: var(--text-secondary);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
 }
 
@@ -1362,7 +1362,7 @@ select:focus-visible,
     flex-direction: column;
     gap: 0.25rem;
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     line-height: 1.45;
 }
 
@@ -1392,7 +1392,7 @@ select:focus-visible,
 
 .coming-soon-label {
     color: var(--accent);
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     letter-spacing: 0.12em;
     margin-bottom: 0.7rem;
     text-transform: uppercase;
@@ -1517,7 +1517,7 @@ select:focus-visible,
         align-items: center;
         min-height: 44px;
         padding: 0.65rem 0.75rem;
-        font-size: 0.72rem;
+        font-size: 0.75rem;
     }
 
     .nav-item-with-badge {
@@ -1525,7 +1525,7 @@ select:focus-visible,
     }
 
     .nav-coming-soon {
-        font-size: 0.6rem;
+        font-size: 0.75rem;
     }
 
     .main-content {
@@ -1618,7 +1618,7 @@ select:focus-visible,
     .calendar-mobile-label {
         display: block;
         color: var(--text-muted);
-        font-size: 0.52rem;
+        font-size: 0.75rem;
         letter-spacing: 0.07em;
         margin-bottom: 0.2rem;
         text-transform: uppercase;
@@ -1626,11 +1626,11 @@ select:focus-visible,
 
     .calendar-attribution,
     .educational-notice {
-        font-size: 0.68rem;
+        font-size: 0.75rem;
     }
 
     .calendar-source-link {
-        font-size: 0.68rem;
+        font-size: 0.75rem;
     }
 
     .market-flow {
@@ -1684,7 +1684,7 @@ select:focus-visible,
     display: inline-flex;
     align-items: center;
     color: var(--warning);
-    font-size: 0.52rem;
+    font-size: 0.75rem;
     line-height: 1;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1791,4 +1791,66 @@ select:focus-visible,
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+/* Shared reading scale and keyboard controls */
+:root {--text-muted:#aaaeb6;--line-active:#609ad0;--surface-active:#121e29}
+.nav-item {font-size:.78rem;letter-spacing:.065em;padding:.72rem .62rem}
+.nav-item.active {background:var(--surface-active);color:var(--accent)}
+.market-intro,.news-item p,.calendar-event-identity h3 {font-size:.88rem}
+.ticker-card {border-radius:13px;min-width:0}
+.ticker-card.selected {background:var(--surface-active);border-color:var(--line-active);box-shadow:none}
+.ticker-card h5 {font-size:.79rem;letter-spacing:.035em;overflow-wrap:anywhere;color:var(--text-secondary)}
+body[data-page="watchlist"] .ticker-card h5 {padding-right:2rem}
+.select-ticker {border:0;padding:0;background:transparent;font-size:inherit;color:inherit;text-align:left;text-transform:inherit;letter-spacing:inherit}
+.select-ticker::after {content:"";position:absolute;inset:0;border-radius:12px}
+.select-ticker:focus-visible::after {outline:2px solid var(--accent);outline-offset:3px}
+.remove-card-btn {top:0;right:0;z-index:1;width:44px;height:44px;font-size:1.2rem}
+.watchlist-toolbar {flex-wrap:wrap;gap:.65rem}
+#watchlist-sort,#ticker-input,#ticker-search-button,.history-periods button {min-height:44px}
+#watchlist-sort,#ticker-input {font-size:.9rem}
+#watch-undo {position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;padding:.35rem 1rem;z-index:550;border:1px solid var(--line-active);background:#131b24;border-radius:12px;font-size:.88rem}
+#watch-undo button {background:none;border:0;color:var(--accent);min-height:44px;padding-inline:.6rem}
+.history-heading,.news-filters {flex-wrap:wrap}
+.history-chart {height:clamp(155px,21vh,235px)}
+.price-levels {font-size:.79rem;color:var(--text-secondary);font-variant-numeric:tabular-nums;flex-basis:100%}
+.history-dates {font-size:.76rem}
+#release-clock {padding:.78rem 1rem;background:var(--surface-active);color:var(--accent);font-size:.88rem;font-variant-numeric:tabular-nums;border-radius:10px}
+.calendar-event.up-next {box-shadow:inset 3px 0 var(--line-active);background:#101923}
+.calendar-event.just-released {background:#13211d}
+.release-tag {display:block;font-size:.75rem;color:var(--positive)}
+.calendar-event-metric strong {font-size:.84rem;font-variant-numeric:tabular-nums}
+.calendar-event-metric:nth-child(4) strong {font-weight:700;color:var(--text)}
+.calendar-event-metric:nth-child(4) .pending-result {color:var(--warning);font-weight:400;font-size:.75rem}
+.calendar-event-metric:last-child strong,.calendar-event-metric:nth-child(4) .missing-result {color:var(--text-muted)}
+@media(min-width:841px) {
+ .calendar-mobile-label {display:block;position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .calendar-table-header,.calendar-event {grid-template-columns:5.3rem minmax(0,1fr) 4.4rem repeat(3,minmax(4.25rem,.48fr));gap:.55rem;overflow-wrap:anywhere}
+ .calendar-table-header {letter-spacing:.01em;text-transform:none}
+ .cards-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#news-topic {background:var(--panel);border:1px solid var(--border-subtle);color:var(--text);border-radius:8px;padding:.5rem .75rem;font-size:.85rem;max-width:100%}
+.news-filter,#news-topic,.load-more-button {min-height:44px}
+.news-browser-list .news-item p {font-size:1.02rem;font-weight:550;line-height:1.45}
+.news-tag {font-size:.76rem;color:var(--accent)}
+#news-error {color:var(--warning)}
+.skeleton,.calendar-state--loading {background:linear-gradient(100deg,#17181a,#24272c,#17181a);background-size:200% 100%;border-radius:9px}
+@media(prefers-reduced-motion:no-preference) {
+ .skeleton,.calendar-state--loading {animation:loading-sweep 1.8s ease-in-out infinite alternate}
+ @keyframes loading-sweep {to {background-position:100% 0}}
+}
+@media(max-width:840px) {
+ .watchlist-pill button,.history-periods button,.calendar-toolbar button,.nav-item {min-height:44px;min-width:44px}
+ .calendar-mobile-label {letter-spacing:0;text-transform:none}
+ #ticker-input {font-size:1rem}
+}
+.main-content > * {flex-shrink:0}
+.ticker-card .select-ticker {overflow-wrap:anywhere}
+.history-dates {gap:.4rem;flex-wrap:wrap}
+.calendar-event-metric {min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px) {
+ .history-periods {width:100%}
+ .history-dates {font-size:.75rem}
+ .news-filters select {width:100%}
+ .nav-item {letter-spacing:.02em;font-size:.75rem;padding:.65rem .4rem}
 }

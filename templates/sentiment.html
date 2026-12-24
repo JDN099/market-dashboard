@@ -48,6 +48,7 @@
                     </div>
                     <p id="sent-summary"></p>
                 </section>
+                <section id="sent-trend" class="sent-panel" hidden></section>
                 <div id="sent-pair"></div>
                 <section class="sent-panel" id="sent-breadth" hidden></section>
                 <section class="sent-panel" id="sent-sectors" hidden></section>
@@ -77,13 +78,13 @@
         <aside class="news-panel">
             <div class="panel-header">
                 <div class="panel-title-group">
-                    <h5>Market News</h5>
+                    <h2>Market News</h2>
                     <span class="delay-label" id="news-status">Delayed</span>
                 </div>
                 <a class="panel-chip" href="/news-page">View all</a>
             </div>
             <div class="news-list" id="news-list" aria-live="polite">
-                <p class="news-state">Loading market news…</p>
+                <p class="news-state skeleton">Loading market news…</p>
             </div>
         </aside>
     </div>

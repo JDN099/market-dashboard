@@ -75,6 +75,7 @@
 
             <p class="calendar-warning" id="calendar-stale-warning" role="status" hidden></p>
 
+            <div id="release-clock" hidden></div>
             <section class="calendar-board" aria-labelledby="calendar-selected-date">
                 <div class="calendar-table-header" aria-hidden="true">
                     <span>Time</span>
@@ -91,7 +92,7 @@
 
             <div class="calendar-attribution" role="note">
                 <a href="https://www.bls.gov/schedule/news_release/" target="_blank" rel="noopener noreferrer">U.S. Bureau of Labor Statistics</a>
-                <span>Actuals use published reports via Economy Facts, <a href="https://fred.stlouisfed.org/">FRED</a>, the <a href="https://www.bea.gov/news/current-releases">BEA</a> and the <a href="https://www.dol.gov/newsroom/releases/ETA">Department of Labor</a>. Forecasts and selected prior values come from <a href="https://www.forexfactory.com/calendar">Forex Factory</a> when available. A dash means pending or unavailable. Updates are delayed.</span>
+                <span>Actuals use published reports via Economy Facts, <a href="https://fred.stlouisfed.org/">FRED</a>, the <a href="https://www.bea.gov/news/current-releases">BEA</a> and the <a href="https://www.dol.gov/newsroom/releases/ETA">Department of Labor</a>. Forecasts and selected prior values come from <a href="https://www.forexfactory.com/calendar">Forex Factory</a> when available. Pending indicates an expected release. N/A means unavailable. Updates are delayed.</span>
                 <span>Calendar data via <a href="https://economyfacts.us/calendar">Economy Facts</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), filtered and normalized by MarketV. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</span>
                 <span>Impact levels are MarketV impact classifications, not official BLS ratings. MarketV normalizes the official schedule; BLS is not responsible for MarketV’s processing or analysis.</span>
             </div>
@@ -109,13 +110,13 @@
         <aside class="news-panel">
             <div class="panel-header">
                 <div class="panel-title-group">
-                    <h5>Market News</h5>
+                    <h2>Market News</h2>
                     <span class="delay-label" id="news-status">Delayed</span>
                 </div>
                 <a class="panel-chip" href="/news-page">View all</a>
             </div>
             <div class="news-list" id="news-list" aria-live="polite">
-                <p class="news-state">Loading market news…</p>
+                <p class="news-state skeleton">Loading market news…</p>
             </div>
         </aside>
     </div>

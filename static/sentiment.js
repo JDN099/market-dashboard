@@ -45,7 +45,27 @@
         box.append(stat,chart(item,title),line(node('span',item.source+' · '+day+' close'),node('span','Checked '+stamp(item.checked))));
         return box;
     }
+    function trend(data) {
+        const dates = Object.keys(data.history || {}).sort().slice(-30);
+        const box = el('trend');
+        box.hidden = !dates.length;
+        if (!dates.length) return;
+        const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
+        const previous = n => data.history[new Date(Date.parse(today)-86400000*n).toISOString().slice(0,10)] ?? '—';
+        box.replaceChildren(line(node('h2','Fear & Greed history'), node('span','Yesterday  '+previous(1)+'   ·   7 days ago  '+previous(7))));
+        if (dates.length >= 2) {
+            const values = dates.map(d=>data.history[d]);
+            const plot = chart({history:values,change:0},'Sentiment');
+            plot.setAttribute('aria-label',dates.map(d=>d+' score '+data.history[d]).join(', '));
+            const start = Date.parse(dates[0]), span = Date.parse(dates.at(-1))-start;
+            plot.querySelector('polyline').setAttribute('points',dates.map((d,i)=>
+                [2+296*(Date.parse(d)-start)/span,50-values[i]*.46].join(',')).join(' '));
+            box.append(plot,line(node('span',dates[0]+' · '+values[0]),node('span',dates.at(-1)+' · '+values.at(-1))));
+        }
+        box.append(node('p','Latest complete snapshot per day (ET). '+(dates.length===1?'Trend starts with the second day. ':'')+'A dash means no reading was saved.'));
+    }
     function render(data) {
+        trend(data);
         const {breadth:b,sectors:s,vix,momentum}=data.indicators;
         const n=data.score;
         el('status').textContent=data.fallback?'Saved snapshot':n==null?'Partial data':'Delayed data';

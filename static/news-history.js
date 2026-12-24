@@ -1,5 +1,8 @@
 let selectedRange = '24h';
 let currentPage = 1;
+let requestNumber = 0;
+const topic = document.getElementById('news-topic');
+topic.addEventListener('change', () => loadNewsHistory());
 const MARKET_CONFIG = JSON.parse(document.getElementById('market-config').textContent);
 
 function relativeTime(timestamp) {
@@ -33,13 +36,19 @@ function formatMarketSymbol(symbol) {
 async function loadNewsHistory(append = false) {
     const list = document.getElementById('news-history-list');
     const loadMoreButton = document.getElementById('load-more-news');
+    const id = ++requestNumber;
+    const page = append ? currentPage + 1 : 1;
+    const errorBox = document.getElementById('news-error');
+    errorBox.hidden = true;
+    loadMoreButton.disabled = true;
     if (!append) {
         MarketDom.renderNewsState(list, 'Loading news history…');
     }
 
     try {
-        const response = await fetch(`/news?range=${selectedRange}&page=${currentPage}`);
+        const response = await fetch(`/news?range=${selectedRange}&page=${page}&topic=${encodeURIComponent(topic.value)}`, {signal: AbortSignal.timeout(15000)});
         const data = await response.json();
+        if (id !== requestNumber) return;
         if (!response.ok) {
             throw new Error(data.error || 'Unable to load market news');
         }
@@ -54,10 +63,19 @@ async function loadNewsHistory(append = false) {
         if (!append && articles.length === 0) {
             MarketDom.renderNewsState(list, 'No matching news is available.');
         }
+        currentPage = page;
+        loadMoreButton.textContent = 'Load more';
         loadMoreButton.hidden = articles.length < 3;
     } catch (error) {
-        MarketDom.renderNewsState(list, error.message);
-        loadMoreButton.hidden = true;
+        if (id !== requestNumber) return;
+        errorBox.hidden = false;
+        errorBox.textContent = 'Could not load more headlines. Try again.';
+        if (!append) list.replaceChildren();
+        loadMoreButton.hidden = false;
+        loadMoreButton.textContent = 'Retry';
+        if (!append) currentPage = 0;
+    } finally {
+        if (id === requestNumber) loadMoreButton.disabled = false;
     }
 }
 
@@ -131,6 +149,7 @@ document.querySelectorAll('.news-filter').forEach((button) => {
         selectedRange = button.dataset.range;
         currentPage = 1;
         document.querySelectorAll('.news-filter').forEach((filter) => {
+            filter.setAttribute('aria-pressed', String(filter === button));
             filter.classList.toggle('active', filter === button);
         });
         loadNewsHistory();
@@ -138,8 +157,7 @@ document.querySelectorAll('.news-filter').forEach((button) => {
 });
 
 document.getElementById('load-more-news').addEventListener('click', () => {
-    currentPage += 1;
-    loadNewsHistory(true);
+    loadNewsHistory(currentPage > 0);
 });
 
 loadNewsHistory();

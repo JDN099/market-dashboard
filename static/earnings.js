@@ -30,12 +30,19 @@
             const id = row.insertCell();
             id.append(node('strong',r.symbol),node('small',r.name));
             id.title = [r.name,r.quarter].filter(Boolean).join(' · ');
-            row.insertCell().textContent = r.session;
+            const session = row.insertCell();
+            session.textContent = r.session;
+            session.className = r.session === 'Before open' ? 'early-session' :
+                r.session === 'After close' ? 'late-session' : 'earn-muted';
             row.insertCell().textContent = money(r.estimate);
             row.insertCell().textContent = money(r.actual);
             const surprise = row.insertCell();
             surprise.textContent = r.surprise == null ? '—' : (r.surprise > 0 ? '+' : '') + r.surprise.toFixed(1) + '%';
-            surprise.className = r.surprise > 0 ? 'earn-up' : r.surprise < 0 ? 'earn-down' : 'earn-muted';
+            if (r.actual != null && r.estimate != null) {
+                const diff = r.actual - r.estimate;
+                surprise.className = diff > 0 ? 'earn-up' : diff < 0 ? 'earn-down' : 'earn-muted';
+                surprise.prepend(node('b',diff > 0 ? 'Beat' : diff < 0 ? 'Miss' : 'In line'));
+            }
         }
         box.append(table);
         return box;
@@ -58,6 +65,7 @@
         el('week').textContent = query ? 'All dates' : short(week)+' – '+short(range[4]);
         el('prev').disabled = !!query || week <= monday(dates[0]);
         el('next').disabled = !!query || week >= monday(dates.at(-1));
+        const focus = [...el('days').children].indexOf(document.activeElement);
         el('days').replaceChildren();
         for (const d of ['',...range]) {
             const button = node('button');
@@ -68,6 +76,7 @@
             el('days').append(button);
         }
         el('days').style.display=query?'none':'';
+        if (focus >= 0 && !query) el('days').children[focus]?.focus({preventScroll:true});
         const list = el('list');
         list.replaceChildren();
         let count=0, reported=0, missing=0;

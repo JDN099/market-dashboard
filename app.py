@@ -217,9 +217,9 @@ def get_preferred_news_domains():
     return ",".join(DEFAULT_NEWS_DOMAINS)
 
 
-def get_market_news(hours=None, page=1):
+def get_market_news(hours=None, page=1, topic=None):
     from services.headlines import headlines
-    rows = headlines(hours, page, marketaux_rows)
+    rows = headlines(hours, page, marketaux_rows, topic) if topic else headlines(hours, page, marketaux_rows)
     return [dict(row, importance=classify_news_importance(row["title"])) for row in rows]
 
 
@@ -538,6 +538,9 @@ def news():
     }
     time_range = request.args.get("range", "")
     hours = range_options.get(time_range)
+    topic = request.args.get("topic")
+    if topic and topic not in ("macro", "equities", "commodities", "banks"):
+        return jsonify(error="Unknown topic"), 400
     try:
         page = max(1, int(request.args.get("page", "1")))
     except ValueError:
@@ -546,7 +549,7 @@ def news():
     try:
         return jsonify(
             {
-                "articles": get_market_news(hours=hours, page=page),
+                "articles": get_market_news(hours=hours, page=page, **({"topic": topic} if topic else {})),
                 "page": page,
             }
         )

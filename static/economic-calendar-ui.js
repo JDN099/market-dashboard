@@ -91,7 +91,7 @@ const EconomicCalendarUi = (() => {
         label.className = 'calendar-mobile-label';
         label.textContent = labelText;
         const content = domDocument.createElement('strong');
-        content.textContent = value === null || value === undefined || value === '' ? '—' : String(value);
+        content.textContent = value === null || value === undefined || value === '' ? 'N/A' : String(value);
         metric.append(label, content);
         return metric;
     }
@@ -99,6 +99,9 @@ const EconomicCalendarUi = (() => {
     function createEvent(event, options, domDocument) {
         const item = domDocument.createElement('article');
         item.className = 'calendar-event';
+        const age = Date.now() - Date.parse(event.actual_updated);
+        const recent = event.actual != null && age >= 0 && age < 15*60000;
+        if (recent) item.className += ' just-released';
 
         const time = domDocument.createElement('time');
         time.dateTime = String(event.scheduled_at || '');
@@ -144,11 +147,24 @@ const EconomicCalendarUi = (() => {
         impact.className = `calendar-impact calendar-impact--${importance}`;
         impact.textContent = importance;
 
+        const actual = createMetric('Actual',event.actual,domDocument);
+        if (event.actual == null || event.actual === '') {
+            const pending = !event.timing_uncertain && Date.now()-Date.parse(event.scheduled_at)<86400000;
+            const value = actual.children[1];
+            value.textContent = pending ? 'Pending' : 'N/A';
+            value.className = pending ? 'pending-result' : 'missing-result';
+        }
+        if (recent) {
+            const badge = domDocument.createElement('span');
+            badge.className = 'release-tag';
+            badge.textContent = 'New result';
+            identity.appendChild(badge);
+        }
         item.append(
             time,
             identity,
             impact,
-            createMetric('Actual', event.actual, domDocument),
+            actual,
             createMetric('Forecast', event.forecast, domDocument),
             createMetric('Previous', event.previous, domDocument)
         );

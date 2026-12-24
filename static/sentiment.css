@@ -7,7 +7,7 @@
 .sent-panel ul {padding-left:1.2rem}
 .sent-panel a {color:#8dc6fa}
 .sent-panel summary {cursor:pointer}
-.sent-line {display:flex;justify-content:space-between;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.72rem;color:var(--text-muted)}
+.sent-line {display:flex;justify-content:space-between;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:0.75rem;color:var(--text-muted)}
 .sent-instrument {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.6rem;margin-top:1rem}
 .sent-dial {position:relative;width:min(100%,224px);margin:auto}
 .sent-dial svg {display:block}
@@ -23,8 +23,8 @@
  .sent-instrument {grid-template-columns:1fr;gap:.5rem}
 }
 .sent-bar {display:flex;height:9px;border-radius:8px;background:#292a2e;position:relative}
-.sent-up {color:#55d4a0!important}
-.sent-down {color:#ff8188!important}
+.sent-up {color:var(--positive)!important}
+.sent-down {color:var(--negative)!important}
 .sent-warn {color:#f4bd68!important}
 .sent-value {font-size:1.55rem;font-weight:600;letter-spacing:-.035em;color:var(--text)}
 .sent-stat {margin-top:.65rem}
@@ -40,7 +40,13 @@
 @media(max-width:620px) {
  #sent-pair {grid-template-columns:minmax(0,1fr)}
  .sent-panel {padding:.85rem}
- .sent-sector {grid-template-columns:minmax(100px,1.4fr) 1fr 3.5rem;gap:.45rem;font-size:.71rem}
- .sent-legend {font-size:.65rem}
+ .sent-sector {grid-template-columns:minmax(100px,1.4fr) 1fr 3.5rem;gap:.45rem;font-size:0.75rem}
+ .sent-legend {font-size:0.75rem}
  .sent-reading b {font-size:.86rem}
 }
+.sent-panel .sent-line {font-size:.78rem}
+.sent-panel .sent-value {font-size:1.75rem}
+.sent-sector + .sent-sector {border-top:1px solid var(--border-subtle)}
+.sent-sector .sent-bar {background:linear-gradient(to right,#232529 49.6%,#737780 49.6% 50.4%,#232529 50.4%)}
+#sent-trend svg {height:78px}
+#sent-trend p {color:var(--text-muted)}

@@ -99,7 +99,15 @@ _rows = []
 _refresh = 0
 
 
-def headlines(hours, page, provider):
+TOPICS = {
+    "macro": r"\b(inflation|cpi|ppi|jobs?|gdp|econom\w+|tariffs?|payrolls?|unemployment|treasur\w+|yields?|recession|consumer spending|retail sales|pce)\b",
+    "equities": r"\b(stocks?|shares?|nasdaq|dow|s&p|equities|earnings|ipo|wall street|etfs?|dividends?)\b",
+    "commodities": r"\b(oil|crude|gold|silver|copper|natural gas|brent|wti|opec|commodities|metals|wheat)\b",
+    "banks": r"\b(fed|federal reserve|central banks?|ecb|bank of (england|japan|canada)|boj|boe|fomc|powell|rate (cuts?|hikes?))\b",
+}
+
+
+def headlines(hours, page, provider, topic=None):
     global _rows, _refresh
     with _lock:
         now = time.time()
@@ -111,4 +119,7 @@ def headlines(hours, page, provider):
             _rows = select(rows + _rows, now, 168)[:300]
             _refresh = now + (600 if select(rows, now, 24) else 90)
         start = (page - 1) * 3
-        return select(_rows, time.time(), hours or 24)[start:start+3]
+        visible = select(_rows, time.time(), hours or 24)
+        if topic:
+            visible = [r for r in visible if re.search(TOPICS[topic], r["title"], re.I)]
+        return visible[start:start+3]

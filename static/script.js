@@ -117,6 +117,7 @@ function showQuoteDetail(quote) {
     selectedQuoteSymbol = quote.symbol;
     document.querySelectorAll('.ticker-card').forEach((card) => {
         card.classList.toggle('selected', card.dataset.symbol === selectedQuoteSymbol);
+        card.querySelector('.select-ticker')?.setAttribute('aria-pressed', String(card.dataset.symbol === selectedQuoteSymbol));
     });
     renderSelectedHistory(detail, quote);
 }
@@ -257,12 +258,17 @@ function renderSelectedHistory(detail, quote, retries = 2) {
             state.textContent = 'Stale cached history';
             summary.appendChild(state);
         }
+        const prices = points.map(p => Number(p.close)).filter(Number.isFinite);
+        const levels = document.createElement('div');
+        levels.className = 'price-levels';
+        levels.textContent = 'Low ' + formatPrice(Math.min(...prices)) + '   ·   High ' + formatPrice(Math.max(...prices)) + '   ·   Last ' + formatPrice(prices.at(-1));
+        summary.append(levels);
         const dates = document.createElement('div');
         dates.className = 'history-dates';
         const start = document.createElement('span');
-        start.textContent = MarketCharts.formatHistoryDate(points[0].time, period);
+        start.textContent = MarketCharts.formatHistoryDate(points[0].time, period === '5d' ? '1d' : period);
         const end = document.createElement('span');
-        end.textContent = MarketCharts.formatHistoryDate(points[points.length - 1].time, period);
+        end.textContent = MarketCharts.formatHistoryDate(points[points.length - 1].time, period === '5d' ? '1d' : period);
         end.textContent = 'Last bar · ' + end.textContent;
         dates.append(start, end);
         content.replaceChildren(chart, dates);
@@ -306,6 +312,13 @@ function buildCard(quote, selected = false) {
     const footer = document.createElement('div');
     footer.className = 'card-footer';
     footer.append(movement, sparkline);
+    const select = document.createElement('button');
+    select.type = 'button';
+    select.className = 'select-ticker';
+    select.setAttribute('aria-label', 'Show chart for ' + quote.symbol);
+    select.setAttribute('aria-pressed', String(selected));
+    select.textContent = heading.textContent;
+    heading.replaceChildren(select);
     card.append(heading, price, footer);
     if (quote.fetched_at) {
         const stamp = document.createElement('small');
@@ -326,6 +339,7 @@ function buildCard(quote, selected = false) {
         removeButton.type = 'button';
         removeButton.className = 'remove-card-btn';
         removeButton.textContent = '×';
+        removeButton.setAttribute('aria-label', 'Remove ' + quote.symbol + ' from watchlist');
         removeButton.addEventListener('click', async (event) => {
             event.stopPropagation();
             await removeSavedSymbol(quote.symbol);
@@ -447,6 +461,7 @@ async function toggleSearchStar(symbol, button) {
 
         if (isSaved) {
             savedSymbols.delete(symbol);
+            offerUndo(symbol);
             watchlistQuotes = watchlistQuotes.filter((quote) => {
                 return quote.symbol !== symbol;
             });
@@ -501,11 +516,14 @@ async function removeFromWatchlist(symbol) {
 }
 
 async function removeSavedSymbol(symbol) {
-    const removed = await removeFromWatchlist(symbol);
+    let removed;
+    try { removed = await removeFromWatchlist(symbol); }
+    catch { alert('Unable to remove symbol. Try again.'); return false; }
     if (!removed) {
         return false;
     }
 
+    offerUndo(symbol);
     watchlistQuotes = watchlistQuotes.filter((quote) => {
         return quote.symbol !== symbol;
     });
@@ -620,5 +638,23 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     loadDashboardQuotes(savedSymbolsReady);
     DashboardShell.loadNews();
-    window.setInterval(DashboardShell.loadNews, 60000);
+    window.setInterval(() => DashboardShell.loadNews(), 60000);
 });
+
+function offerUndo(symbol) {
+    document.getElementById('watch-undo')?.remove();
+    const bar = document.createElement('div');
+    bar.id = 'watch-undo';
+    bar.setAttribute('role','status');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Undo';
+    bar.append(symbol + ' removed from watchlist ', button);
+    document.body.append(bar);
+    const timer = setTimeout(() => bar.remove(), 12000);
+    button.onclick = async () => {
+        clearTimeout(timer);
+        if (!savedSymbols.has(symbol)) await toggleSearchStar(symbol, button);
+        if (savedSymbols.has(symbol)) bar.remove();
+    };
+}

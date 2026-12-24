@@ -83,10 +83,8 @@ const DashboardShell = (() => {
     async function loadNews(domDocument = document) {
         const container = domDocument.getElementById('news-list');
         const status = domDocument.getElementById('news-status');
-        if (!container) {
-            return;
-        }
-
+        if (!container || domDocument.hidden) return;
+        if (typeof window !== 'undefined' && window.matchMedia?.('(max-width: 1100px)').matches) return;
         try {
             const response = await fetch('/news');
             const data = await response.json();

@@ -16,6 +16,31 @@ document.addEventListener('DOMContentLoaded', function () {
         selectedDate.textContent = EconomicCalendarUi.formatSelectedDate(dateInput.value);
     }
 
+    let visibleEvents = [];
+    const clock = document.getElementById('release-clock');
+    function countdown() {
+        const now = Date.now();
+        const next = visibleEvents.filter(e => e.importance === 'high' && e.actual == null &&
+            !e.timing_uncertain && Date.parse(e.scheduled_at) > now)
+            .sort((a,b) => Date.parse(a.scheduled_at) - Date.parse(b.scheduled_at))[0];
+        clock.hidden = !next;
+        const stamp = next ? Date.parse(next.scheduled_at) : null;
+        eventList.querySelectorAll?.('.calendar-event').forEach((row,i) => {
+            const e = visibleEvents[i];
+            row.classList.toggle('up-next', Boolean(next && e?.importance === 'high' &&
+                !e.timing_uncertain && e.actual == null && Date.parse(e.scheduled_at) === stamp));
+            const pending = row.querySelector('.pending-result');
+            if (pending && now >= Date.parse(e.scheduled_at)) pending.textContent = 'Awaiting';
+        });
+        if (!next) return;
+        const seconds = Math.ceil((stamp-now)/1000);
+        const time = [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60]
+            .map(v=>String(v).padStart(2,'0')).join(':');
+        const names = visibleEvents.filter(e=>e.importance==='high' && !e.timing_uncertain &&
+            e.actual==null && Date.parse(e.scheduled_at)===stamp).map(e=>e.name);
+        clock.textContent = 'Next high impact · ' + names.join(' / ') + '  ·  ' + time;
+    }
+    window.setInterval(() => { if (!document.hidden && visibleEvents.length) countdown(); }, 1000);
     let times = [];
     let lastCheck = 0;
     let busy = false;
@@ -30,6 +55,8 @@ document.addEventListener('DOMContentLoaded', function () {
         updateDateContext();
         if (!silent) {
             times = [];
+            visibleEvents = [];
+            clock.hidden = true;
             status.textContent = 'Loading data';
             staleWarning.hidden = true;
             EconomicCalendarUi.renderState(eventList, 'Loading economic events…', 'loading');
@@ -86,6 +113,8 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 EconomicCalendarUi.renderEvents(eventList, events);
             }
+            visibleEvents = events;
+            countdown();
             const meta = data.meta || {};
             const published = events.filter(e => e.actual != null).length;
             const complete = events.length > 0 && published === events.length;

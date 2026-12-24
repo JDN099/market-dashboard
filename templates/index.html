@@ -44,7 +44,7 @@
 
             <div class="search-wrapper">
                 <div class="search-bar">
-                    <input type="text" id="ticker-input" placeholder="Search ticker e.g. AAPL, GLD, BTC/USD">
+                    <input type="text" id="ticker-input" aria-label="Search by ticker or company" placeholder="Search ticker e.g. AAPL, GLD, BTC/USD">
                     <button id="ticker-search-button" type="button">Search</button>
                 </div>
                 <div id="search-dropdown"></div>
@@ -66,7 +66,7 @@
             </div>
             <div class="watchlist-empty" id="watchlist-empty" hidden>
                 <strong>Your watchlist is empty.</strong>
-                <span>Search for a supported ticker above, then select its star to save it.</span>
+                <span>Search for a symbol like SPY or AAPL and select its star. Your list is saved in this browser.</span>
             </div>
             {% endif %}
             {% if page == 'watchlist' %}
@@ -87,14 +87,14 @@
         <aside class="news-panel">
             <div class="panel-header">
                 <div class="panel-title-group">
-                    <h5>Market News</h5>
+                    <h2>Market News</h2>
                     <span class="delay-label" id="news-status">Delayed</span>
                 </div>
                 <a class="panel-chip" href="/news-page">View all</a>
             </div>
 
             <div class="news-list" id="news-list" aria-live="polite">
-                <p class="news-state">Loading market news…</p>
+                <p class="news-state skeleton">Loading market news…</p>
             </div>
         </aside>
     </div>
