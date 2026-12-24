@@ -16,12 +16,12 @@ def crude(download):
 
 
 def check_sources(download):
-    for key, read in [
-        ("crude", lambda: sorted(crude(download).items())[-3:]),
-        ("ICSA", lambda: download("https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA").splitlines()[-2:]),
-        ("claims archive", lambda: download("https://oui.doleta.gov/unemploy/claims_arch.asp").split("2026/")[-1][:80]),
-    ]:
+    import re
+    for url in ("https://oui.doleta.gov/unemploy/claims_arch.asp", "https://www.dol.gov/rss/releases.xml", "https://oui.doleta.gov/unemploy/claims.asp"):
         try:
-            print("Calendar source", key, read())
-        except (OSError, KeyError, ValueError, TypeError) as exc:
-            print("Calendar source", key, type(exc).__name__, str(exc)[:100])
+            raw = download(url)
+            print("Calendar claims", url, len(raw), re.findall(r"(?i)<title>(.*?)</title>", raw)[:1])
+            print("Calendar links", re.findall(r'(?i)href=["\x27]([^"\x27]+(?:pdf|csv|xls))', raw)[:5])
+            print("Calendar dates", re.findall(r'.{0,60}(?:122326|12/23/26|December 23, 2026|December 19, 2026|12/19/2026|12/19/26).{0,75}',raw)[:3])
+        except OSError as exc:
+            print("Calendar claims",url, str(exc)[:90])
