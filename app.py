@@ -59,8 +59,6 @@ PAGE_TITLES = {
     "earnings": "Earnings",
     "sentiment": "Sentiment",
 }
-NEWS_CACHE_TTL_SECONDS = 600
-news_cache = {}
 watchlist_store = WatchlistStore()
 VISITOR_COOKIE_NAME = "marketv_visitor"
 VISITOR_COOKIE_MAX_AGE = 365 * 24 * 60 * 60
@@ -191,66 +189,42 @@ def get_preferred_news_domains():
 
 
 def get_market_news(hours=None, page=1):
-    now = time.time()
-    cache_key = (hours, page)
-    cached_result = news_cache.get(cache_key)
-    if cached_result and now - cached_result["updated_at"] < NEWS_CACHE_TTL_SECONDS:
-        return cached_result["articles"]
+    from services.headlines import headlines
+    rows = headlines(hours, page, marketaux_rows)
+    return [dict(row, importance=classify_news_importance(row["title"])) for row in rows]
 
-    api_key = os.getenv("MARKETAUX_API_KEY")
-    if not api_key:
-        raise RuntimeError("Marketaux API key is not configured")
 
-    query_params = {
-        "api_token": api_key,
-        "domains": get_preferred_news_domains(),
-        "language": "en",
-        "limit": 3,
-        "page": page,
-    }
-    if hours:
-        earliest_article = datetime.now(timezone.utc) - timedelta(hours=hours)
-        query_params["published_after"] = earliest_article.strftime("%Y-%m-%dT%H:%M:%S")
-
-    query = urlencode(query_params)
-    request = Request(
-        f"https://api.marketaux.com/v1/news/all?{query}",
-        headers={
-            "Accept": "application/json",
-            "User-Agent": "MarketV/1.0",
-        },
-    )
-
+def marketaux_rows():
+    from urllib.parse import urlparse
+    key = os.getenv("MARKETAUX_API_KEY")
+    if not key:
+        return []
+    params = urlencode(dict(api_token=key, domains=get_preferred_news_domains(),
+                            language="en", limit=3))
+    req = Request("https://api.marketaux.com/v1/news/all?" + params,
+                  headers={"Accept": "application/json", "User-Agent": "MarketV/1.0"})
+    rows = []
     try:
-        with urlopen(request, timeout=10) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-    except Exception as exc:
-        raise RuntimeError("Unable to load market news") from exc
-
-    articles = []
-    for article in payload.get("data", []):
-        title = article.get("title") or "Untitled market update"
-        symbols = [
-            entity.get("symbol")
-            for entity in article.get("entities", [])
-            if entity.get("symbol")
-        ]
-        articles.append(
-            {
-                "title": title,
-                "url": article.get("url") or "",
-                "source": article.get("source") or "Market news",
-                "published_at": article.get("published_at") or "",
-                "symbols": symbols[:3],
-                "importance": classify_news_importance(title),
-            }
-        )
-
-    news_cache[cache_key] = {
-        "articles": articles,
-        "updated_at": now,
-    }
-    return articles
+        with urlopen(req, timeout=3) as response:
+            data = json.loads(response.read(1000000))
+        for item in data.get("data", []):
+            title = item.get("title")
+            url = item.get("url")
+            link = urlparse(url)
+            host = link.hostname or ""
+            if link.scheme != "https" or not isinstance(title, str):
+                continue
+            if not any(host == domain or host.endswith("." + domain)
+                       for domain in DEFAULT_NEWS_DOMAINS):
+                continue
+            stamp = datetime.fromisoformat(item["published_at"].replace("Z", "+00:00"))
+            if stamp.tzinfo:
+                rows.append(dict(title=title, source=host, url=url,
+                                 published_at=stamp.astimezone(timezone.utc).isoformat(),
+                                 symbols=[e["symbol"] for e in item.get("entities", []) if e.get("symbol")][:3]))
+    except (OSError, AttributeError, TypeError, KeyError, ValueError, OverflowError):
+        app.logger.warning("Marketaux unavailable, using public feeds")
+    return rows
 
 
 def render_dashboard(page="overview"):
@@ -578,3 +552,4 @@ def remove_from_watchlist():
 
 if __name__ == "__main__":
     app.run(debug=debug_enabled())
+
