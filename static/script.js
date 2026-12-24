@@ -47,7 +47,9 @@ const historyClient = HistoryClient.create(
         const response = await fetch(`/api/history?symbol=${encodeURIComponent(symbol)}&period=${period}&interval=${interval}`);
         const data = await response.json();
         if (!response.ok) {
-            throw new Error(data.error || 'Price history unavailable');
+            const error = new Error(data.error || 'Price history unavailable');
+            error.retryable = response.status === 429 || (response.status >= 500 && data.state === 'unavailable');
+            throw error;
         }
         const points = data.points;
         points.dataState = data.data_state || 'delayed';
@@ -145,12 +147,12 @@ function loadIntradaySparkline(symbol, container, historyRequest, quoteRequest) 
         }
         return {
             available: false,
-            rateLimited: String(error.message || '').toLowerCase().includes('rate limit')
+            retryable: /rate limit|unavailable from Twelve Data|failed to fetch/i.test(error.message)
         };
     });
 }
 
-function loadCardSparklines(quotes, allowRateLimitRetry = true) {
+function loadCardSparklines(quotes, retries = 2) {
     if (quotes.length === 0) {
         return;
     }
@@ -171,16 +173,17 @@ function loadCardSparklines(quotes, allowRateLimitRetry = true) {
     }
 
     Promise.all(renderRequests).then((results) => {
-        const wasRateLimited = results.some((result) => result.rateLimited);
-        if (allowRateLimitRetry && wasRateLimited) {
+        const pending = results.filter(result => result.retryable);
+        if (retries && pending.length) {
             window.setTimeout(() => {
-                loadCardSparklines(quotes, false);
-            }, 61000);
+                const visible = quotes.filter(q => document.getElementById('card-' + q.symbol));
+                if (visible.length) loadCardSparklines(visible, retries - 1);
+            }, 63000);
         }
     });
 }
 
-function renderSelectedHistory(detail, quote, retry = true) {
+function renderSelectedHistory(detail, quote, retries = 2) {
     const requestId = ++selectedHistoryRequestId;
     const section = document.createElement('section');
     section.className = 'detail-history';
@@ -265,13 +268,13 @@ function renderSelectedHistory(detail, quote, retry = true) {
         content.replaceChildren(chart, dates);
     }).catch((error) => {
         if (requestId === selectedHistoryRequestId && section.isConnected) {
-            if (retry && /rate limit/i.test(error.message)) {
+            if (retries && (error.retryable || /rate limit|unavailable from Twelve Data|failed to fetch/i.test(error.message))) {
                 content.textContent = 'Chart pending · retrying in one minute';
                 window.setTimeout(() => {
                     if (requestId === selectedHistoryRequestId && section.isConnected) {
-                        renderSelectedHistory(detail, quote, false);
+                        renderSelectedHistory(detail, quote, retries - 1);
                     }
-                }, 62000);
+                }, 61000);
                 return;
             }
             content.textContent = error.message || 'Price history unavailable right now.';

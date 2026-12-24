@@ -466,7 +466,11 @@ class SharedMarketDataService(MarketDataService):
                                 state["retry_at"] = self.clock() + 60
                     for sym in missing[available:]:
                         if history:
+                            # No provider attempt was made. The shared rolling budget
+                            # already guards retries, so don't cache a new 60s failure.
                             self._use_stale_history_or_error(sym, *history, "rate_limited", hits, errors)
+                            with self._lock:
+                                self._history_errors.pop((sym, *history), None)
                         else:
                             self._use_stale_quote_or_error(sym, "rate_limited", hits, errors)
                     self._save(state)
@@ -488,6 +492,16 @@ class SharedMarketDataService(MarketDataService):
         # One daily series supplies every daily range, including search previews.
         source = "1y" if interval == "1d" else period
         histories, errors = self._batch(symbols, (source, interval))
+        # Older snapshots may have the requested range but no full-year series.
+        # Never substitute a shorter range or a different bar interval.
+        if source != period and errors:
+            with self._lock:
+                for sym in list(errors):
+                    entry = self._history.get((sym, period, interval))
+                    if entry and entry.value and self.clock() - entry.created_at < self.history_stale_ttl:
+                        histories[sym] = entry.value
+                        self._history_states[(sym, source, interval)] = "stale"
+                        del errors[sym]
         return {sym: chart_window(points, period) for sym, points in histories.items()}, errors
 
     def get_history_state(self, symbol, period="1mo", interval="1d"):

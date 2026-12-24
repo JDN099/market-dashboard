@@ -475,7 +475,9 @@ def history():
         return jsonify({
             "error": market_data_error_message(exc, history=True),
             "state": getattr(exc, "state", "unavailable"),
-        }), 503
+        }), (429 if exc.state == "rate_limited" else 503), {
+            "Retry-After": "61", "Cache-Control": "no-store"
+        }
 
     return jsonify({
         "symbol": ticker,
@@ -499,12 +501,13 @@ def batch_intraday_history():
         return jsonify({"error": "Unsupported symbol"}), 400
 
     histories, errors = market_data.get_intraday_histories(symbols)
-    status = 200 if histories else 503
+    limited = errors and all("rate limit" in msg.lower() for msg in errors.values())
+    status = 200 if histories else (429 if limited else 503)
     return jsonify({
         "histories": histories,
         "errors": errors,
         "states": market_data.get_intraday_history_states(symbols),
-    }), status
+    }), status, ({"Retry-After": "61", "Cache-Control": "no-store"} if not histories else {})
 
 
 @app.route("/search")
