@@ -1,0 +1,92 @@
+"""Match release figures by indicator AND release time, never by day alone."""
+import json
+import math
+import re
+from datetime import datetime, timedelta, timezone
+
+FF = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+SERIES = {
+    "Consumer Price Index": ("cpi", "mom", "CPI m/m", "CPI · monthly change", "%"),
+    "Producer Price Index": ("ppi", "mom", "PPI m/m", "Final demand · monthly change", "%"),
+    "Employment Situation": ("jobs", "payrolls", "Non-Farm Employment Change", "Nonfarm payroll change", "K"),
+    "Job Openings and Labor Turnover Survey": ("jolts", "openings", "JOLTS Job Openings", "Job openings", "M"),
+}
+
+
+def format_value(value, unit):
+    if type(value) not in (float, int) or not math.isfinite(value):
+        return None
+    if unit == "M":
+        return f"{value / 1000:.2f}M"
+    if unit == "K":
+        return f"{value:g}K"
+    return f"{value:.1f}%"
+
+
+def weekly(events):
+    result = {}
+    for event in events:
+        if event.get("country") != "USD":
+            continue
+        dt = datetime.fromisoformat(event["date"])
+        if dt.tzinfo is None:
+            continue
+        stamp = dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+        result[(stamp, event["title"])] = event
+    return result
+
+
+def fetch(download, url, parse):
+    try:
+        return parse(json.loads(download(url)))
+    except (OSError, ValueError, KeyError, AttributeError, TypeError) as exc:
+        print("::warning::Figure feed unavailable", url, str(exc)[:120])
+        return {}
+
+
+def enrich(result, old, now, download):
+    ff = fetch(download, FF, weekly)
+    print("Calendar weekly USD rows", len(ff))
+    for name, (slug, key, title, label, unit) in SERIES.items():
+        reports = fetch(download, f"https://economyfacts.us/api/v1/releases/{slug}.json",
+                        lambda data: {r["releaseDate"]: r for r in data["reports"] if data["slug"] == slug})
+        periods = {r["period"]: r for r in reports.values()}
+        print("Calendar reports", slug, len(reports))
+        for month, entry in result.items():
+            for stamp, event_name in entry["rows"]:
+                if name != event_name:
+                    continue
+                ref = stamp + "|" + name
+                metrics = dict(old.get(month, {}).get("figures", {}).get(ref, {}))
+                dt = datetime.fromisoformat(stamp).replace(tzinfo=timezone.utc)
+                report = reports.get(stamp[:10]) if dt <= now else None
+                if report:
+                    value = format_value(report["firstPublished"].get(key), unit)
+                    if value:
+                        metrics["actual"] = value
+                    period = datetime.strptime(report["period"], "%Y-%m")
+                    prior = periods.get((period - timedelta(days=1)).strftime("%Y-%m"), {})
+                    previous = report.get("priorPeriodInSameRelease", {}).get(key)
+                    if previous is None:
+                        previous = prior.get("firstPublished", {}).get(key)
+                    metrics["period"] = report["label"]
+                else:
+                    previous = None
+                    if reports and dt > now:
+                        # Only carry forward to the very next release for this series.
+                        last = max(reports)
+                        dates = [s for m in result.values() for s, n in m["rows"] if n == name and s[:10] > last]
+                        if dates and stamp == min(dates) and 0 < (dt.date() - datetime.fromisoformat(last).date()).days <= 45:
+                            previous = reports[last]["firstPublished"].get(key)
+                if format_value(previous, unit):
+                    metrics["previous"] = format_value(previous, unit)
+                match = ff.get((stamp, title), {})
+                for field in ("previous", "forecast"):
+                    raw = match.get(field)
+                    if isinstance(raw, str) and re.fullmatch(r"[+-]?\d+(?:\.\d+)?" + unit, raw):
+                        if field == "forecast" and dt <= now and metrics.get("forecast"):
+                            continue
+                        metrics[field] = raw
+                        metrics["weekly"] = True
+                metrics["measure"] = label
+                entry.setdefault("figures", {})[ref] = metrics

@@ -91,6 +91,8 @@ def main():
         raise SystemExit("No schedule available")
     if not any(entry["checked"] == now.isoformat() for entry in result.values()):
         raise SystemExit("No fresh data. Keeping published calendar.")
+    from figures import enrich
+    enrich(result, old, now, download)
     path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("Calendar months refreshed", fresh)
 

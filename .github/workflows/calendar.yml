@@ -2,10 +2,11 @@ name: Refresh BLS calendar
 on:
   schedule:
     - cron: '30 10 * * *'
+    - cron: '17 13-21 * * 1-5'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/calendar.yml', 'scripts/publish_bls.py', 'scripts/fed_calendar.py', 'scripts/economy_facts.py', 'scripts/bls_*.json']
+    paths: ['.github/workflows/calendar.yml', 'scripts/publish_bls.py', 'scripts/figures.py', 'scripts/fed_calendar.py', 'scripts/economy_facts.py', 'scripts/bls_*.json']
 permissions:
   contents: write
 concurrency: marketv-bls
@@ -31,7 +32,8 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           blob=$(git hash-object -w calendar.json)
-          tree=$(printf '100644 blob %s\tcalendar.json\n' "$blob" | git mktree)
+          config=$(git hash-object -w vercel.json)
+          tree=$(printf '100644 blob %s\tcalendar.json\n100644 blob %s\tvercel.json\n' "$blob" "$config" | git mktree)
           parent=()
           if git rev-parse --verify FETCH_HEAD:calendar.json >/dev/null 2>/dev/null; then parent=(-p FETCH_HEAD); fi
           commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh BLS release schedule')
