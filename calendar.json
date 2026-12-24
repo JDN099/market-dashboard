@@ -45,7 +45,7 @@
     ]
   },
   "2026/12": {
-    "checked": "2026-12-23T10:52:09.460892+00:00",
+    "checked": "2026-12-24T02:13:48.243932+00:00",
     "rows": [
       [
         "2026-12-01T15:00",
@@ -103,7 +103,15 @@
         "2026-12-30T15:00",
         "Metropolitan Area Employment and Unemployment (Monthly)"
       ]
-    ]
+    ],
+    "source": "FRED",
+    "verified_titles": [
+      "Consumer Price Index",
+      "Employment Situation",
+      "Job Openings and Labor Turnover Survey",
+      "Producer Price Index"
+    ],
+    "bls_checked": "2026-12-23T10:52:09.460892+00:00"
   },
   "2027/01": {
     "checked": "2026-12-23T10:52:09.460892+00:00",
