@@ -66,6 +66,7 @@ def read(data, start, end, countries, importances, now):
                 "BEA": "https://www.bea.gov/news/current-releases",
                 "DOL": "https://www.dol.gov/newsroom/releases/ETA",
                 "FRED": "https://fred.stlouisfed.org/",
+                "EIA": "https://www.eia.gov/petroleum/supply/weekly/",
             }
             events.append(CalendarEvent(
                 id=f"macro-{value}-{name}", name=name, provider=source.lower().replace(" ", ""),

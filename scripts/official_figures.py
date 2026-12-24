@@ -108,3 +108,34 @@ def fred_values(data, now, download):
                 metrics["origin"] = "FRED"
         except (OSError, ValueError, KeyError, TypeError, csv.Error) as exc:
             print("Calendar FRED unavailable", series, str(exc)[:100])
+
+
+def oil(data, now, download):
+    """Weekly change in commercial crude stocks, excluding the strategic reserve."""
+    import csv
+    from datetime import datetime, timedelta, timezone
+    for month in data.values():
+        for ref in month.get("macro", {}):
+            stamp, name = ref.split("|", 1)
+            if name != "Crude Oil Inventories":
+                continue
+            dt = datetime.fromisoformat(stamp).replace(tzinfo=timezone.utc)
+            metrics = month.setdefault("figures", {}).setdefault(ref, {})
+            if not dt <= now < dt + timedelta(days=7) or metrics.get("actual"):
+                continue
+            try:
+                raw = download("https://ir.eia.gov/wpsr/table1.csv")
+                table = list(csv.reader(raw.splitlines()))
+                week = dt.date() - timedelta(days=(dt.weekday() - 4) % 7)
+                print("Calendar EIA", str(table[:2])[:350])
+                for row in table:
+                    if "WCESTUS1" not in str(row) and "excluding spr" not in str(row).lower():
+                        continue
+                    print("Calendar EIA stocks", str(row)[:300])
+                    if not any(week.strftime(fmt) in raw[:900] for fmt in ("%m/%d/%Y", "%m/%d/%y", "%Y-%m-%d")):
+                        continue
+                    values = [float(v.replace(",", "")) for v in row if re.fullmatch(r"[0-9,]+(?:\.\d+)?", v.strip())]
+                    if len(values) >= 2 and all(200000 < v < 800000 for v in values[:2]):
+                        metrics.update(actual=f"{(values[0]-values[1])/1000:.1f}M", origin="EIA")
+            except (OSError, ValueError, csv.Error) as exc:
+                print("Calendar EIA unavailable", str(exc)[:90])
