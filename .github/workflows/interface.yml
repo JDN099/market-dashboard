@@ -1,0 +1,18 @@
+name: Live interface checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/interface.yml', 'checks/interface.cjs']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --ignore-scripts --no-save --no-audit playwright-core@1.55.0 axe-core@4.10.3
+      - run: node checks/interface.cjs
