@@ -5,7 +5,7 @@
 .sent-panel h2,.sent-panel summary {font-size:.94rem;color:var(--text);font-weight:600}
 .sent-panel p,.sent-panel li {font-size:.78rem;line-height:1.55;margin-top:.6rem;color:var(--text-secondary)}
 .sent-panel ul {padding-left:1.2rem}
-.sent-panel a {color:#8dc6fa}
+.sent-panel a {color:var(--accent)}
 .sent-panel summary {cursor:pointer}
 .sent-line {display:flex;justify-content:space-between;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:0.75rem;color:var(--text-muted)}
 .sent-instrument {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.6rem;margin-top:1rem}
@@ -14,7 +14,7 @@
 .sent-panel .sent-dial svg {width:100%;height:auto;margin:0 0 4px}
 .sent-reading {position:absolute;bottom:1.4rem;width:100%;text-align:center;font-size:.75rem;color:var(--text-muted)}
 .sent-reading strong {color:var(--text);font-size:2.35rem;letter-spacing:-.05em}
-.sent-reading b {display:block;width:fit-content;margin:4px auto 0;padding:4px 10px;border-radius:6px;background:#ffffff09;font-size:.8rem;color:var(--text)}
+.sent-reading b {display:block;width:fit-content;margin:4px auto 0;padding:4px 10px;border-radius:6px;background:var(--wash);font-size:.8rem;color:var(--text)}
 #sent-facts .sent-line {font-size:.78rem;padding:.78rem 0}
 #sent-facts .sent-line + .sent-line {border-top:1px solid var(--border-subtle)}
 #sent-facts strong {color:var(--text);font-weight:600}
@@ -22,10 +22,10 @@
 @container (max-width:470px) {
  .sent-instrument {grid-template-columns:1fr;gap:.5rem}
 }
-.sent-bar {display:flex;height:9px;border-radius:8px;background:#292a2e;position:relative}
+.sent-bar {display:flex;height:9px;border-radius:8px;background:var(--track);position:relative}
 .sent-up {color:var(--positive)!important}
 .sent-down {color:var(--negative)!important}
-.sent-warn {color:#f4bd68!important}
+.sent-warn {color:var(--warning)!important}
 .sent-value {font-size:1.55rem;font-weight:600;letter-spacing:-.035em;color:var(--text)}
 .sent-stat {margin-top:.65rem}
 .sent-panel svg {display:block;width:100%;height:54px;margin:.55rem 0}
@@ -48,6 +48,6 @@
 .sent-panel .sent-line {font-size:.78rem}
 .sent-panel .sent-value {font-size:1.75rem}
 .sent-sector + .sent-sector {border-top:1px solid var(--border-subtle)}
-.sent-sector .sent-bar {background:#232529}
+.sent-sector .sent-bar {background:var(--track)}
 #sent-trend svg {height:78px}
 #sent-trend p {color:var(--text-muted)}

@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }} | MarketV</title>
     <link rel="stylesheet" href="/static/style.css">
-    <script src="/static/analytics.js" defer></script>
+    <script defer src="/static/analytics.js"></script>
 </head>
 <body data-page="{{ page }}">
+    <a class="skip-main" href="#main-content">Skip to main content</a>
     <div class="layout">
-        <aside class="sidebar">
+        <aside aria-label="Site controls" class="sidebar">
             <div class="brand-wrap">
                 <a class="brand" href="/markets">MarketV</a>
                 <button class="mobile-nav-toggle" type="button" data-mobile-nav-toggle aria-expanded="false" aria-controls="primary-navigation">
@@ -27,7 +28,7 @@
             </nav>
         </aside>
 
-        <main class="main-content calendar-page">
+        <main id="main-content" tabindex="-1" class="main-content calendar-page">
             <header class="page-header">
                 <div class="page-kicker-row">
                     <span class="page-kicker">Macro events</span>
@@ -101,13 +102,13 @@
 
             <div class="market-flow">
                 <div class="market-flow-label">Market flow</div>
-                <div class="flow-items" id="flow-items">
+                <div class="flow-items" role="region" tabindex="0" aria-label="Market flow" id="flow-items">
                     <span class="flow-pill"><strong>Market data</strong> Loading…</span>
                 </div>
             </div>
         </main>
 
-        <aside class="news-panel">
+        <aside aria-label="Latest market news" class="news-panel">
             <div class="panel-header">
                 <div class="panel-title-group">
                     <h2>Market News</h2>
@@ -115,18 +116,18 @@
                 </div>
                 <a class="panel-chip" href="/news-page">View all</a>
             </div>
-            <div class="news-list" id="news-list" aria-live="polite">
+            <div class="news-list" id="news-list">
                 <p class="news-state skeleton">Loading market news…</p>
             </div>
         </aside>
     </div>
 
     <script id="market-config" type="application/json">{{ market_config | tojson }}</script>
-    <script src="/static/navigation.js"></script>
-    <script src="/static/safe-dom.js"></script>
-    <script src="/static/market-ui.js"></script>
-    <script src="/static/dashboard-shell.js"></script>
-    <script src="/static/economic-calendar-ui.js"></script>
-    <script src="/static/economic-calendar.js"></script>
+    <script defer src="/static/navigation.js"></script>
+    <script defer src="/static/safe-dom.js"></script>
+    <script defer src="/static/market-ui.js"></script>
+    <script defer src="/static/dashboard-shell.js"></script>
+    <script defer src="/static/economic-calendar-ui.js"></script>
+    <script defer src="/static/economic-calendar.js"></script>
 </body>
 </html>

@@ -36,7 +36,7 @@
         });
 
         documentRef.addEventListener("keydown", function (event) {
-            if (event.key === "Escape") {
+            if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
                 setOpen(toggle, navigation, false);
                 toggle.focus();
             }

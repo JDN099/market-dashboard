@@ -4,6 +4,12 @@ const axe = require('axe-core');
 const routes = ['markets','watchlist-page','economic-calendar','earnings','sentiment','news-page'];
 const ready = ['.price-levels','.watchlist-empty,.select-ticker','.calendar-event,.calendar-state--empty','.earn-group,.earn-empty:not(.skeleton)','#sent-trend','#news-history-list .news-item,#news-history-list .news-state'];
 (async () => {
+ for(let i=0;i<20;i++){
+  const response=await fetch('https://marketv.vercel.app/markets',{headers:{DNT:'1'}});
+  if((await response.text()).includes('skip-main'))break;
+  if(i===19)throw Error('Deployment not found');
+  await new Promise(resolve=>setTimeout(resolve,3000));
+ }
  const browser = await chromium.launch({channel:'chrome'});
  try {
  for (const width of [1440,390,320,768]) {
@@ -30,6 +36,10 @@ const ready = ['.price-levels','.watchlist-empty,.select-ticker','.calendar-even
     const violations=await page.evaluate(async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}})).violations.map(v=>[v.id,v.nodes.length,v.nodes.slice(0,3).map(n=>n.target.join(' '))]));
     if(violations.length)console.log('AXE',width,path,JSON.stringify(violations));
    }
+   await page.keyboard.press('Tab');
+   if(!await page.locator('.skip-main:focus').count())throw Error('Skip link: '+path);
+   await page.keyboard.press('Enter');
+   await page.locator('main:focus').waitFor({timeout:3000});
    if(mobile){
     await page.locator('[data-mobile-nav-toggle]').tap({timeout:3500});
     await page.keyboard.press('Escape');
@@ -39,7 +49,15 @@ const ready = ['.price-levels','.watchlist-empty,.select-ticker','.calendar-even
     if(mobile) await page.locator('.select-ticker').nth(1).tap();
     else await page.locator('.select-ticker').nth(1).press('Enter');
     await page.getByRole('button',{name:'3M',exact:true}).press('Space');
-    console.log('Range focus',width,await page.locator('.history-periods button:focus').count());
+    await page.locator('.history-periods button:focus').waitFor({timeout:4000});
+    console.log('Range focus passed',width);
+    await page.locator('#ticker-input').fill('SPY');
+    await page.locator('.dropdown-select').first().waitFor({timeout:8000});
+    await page.keyboard.press('ArrowDown');
+    await page.locator('.dropdown-select:focus').waitFor({timeout:3000});
+    await page.keyboard.press('Escape');
+    await page.locator('#ticker-input:focus').waitFor({timeout:3000});
+    console.log('Search focus passed',width);
    }
    await page.close();
   }

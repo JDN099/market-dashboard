@@ -4,24 +4,24 @@
 .earn-row,.earn-nav,.earn-group h2 {display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .earn-row,.earn-group h2 {justify-content:space-between}
 .earn-nav {gap:.3rem}
-.earn-tools :is(button,input,select) {background:#151517;color:var(--text-secondary);border:1px solid #303035;border-radius:8px;padding:.57rem .78rem;font:inherit;font-size:.76rem;min-width:0}
+.earn-tools :is(button,input,select) {background:var(--surface-input);color:var(--text-secondary);border:1px solid var(--line);border-radius:8px;padding:.57rem .78rem;font:inherit;font-size:.76rem;min-width:0}
 .earn-tools :is(button,select) {cursor:pointer}
 .earn-tools button:disabled {opacity:.35;cursor:default}
-.earn-tools button:not(:disabled):hover,.earn-tools :focus-visible {border-color:#74b3f3}
+.earn-tools button:not(:disabled):hover,.earn-tools :focus-visible {border-color:var(--accent)}
 .earn-tools input {flex:1 1 15rem}
 .earn-tools select {flex:1 1 7.6rem}
 .earn-days {display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
 .earn-days button {display:grid;gap:.4rem;text-align:left;padding:.65rem;font-variant-numeric:tabular-nums}
 .earn-days span,.earn-meta,.earn-note,.earn-table small,.earn-group h2 span {color:var(--text-muted);font-size:0.75rem;font-weight:400}
 .earn-days b {font-size:.94rem}
-.earn-days button[aria-pressed=true] {background:#102237;border-color:#4184bf;color:#deeeff}
-.earn-days button[aria-pressed=true] span,.earn-note a {color:#94c9ff}
+.earn-days button[aria-pressed=true] {background:var(--surface-active);border-color:var(--line-active);color:var(--text)}
+.earn-days button[aria-pressed=true] span,.earn-note a {color:var(--accent)}
 .earn-meta strong,#earn-week {font-size:.84rem;color:var(--text)}
 .earn-note {line-height:1.65}
 .earn-empty {text-align:center;color:var(--text-muted);padding:2rem;font-size:.88rem}
 #earn-list {display:grid;gap:.9rem;min-width:0}
 .earn-group {overflow:hidden;min-width:0}
-.earn-group h2 {padding:.9rem 1rem;font-size:.88rem;background:#171719}
+.earn-group h2 {padding:.9rem 1rem;font-size:.88rem;background:var(--surface-raised)}
 .earn-table {width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
 .earn-table :is(th,td) {padding:.77rem .5rem;text-align:right;font-size:.8rem;border-top:1px solid var(--border-subtle);overflow-wrap:anywhere}
 .earn-table th {color:var(--text-muted);font-weight:500;font-size:0.75rem}
@@ -29,7 +29,7 @@
 .earn-table :is(th,td):nth-child(2) {width:18%;text-align:left}
 .earn-table :is(th,td):last-child {padding-right:1rem}
 .earn-table small {display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:.25rem}
-.earn-table tbody tr:hover {background:#15191e}
+.earn-table tbody tr:hover {background:var(--surface-hover)}
 .earn-up {color:var(--positive)}
 .earn-down {color:var(--negative)}
 .earn-muted {color:var(--text-muted)}
@@ -49,11 +49,18 @@
 .earn-table b {display:block;font-size:.75rem}
 .earn-table {font-variant-numeric:tabular-nums}
 .early-session {color:var(--accent)}
-.late-session {color:#eac58b}
+.late-session {color:var(--warning)}
 .earn-days button[aria-pressed=true] {background:var(--surface-active);border-color:var(--line-active)}
 @media(max-width:540px){
  .earn-days {grid-template-columns:repeat(3,minmax(0,1fr))}
  .earn-tools input {font-size:1rem}
  .earn-table :is(td,th) {font-size:.75rem;letter-spacing:-.01em}
  .earn-table :is(td,th):last-child {padding-right:.25rem}
+}
+.earn-days:empty {min-height:4.25rem}
+.earn-meta {min-height:1.5rem}
+#earn-list:has(.skeleton) {min-height:55vh}
+@media(max-width:540px) {
+ .earn-days:empty {min-height:8.5rem}
+ .earn-tools select {font-size:1rem}
 }

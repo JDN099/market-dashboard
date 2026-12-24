@@ -27,7 +27,7 @@
         const min = Math.min(...values), span = Math.max(...values)-min;
         const poly = document.createElementNS(ns,'polyline');
         poly.setAttribute('points',values.map((x,i)=>[2+i*296/(values.length-1),span?50-(x-min)*46/span:27].join(',')).join(' '));
-        poly.setAttribute('stroke','#76bafa');
+        poly.setAttribute('stroke','var(--accent)');
         poly.setAttribute('stroke-width','2');
         poly.setAttribute('fill','none');
         poly.setAttribute('vector-effect','non-scaling-stroke');
@@ -84,9 +84,9 @@
         for (let i=0; i<=40; i++) {
             const tick = document.createElementNS('http://www.w3.org/2000/svg','line');
             const active = n!=null && i===Math.round(n/2.5);
-            const color = i<16 ? '#ff8188' : i>24 ? '#55d4a0' : '#a1a8b4';
+            const color = i<16 ? 'var(--negative)' : i>24 ? 'var(--positive)' : 'var(--text-muted)';
             const attrs = {x1:120,x2:120,y1:active?4:10,y2:active?32:24,
-                transform:'rotate('+(i*4.5-90)+' 120 120)',stroke:active?'#fff':color,
+                transform:'rotate('+(i*4.5-90)+' 120 120)',stroke:active?'var(--white)':color,
                 'stroke-width':active?5:4,'stroke-linecap':'round',
                 opacity:active?1:n==null ? .18 : ((i<16 && n<40)||(i>24 && n>60)||(i>=16 && i<=24 && n>=40 && n<=60)) ? .95 : .35};
             for (const [key,value] of Object.entries(attrs)) tick.setAttribute(key,value);

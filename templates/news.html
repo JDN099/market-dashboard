@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }} | MarketV</title>
     <link rel="stylesheet" href="/static/style.css">
-    <script src="/static/analytics.js" defer></script>
+    <script defer src="/static/analytics.js"></script>
 </head>
 <body data-page="{{ page }}">
+    <a class="skip-main" href="#main-content">Skip to main content</a>
     <div class="layout">
-        <aside class="sidebar">
+        <aside aria-label="Site controls" class="sidebar">
             <div class="brand-wrap">
                 <a class="brand" href="/markets">MarketV</a>
                 <button class="mobile-nav-toggle" type="button" data-mobile-nav-toggle aria-expanded="false" aria-controls="primary-navigation">
@@ -26,7 +27,7 @@
                 <a class="nav-item active" href="/news-page" aria-current="page">News</a>
             </nav>
         </aside>
-        <main class="main-content">
+        <main id="main-content" tabindex="-1" class="main-content">
             <div class="page-header">
                 <div class="page-kicker-row">
                     <span class="page-kicker">U.S. market sources</span>
@@ -35,7 +36,7 @@
                 <h1>News</h1>
             </div>
             <section class="news-browser">
-                <div class="news-filters" aria-label="News time range">
+                <div class="news-filters" role="group" aria-label="News time range">
                     <button class="news-filter active" aria-pressed="true" data-range="24h" type="button">Last 24 hours</button>
                     <button class="news-filter" aria-pressed="false" data-range="7d" type="button">Last 7 days</button>
                     <select id="news-topic" aria-label="Filter by headline topic">
@@ -53,12 +54,12 @@
             <p class="educational-notice" role="note">For educational purposes only. Not financial advice. Market data provided by <a href="https://twelvedata.com/" target="_blank" rel="noopener noreferrer">Twelve Data</a>.</p>
             <div class="market-flow">
                 <div class="market-flow-label">Market flow</div>
-                <div class="flow-items" id="news-flow-items">
+                <div class="flow-items" role="region" tabindex="0" aria-label="Market flow" id="news-flow-items">
                     <span class="flow-pill"><strong>Market data</strong> Loading…</span>
                 </div>
             </div>
         </main>
-        <aside class="news-panel">
+        <aside aria-label="Latest market news" class="news-panel">
             <div class="panel-header">
                 <h2>Latest</h2>
                 <span class="panel-chip" id="latest-news-status">Delayed</span>
@@ -69,8 +70,8 @@
         </aside>
     </div>
     <script id="market-config" type="application/json">{{ market_config | tojson }}</script>
-    <script src="/static/navigation.js"></script>
-    <script src="/static/safe-dom.js"></script>
-    <script src="/static/news-history.js"></script>
+    <script defer src="/static/navigation.js"></script>
+    <script defer src="/static/safe-dom.js"></script>
+    <script defer src="/static/news-history.js"></script>
 </body>
 </html>

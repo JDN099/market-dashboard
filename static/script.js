@@ -212,6 +212,7 @@ function renderSelectedHistory(detail, quote, retries = 2) {
             }
             selectedHistoryPeriod = option.value;
             renderSelectedHistory(detail, quote);
+            detail.querySelector('.history-periods [aria-pressed="true"]')?.focus({preventScroll:true});
         });
         controls.appendChild(button);
     }
@@ -263,6 +264,9 @@ function renderSelectedHistory(detail, quote, retries = 2) {
         levels.className = 'price-levels';
         levels.textContent = 'Low ' + formatPrice(Math.min(...prices)) + '   ·   High ' + formatPrice(Math.max(...prices)) + '   ·   Last ' + formatPrice(prices.at(-1));
         summary.append(levels);
+        document.getElementById('chart-status').textContent =
+            quote.symbol + ', ' + change.textContent + ', ' + levels.textContent +
+            (points.dataState === 'stale' ? ', stale history' : '');
         const dates = document.createElement('div');
         dates.className = 'history-dates';
         const start = document.createElement('span');
@@ -300,9 +304,10 @@ function buildCard(quote, selected = false) {
         showQuoteDetail(quote);
     });
 
-    const heading = document.createElement('h5');
+    const heading = document.createElement('h2');
     heading.textContent = `${quote.symbol} - ${quote.name}`;
-    const price = document.createElement('h3');
+    const price = document.createElement('strong');
+    price.className = 'card-price';
     price.textContent = formatPrice(Number(quote.price));
     const movement = document.createElement('p');
     movement.className = changeDisplay.className;
@@ -315,7 +320,7 @@ function buildCard(quote, selected = false) {
     const select = document.createElement('button');
     select.type = 'button';
     select.className = 'select-ticker';
-    select.setAttribute('aria-label', 'Show chart for ' + quote.symbol);
+    select.setAttribute('aria-label', heading.textContent + ', show chart');
     select.setAttribute('aria-pressed', String(selected));
     select.textContent = heading.textContent;
     heading.replaceChildren(select);
@@ -353,7 +358,7 @@ function buildUnavailableCard(symbol, message = 'Market data unavailable') {
     const card = document.createElement('div');
     card.className = 'ticker-card ticker-card-unavailable';
     card.id = `card-${symbol}`;
-    const heading = document.createElement('h5');
+    const heading = document.createElement('h2');
     heading.textContent = symbol;
     const status = document.createElement('p');
     status.textContent = message;
@@ -539,6 +544,7 @@ async function loadDashboardQuotes(savedSymbolsPromise, retry = true) {
     if (page === 'watchlist') {
         watchlistAvailable = await savedSymbolsPromise;
         cardSymbols = watchlistAvailable ? [...savedSymbols] : [];
+        if (watchlistAvailable && !cardSymbols.length) updateWatchlistEmptyState();
     } else if (page === 'markets') {
         cardSymbols = MARKET_SYMBOLS;
     } else {

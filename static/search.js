@@ -20,7 +20,13 @@ const SearchController = (() => {
             };
         }
 
+        function announce(text) {
+            const status = domDocument.getElementById('search-status');
+            if (status) status.textContent = text;
+        }
+
         function clearResults() {
+            announce('');
             clearTimeout(searchTimer);
             requestId += 1;
             getElements().dropdown.replaceChildren();
@@ -49,6 +55,7 @@ const SearchController = (() => {
             requestId += 1;
             input.value = '';
             dropdown.replaceChildren();
+            input.focus();
             await onPreview(symbol);
         }
 
@@ -60,11 +67,13 @@ const SearchController = (() => {
                 const empty = domDocument.createElement('div');
                 empty.className = 'dropdown-empty';
                 empty.textContent = 'No supported symbols found';
+                announce(empty.textContent);
                 dropdown.appendChild(empty);
                 return;
             }
 
             const visibleResults = results.slice(0, 5);
+            announce(visibleResults.length + ' results available');
             const symbols = visibleResults.map((result) => {
                 return result.symbol;
             });
@@ -176,7 +185,27 @@ const SearchController = (() => {
         function init() {
             const { button, dropdown, input } = getElements();
             button.addEventListener('click', submit);
+            function navigate(event) {
+                if (event.key === 'Escape') {
+                    clearResults();
+                    input.focus();
+                    return;
+                }
+                if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+                const choices = [...dropdown.querySelectorAll('.dropdown-select')];
+                if (!choices.length) return;
+                event.preventDefault();
+                const index = choices.indexOf(domDocument.activeElement);
+                if (event.key === 'ArrowUp' && index === 0) input.focus();
+                else if (event.key === 'ArrowUp') choices[index < 0 ? choices.length-1 : index-1].focus();
+                else choices[(index+1)%choices.length].focus();
+            }
+            dropdown.addEventListener('keydown', navigate);
+            domDocument.addEventListener('focusin', e => {
+                if (e.target !== input && e.target !== button && !dropdown.contains(e.target)) clearResults();
+            });
             input.addEventListener('keydown', async (event) => {
+                navigate(event);
                 if (event.key === 'Enter') {
                     await submit();
                 }
