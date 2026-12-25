@@ -285,7 +285,8 @@ function renderSelectedHistory(detail, quote, retries = 2) {
             const table = document.createElement('table');
             table.createCaption().textContent = quote.symbol + ' closing prices';
             const row = table.createTHead().insertRow();
-            for (const name of ['Date and time', 'Close']) {
+            const intraday = period === '1d' || period === '5d';
+            for (const name of [intraday ? 'Date and time' : 'Trading date', 'Close']) {
                 const header = document.createElement('th');
                 header.scope = 'col';
                 header.textContent = name;
@@ -294,7 +295,7 @@ function renderSelectedHistory(detail, quote, retries = 2) {
             const body = table.createTBody();
             for (const point of points) {
                 const entry = body.insertRow();
-                entry.insertCell().textContent = new Date(point.time).toLocaleString();
+                entry.insertCell().textContent = MarketCharts.formatHistoryDate(point.time, intraday ? '1d' : period);
                 entry.insertCell().textContent = formatPrice(Number(point.close));
             }
             details.append(table);

@@ -63,8 +63,10 @@
             return result === (r.actual > r.estimate ? 'Beat' : r.actual < r.estimate ? 'Miss' : 'In line');
         });
         el('week').textContent = query ? 'All dates' : short(week)+' – '+short(range[4]);
+        const weekControl = document.activeElement;
         el('prev').disabled = !!query || week <= monday(dates[0]);
         el('next').disabled = !!query || week >= monday(dates.at(-1));
+        if ((weekControl === el('prev') || weekControl === el('next')) && weekControl.disabled) el('now').focus();
         const focus = [...el('days').children].indexOf(document.activeElement);
         el('days').replaceChildren();
         for (const d of ['',...range]) {

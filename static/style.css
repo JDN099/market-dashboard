@@ -125,7 +125,7 @@ select:focus-visible,
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    transition: 0.15s ease;
+    transition: none;
     line-height: 1.2;
 }
 
@@ -223,7 +223,7 @@ select:focus-visible,
     border: 1px solid var(--border-subtle);
     border-radius: 999px;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: none;
 }
 
 .search-wrapper {
@@ -543,7 +543,7 @@ select:focus-visible,
     flex-direction: column;
     justify-content: center;
     box-shadow: inset 0 1px 0 rgba(var(--light-rgb),0.02);
-    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    transition: transform 0.15s ease;
     cursor: pointer;
 }
 

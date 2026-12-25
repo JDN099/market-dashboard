@@ -36,7 +36,7 @@ const ready = ['.price-levels','.watchlist-empty,.select-ticker','.calendar-even
     await page.addScriptTag({content:axe.source});
     for(const theme of ['dark','light']){
     await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
-    const violations=await page.evaluate(async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}})).violations.map(v=>[v.id,v.nodes.length,v.nodes.slice(0,3).map(n=>n.target.join(' '))]));
+    const violations=await page.evaluate(async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}})).violations.map(v=>[v.id,v.nodes.length,v.nodes.slice(0,3).map(n=>[n.target.join(' '),n.failureSummary])]));
     if(violations.length){issues++;console.log('AXE',theme,width,path,JSON.stringify(violations));}
     }
     await page.evaluate(()=>document.documentElement.dataset.theme='dark');
@@ -72,6 +72,9 @@ const ready = ['.price-levels','.watchlist-empty,.select-ticker','.calendar-even
     if(!await page.locator('html[data-paused]').count())throw Error('Pause '+path);
     await page.keyboard.press('Space');
    }
+   await page.addStyleTag({content:'*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}'});
+   const spills=await page.evaluate(()=>[...document.querySelectorAll('main,aside,nav,body,html')].filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+2).map(e=>e.className||e.tagName));
+   if(spills.length)console.log('Spacing',width,path,spills);
    await page.close();
   }
   await ctx.close();
