@@ -6,11 +6,12 @@ const ready = ['.price-levels','.watchlist-empty,.select-ticker','.calendar-even
 (async () => {
  for(let i=0;i<20;i++){
   const response=await fetch('https://marketv.vercel.app/markets',{headers:{DNT:'1'}});
-  if((await response.text()).includes('skip-main'))break;
+  if((await response.text()).includes('theme-switch'))break;
   if(i===19)throw Error('Deployment not found');
   await new Promise(resolve=>setTimeout(resolve,3000));
  }
  const browser = await chromium.launch({channel:'chrome'});
+ let issues=0;
  try {
  for (const width of [1440,390,320,768]) {
   const mobile = width < 841;
@@ -33,8 +34,12 @@ const ready = ['.price-levels','.watchlist-empty,.select-ticker','.calendar-even
    console.log('METRIC',width,path,JSON.stringify(metrics));
    if(width===1440||width===390){
     await page.addScriptTag({content:axe.source});
+    for(const theme of ['dark','light']){
+    await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
     const violations=await page.evaluate(async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}})).violations.map(v=>[v.id,v.nodes.length,v.nodes.slice(0,3).map(n=>n.target.join(' '))]));
-    if(violations.length)console.log('AXE',width,path,JSON.stringify(violations));
+    if(violations.length){issues++;console.log('AXE',theme,width,path,JSON.stringify(violations));}
+    }
+    await page.evaluate(()=>document.documentElement.dataset.theme='dark');
    }
    await page.keyboard.press('Tab');
    if(!await page.locator('.skip-main:focus').count())throw Error('Skip link: '+path);
@@ -59,9 +64,18 @@ const ready = ['.price-levels','.watchlist-empty,.select-ticker','.calendar-even
     await page.locator('#ticker-input:focus').waitFor({timeout:3000});
     console.log('Search focus passed',width);
    }
+   await page.locator('#theme-switch').press('Enter');
+   if(!await page.locator('html[data-theme="light"]').count())throw Error('Theme '+path);
+   await page.locator('#theme-switch').press('Space');
+   if(!mobile && path!=='news-page'){
+    await page.locator('#update-switch').press('Enter');
+    if(!await page.locator('html[data-paused]').count())throw Error('Pause '+path);
+    await page.keyboard.press('Space');
+   }
    await page.close();
   }
   await ctx.close();
  }
+ if(issues)throw Error('Accessibility violations: '+issues);
  } finally { await browser.close(); }
 })().catch(err=>{console.error(err);process.exitCode=1});

@@ -95,7 +95,9 @@
         if (!count) list.append(node('p',missing?'No matching reports in available dates.':'No reports match this selection.', 'earn-empty'));
         if (missing) list.append(node('p','A dash in the day selector means the schedule is unavailable for that date.','earn-note'));
     }
+    document.addEventListener('marketv-resume',refresh);
     async function refresh() {
+        if (document.documentElement?.hasAttribute('data-paused')) return;
         if (loading) return;
         loading=true;
         try {
@@ -103,6 +105,7 @@
             if (!response.ok) throw Error();
             const data=await response.json();
             if (!Object.keys(data.days).length) throw Error();
+            if (document.documentElement?.hasAttribute('data-paused')) return;
             snapshot=data;
             render();
         } catch {

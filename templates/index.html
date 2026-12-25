@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }} | MarketV</title>
+    <script src="/static/theme.js"></script>
     <link rel="stylesheet" href="/static/style.css">
     <script defer src="/static/analytics.js"></script>
 </head>
@@ -13,6 +14,7 @@
         <aside aria-label="Site controls" class="sidebar">
             <div class="brand-wrap">
                 <a class="brand" href="/markets">MarketV</a>
+                {% include 'appearance.html' %}
                 <button class="mobile-nav-toggle" type="button" data-mobile-nav-toggle aria-expanded="false" aria-controls="primary-navigation">
                     <span class="sr-only">Toggle navigation</span>
                     <span class="mobile-nav-icon" aria-hidden="true"></span>
@@ -26,6 +28,7 @@
                 <a class="nav-item" href="/earnings">Earnings</a>
                 <a class="nav-item" href="/sentiment">Sentiment</a>
                 <a class="nav-item {% if page == 'news' %}active{% endif %}" href="/news-page">News</a>
+                <button id="update-switch" type="button" title="Pause automatic updates on this page">Pause updates</button>
             </nav>
         </aside>
 

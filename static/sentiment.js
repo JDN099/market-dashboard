@@ -86,7 +86,7 @@
             const active = n!=null && i===Math.round(n/2.5);
             const color = i<16 ? 'var(--negative)' : i>24 ? 'var(--positive)' : 'var(--text-muted)';
             const attrs = {x1:120,x2:120,y1:active?4:10,y2:active?32:24,
-                transform:'rotate('+(i*4.5-90)+' 120 120)',stroke:active?'var(--white)':color,
+                transform:'rotate('+(i*4.5-90)+' 120 120)',stroke:active?'var(--marker)':color,
                 'stroke-width':active?5:4,'stroke-linecap':'round',
                 opacity:active?1:n==null ? .18 : ((i<16 && n<40)||(i>24 && n>60)||(i>=16 && i<=24 && n>=40 && n<=60)) ? .95 : .35};
             for (const [key,value] of Object.entries(attrs)) tick.setAttribute(key,value);
@@ -137,13 +137,16 @@
         }
     }
     let busy=false;
+    document.addEventListener('marketv-resume',refresh);
     async function refresh() {
+        if (document.documentElement?.hasAttribute('data-paused')) return;
         if (busy || document.hidden) return;
         busy=true;
         try {
             const response=await fetch('/api/sentiment',{signal:AbortSignal.timeout(14000)});
             if (!response.ok) throw Error();
-            render(await response.json());
+            const result=await response.json();
+            if (!document.documentElement?.hasAttribute('data-paused')) render(result);
         } catch {
             el('status').textContent='Refresh delayed';
             if (!el('sync').textContent) {

@@ -417,7 +417,7 @@ select:focus-visible,
     stroke-width: 1;
     transform-box: fill-box;
     transform-origin: center;
-    animation: sparkline-pulse 1.6s ease-out infinite;
+    animation: sparkline-pulse 1.6s ease-out 2;
 }
 
 @keyframes sparkline-pulse {
@@ -1284,7 +1284,7 @@ select:focus-visible,
     font-size: 0.75rem;
 }
 
-.calendar-event-identity h3 {
+.calendar-event-identity h2 {
     color: var(--text);
     font-size: 0.8rem;
     font-weight: 600;
@@ -1817,7 +1817,7 @@ select:focus-visible,
 
 .nav-item {font-size:.78rem;letter-spacing:.065em;padding:.72rem .62rem}
 .nav-item.active {background:var(--surface-active);color:var(--accent)}
-.market-intro,.news-item p,.calendar-event-identity h3 {font-size:.88rem}
+.market-intro,.news-item p,.calendar-event-identity h2 {font-size:.88rem}
 .ticker-card {border-radius:13px;min-width:0}
 .ticker-card.selected {background:var(--surface-active);border-color:var(--line-active);box-shadow:none}
 .ticker-card h2 {font-size:.79rem;letter-spacing:.035em;overflow-wrap:anywhere;color:var(--text-secondary)}
@@ -1829,7 +1829,7 @@ body[data-page="watchlist"] .ticker-card h2 {padding-right:2rem}
 .watchlist-toolbar {flex-wrap:wrap;gap:.65rem}
 #watchlist-sort,#ticker-input,#ticker-search-button,.history-periods button {min-height:44px}
 #watchlist-sort,#ticker-input {font-size:.9rem}
-#watch-undo {position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;padding:.35rem 1rem;z-index:550;border:1px solid var(--line-active);background:var(--surface-active);border-radius:12px;font-size:.88rem}
+#watch-undo {margin-block:1rem;max-width:100%;padding:.35rem 1rem;z-index:550;border:1px solid var(--line-active);background:var(--surface-active);border-radius:12px;font-size:.88rem}
 #watch-undo button {background:none;border:0;color:var(--accent);min-height:44px;padding-inline:.6rem}
 .history-heading,.news-filters {flex-wrap:wrap}
 .history-chart {height:clamp(155px,21vh,235px)}
@@ -1856,7 +1856,7 @@ body[data-page="watchlist"] .ticker-card h2 {padding-right:2rem}
 #news-error {color:var(--warning)}
 .skeleton,.calendar-state--loading {background:linear-gradient(100deg,var(--surface-raised),var(--skeleton),var(--surface-raised));background-size:200% 100%;border-radius:9px}
 @media(prefers-reduced-motion:no-preference) {
- .skeleton,.calendar-state--loading {animation:loading-sweep 1.8s ease-in-out infinite alternate}
+ .skeleton,.calendar-state--loading {animation:loading-sweep 1.8s ease-in-out 2 alternate}
  @keyframes loading-sweep {to {background-position:100% 0}}
 }
 @media(max-width:840px) {
@@ -1910,3 +1910,61 @@ body[data-page="markets"] .detail-empty {color:var(--text-muted)}
 @media(prefers-reduced-motion:reduce) {
  .nav-item,.ticker-card,.search-bar button {transition:none}
 }
+
+/* Appearance and reading controls */
+:root {--control-line:#737d89;--marker:var(--text);--critical:#a5212d}
+:root[data-theme="light"] {
+ color-scheme:light;
+ --bg:#f5f7fa;--panel:#fff;--layer:#fff;--sticky:#fff;--popup:#fff;
+ --text:#121c2a;--text-secondary:#344256;--text-muted:#4d5e72;
+ --surface-raised:#f4f6f9;--surface-hover:#eef3f9;--surface-input:#fff;
+ --surface-active:#e6f1ff;--track:#dbe3ed;--skeleton:#e0e7f0;--release:#e5f6ee;
+ --border-subtle:#d7dfe8;--line:#c4cfdd;--control-line:#727e8b;
+ --line-active:#2167a6;--accent:#104f8b;--positive:#00633f;--negative:#aa2335;--warning:#804700;
+ --accent-rgb:28,98,170;--positive-rgb:0,100,68;--negative-rgb:167,26,52;--warning-rgb:147,88,0;
+ --light-rgb:23,42,65;--wash:#edf2f8;--shadow:0 8px 25px rgba(22,40,65,.1);
+}
+.brand-wrap {gap:.45rem;justify-content:flex-start}
+.brand {letter-spacing:.055em;font-size:1.06rem}
+#theme-switch,#update-switch {color:var(--text-secondary);background:none;border:1px solid var(--border-subtle);border-radius:10px;min-height:44px}
+#theme-switch {display:grid;place-items:center;margin-inline-start:auto;width:44px;flex-shrink:0}
+#update-switch {margin-top:1rem;font-size:.82rem;padding:.5rem .7rem;text-align:left;display:flex;align-items:center;gap:.65rem}
+#update-switch::before {content:"";width:5px;height:11px;border-inline:2px solid currentColor;box-sizing:content-box}
+[data-paused] #update-switch {color:var(--accent);background:var(--surface-active)}
+[data-paused] #update-switch::before {width:0;height:0;border:6px solid transparent;border-left:10px solid currentColor;border-right:0}
+#theme-switch:hover,#update-switch:hover {background:var(--surface-active);color:var(--accent)}
+[data-theme="light"] .sun,[data-theme="dark"] .moon {display:none}
+.sidebar {overflow-y:auto}
+.brand-wrap,.page-header {flex-shrink:0}
+.nav-item.active {box-shadow:none}
+.nav-item.active,.history-periods [aria-pressed="true"],.news-filter.active {text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:2px}
+.nav-item.active {text-decoration:none;border-color:var(--line-active)}
+#ticker-input,#watchlist-sort,.calendar-field :is(select,input),#news-topic,.earn-tools :is(select,input) {border-color:var(--control-line)}
+select,input {color:var(--text)}
+input::placeholder {color:var(--text-muted);opacity:1}
+.calendar-impact-filter label:has(input:not(:checked)) {opacity:1}
+.calendar-attribution a,.educational-notice a,.calendar-source-link,.earn-note a {text-decoration:underline;text-underline-offset:.18em}
+.news-item--critical :is(.news-priority,.news-tag,.news-time,.news-meta span,p a:hover) {color:var(--white);background:transparent}
+.news-panel:focus-visible,.calendar-toolbar :is(input,button,select):focus-visible,.main-content :focus-visible,#primary-navigation :focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.news-item--critical a:focus-visible {outline-color:var(--white)}
+.news-item:focus-within,.dropdown-item:focus-within {outline:2px solid var(--line-active);outline-offset:-2px}
+.main-content,.news-panel,.sidebar {scroll-padding-block:1rem}
+[data-theme="light"] :is(.ticker-detail,.news-item:not(.news-item--critical),.calendar-board,.ticker-card:not(.selected)) {background:var(--panel)}
+[data-theme="light"] .ticker-card.selected {background:var(--surface-active)}
+[data-theme="light"] :is(.nav-item.active,.ticker-card.selected,.history-periods .active) {color:var(--accent)}
+@media(max-width:840px) {
+ .sidebar {max-height:72dvh;overflow-y:auto}
+ #update-switch {margin-top:0;grid-column:1/-1}
+ .brand-wrap {gap:.5rem}
+}
+@media(max-height:500px) and (max-width:840px) { .sidebar {position:relative;max-height:none} }
+@media(forced-colors:active) {
+ :is(.ticker-card.selected,.nav-item.active,button[aria-pressed=true]) {outline:2px solid Highlight;outline-offset:-3px}
+}
+.main-content:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
+.history-table {margin-top:.6rem;color:var(--text-secondary);font-size:.875rem}
+.history-table summary {cursor:pointer;padding-block:.8rem;color:var(--accent)}
+.history-table table {width:100%;font-variant-numeric:tabular-nums;text-align:start}
+.history-table :is(td,th) {padding:.4rem;border-bottom:1px solid var(--line);text-align:left}
+.history-table :is(td,th):last-child {text-align:right}
+.ticker-card.selected .select-ticker {text-decoration:underline;text-underline-offset:.2em}

@@ -40,7 +40,8 @@ async function loadNewsHistory(append = false) {
     const page = append ? currentPage + 1 : 1;
     const errorBox = document.getElementById('news-error');
     errorBox.hidden = true;
-    loadMoreButton.disabled = true;
+    const follow = document.activeElement === loadMoreButton;
+    loadMoreButton.setAttribute('aria-disabled','true');
     if (!append) {
         MarketDom.renderNewsState(list, 'Loading news history…');
     }
@@ -65,6 +66,12 @@ async function loadNewsHistory(append = false) {
         }
         currentPage = page;
         loadMoreButton.textContent = 'Load more';
+        if (follow && document.activeElement === loadMoreButton) {
+            const first = list.children[list.children.length - articles.length];
+            const target = first?.querySelector('a') || list;
+            if (target === list) list.tabIndex = -1;
+            target.focus();
+        }
         loadMoreButton.hidden = articles.length < 3;
     } catch (error) {
         if (id !== requestNumber) return;
@@ -75,7 +82,7 @@ async function loadNewsHistory(append = false) {
         loadMoreButton.textContent = 'Retry';
         if (!append) currentPage = 0;
     } finally {
-        if (id === requestNumber) loadMoreButton.disabled = false;
+        if (id === requestNumber) loadMoreButton.removeAttribute('aria-disabled');
     }
 }
 
@@ -157,7 +164,7 @@ document.querySelectorAll('.news-filter').forEach((button) => {
 });
 
 document.getElementById('load-more-news').addEventListener('click', () => {
-    loadNewsHistory(currentPage > 0);
+    if (!document.getElementById('load-more-news').hasAttribute('aria-disabled')) loadNewsHistory(currentPage > 0);
 });
 
 loadNewsHistory();

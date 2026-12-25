@@ -42,6 +42,12 @@
             }
         });
 
+        documentRef.addEventListener("focusin", event => {
+            if (toggle.getAttribute("aria-expanded") === "true" && event.target !== toggle && !navigation.contains(event.target)) {
+                setOpen(toggle, navigation, false);
+            }
+        });
+
         if (typeof windowRef.matchMedia === "function") {
             const desktopQuery = windowRef.matchMedia("(min-width: 841px)");
             const handleDesktopChange = function (event) {

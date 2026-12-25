@@ -275,7 +275,31 @@ function renderSelectedHistory(detail, quote, retries = 2) {
         end.textContent = MarketCharts.formatHistoryDate(points[points.length - 1].time, period === '5d' ? '1d' : period);
         end.textContent = 'Last bar · ' + end.textContent;
         dates.append(start, end);
-        content.replaceChildren(chart, dates);
+        const details = document.createElement('details');
+        details.className = 'history-table';
+        const toggle = document.createElement('summary');
+        toggle.textContent = 'View closing prices';
+        details.append(toggle);
+        details.addEventListener('toggle', () => {
+            if (!details.open || details.children.length > 1) return;
+            const table = document.createElement('table');
+            table.createCaption().textContent = quote.symbol + ' closing prices';
+            const row = table.createTHead().insertRow();
+            for (const name of ['Date and time', 'Close']) {
+                const header = document.createElement('th');
+                header.scope = 'col';
+                header.textContent = name;
+                row.append(header);
+            }
+            const body = table.createTBody();
+            for (const point of points) {
+                const entry = body.insertRow();
+                entry.insertCell().textContent = new Date(point.time).toLocaleString();
+                entry.insertCell().textContent = formatPrice(Number(point.close));
+            }
+            details.append(table);
+        });
+        content.replaceChildren(chart, dates, details);
     }).catch((error) => {
         if (requestId === selectedHistoryRequestId && section.isConnected) {
             if (retries && (error.retryable || /rate limit|unavailable from Twelve Data|failed to fetch/i.test(error.message))) {
@@ -656,11 +680,18 @@ function offerUndo(symbol) {
     button.type = 'button';
     button.textContent = 'Undo';
     bar.append(symbol + ' removed from watchlist ', button);
-    document.body.append(bar);
-    const timer = setTimeout(() => bar.remove(), 12000);
+    const dismiss = document.createElement('button');
+    dismiss.textContent = 'Dismiss';
+    bar.append(dismiss);
+    document.getElementById('ticker-detail').before(bar);
+    if (document.activeElement === document.body) button.focus();
+    dismiss.onclick = () => {
+        bar.remove();
+        document.getElementById('ticker-input')?.focus();
+    };
     button.onclick = async () => {
-        clearTimeout(timer);
+
         if (!savedSymbols.has(symbol)) await toggleSearchStar(symbol, button);
-        if (savedSymbols.has(symbol)) bar.remove();
+        if (savedSymbols.has(symbol)) dismiss.onclick();
     };
 }

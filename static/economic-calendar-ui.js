@@ -109,7 +109,7 @@ const EconomicCalendarUi = (() => {
 
         const identity = domDocument.createElement('div');
         identity.className = 'calendar-event-identity';
-        const name = domDocument.createElement('h3');
+        const name = domDocument.createElement('h2');
         name.textContent = String(event.name || 'Untitled event');
         const market = domDocument.createElement('span');
         market.className = 'calendar-event-market';

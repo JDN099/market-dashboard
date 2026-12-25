@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function () {
             e.actual==null && Date.parse(e.scheduled_at)===stamp).map(e=>e.name);
         clock.textContent = 'Next high impact · ' + names.join(' / ') + '  ·  ' + time;
     }
-    window.setInterval(() => { if (!document.hidden && visibleEvents.length) countdown(); }, 1000);
+    window.setInterval(() => { if (!holdUpdates() && !document.hidden && visibleEvents.length) countdown(); }, 1000);
     let times = [];
     let lastCheck = 0;
     let busy = false;
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function () {
         try {
             const response = await fetch(`/api/economic-calendar?${parameters}`, {cache: "no-store", signal: AbortSignal.timeout(18000)});
             const data = await response.json();
-            if (currentRequestId !== requestId) {
+            if (currentRequestId !== requestId || (silent && holdUpdates())) {
                 return;
             }
             if (!response.ok) {
@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     : meta.warning || 'The schedule may be out of date.';
             }
         } catch (error) {
-            if (currentRequestId !== requestId) {
+            if (currentRequestId !== requestId || (silent && holdUpdates())) {
                 return;
             }
             if (silent) {
@@ -180,8 +180,12 @@ document.addEventListener('DOMContentLoaded', function () {
         input.addEventListener('change', loadEvents);
     }
 
+    function holdUpdates() {
+        return document.documentElement?.hasAttribute('data-paused') || eventList.contains?.(document.activeElement);
+    }
+    document.addEventListener('marketv-resume', checkSchedule);
     function checkSchedule() {
-        if (document.hidden || busy || !dateInput.value) return;
+        if (holdUpdates() || document.hidden || busy || !dateInput.value) return;
         const next = EconomicCalendarUi.localDateIso();
         const rollover = today !== next && dateInput.value === today;
         today = next;

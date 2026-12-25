@@ -83,11 +83,13 @@ const DashboardShell = (() => {
     async function loadNews(domDocument = document) {
         const container = domDocument.getElementById('news-list');
         const status = domDocument.getElementById('news-status');
-        if (!container || domDocument.hidden) return;
+        const hold = () => domDocument.documentElement?.hasAttribute('data-paused') || container.contains?.(domDocument.activeElement);
+        if (!container || domDocument.hidden || hold()) return;
         if (typeof window !== 'undefined' && window.matchMedia?.('(max-width: 1100px)').matches) return;
         try {
             const response = await fetch('/news');
             const data = await response.json();
+            if (hold()) return;
             if (!response.ok) {
                 throw new Error(data.error || 'Unable to load market news');
             }
@@ -104,6 +106,7 @@ const DashboardShell = (() => {
                 status.textContent = 'Delayed';
             }
         } catch (error) {
+            if (hold()) return;
             MarketDom.renderNewsState(container, error.message, domDocument);
             if (status) {
                 status.textContent = 'Offline';
