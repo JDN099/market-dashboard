@@ -59,8 +59,14 @@
             return;
         }
         const today = easternDay.format(new Date());
-        const previous = n => history[new Date(Date.parse(today)-86400000*n).toISOString().slice(0,10)] ?? '—';
-        box.replaceChildren(line(node('h2','Fear & Greed history'), node('span','Yesterday  '+previous(1)+'   ·   7 days ago  '+previous(7))));
+        const comparisons = [];
+        for (const [days,label] of [[1,'Yesterday'],[7,'7 days ago']]) {
+            const date = new Date(Date.parse(today)-86400000*days).toISOString().slice(0,10);
+            if (history[date] != null) comparisons.push(label+' '+history[date]);
+        }
+        const heading = line(node('h2','Fear & Greed history'));
+        if (comparisons.length) heading.append(node('span',comparisons.join(' · ')));
+        box.replaceChildren(heading);
         if (dates.length >= 2) {
             const values = dates.map(d=>history[d]);
             const plot = chart({history:values,change:0},'Sentiment');
@@ -70,7 +76,7 @@
                 [2+296*(Date.parse(d)-start)/span,50-values[i]*.46].join(',')).join(' '));
             box.append(plot,line(node('span',dates[0]+' · '+values[0]),node('span',dates.at(-1)+' · '+values.at(-1))));
         }
-        box.append(node('p','Latest complete snapshot per day (ET). '+(dates.length===1?'First reading · '+dates[0]+' · '+history[dates[0]]+'/100. Trend starts with the second day. ':'')+'A dash means no reading was saved.'));
+        box.append(node('p','Latest complete snapshot per day (ET). '+(dates.length===1?'First reading · '+dates[0]+' · '+history[dates[0]]+'/100. Trend starts with the second day.':'')));
     }
     function render(data) {
         trend(data);
