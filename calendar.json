@@ -73,7 +73,7 @@
       }
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2026-11-03T15:00",
@@ -126,7 +126,7 @@
         "measure": "Job openings",
         "period": "October 2026",
         "previous": "7.52M",
-        "schedule_confirmed": "2026-12-26T16:36:17.280742+00:00"
+        "schedule_confirmed": "2026-12-27T17:04:25.611836+00:00"
       },
       "2026-12-03T13:30|Initial Jobless Claims": {
         "actual": "181K",
@@ -139,7 +139,7 @@
         "measure": "Nonfarm payroll change",
         "period": "November 2026",
         "previous": "165K",
-        "schedule_confirmed": "2026-12-26T16:36:17.280742+00:00"
+        "schedule_confirmed": "2026-12-27T17:04:25.611836+00:00"
       },
       "2026-12-04T13:30|Unemployment Rate": {
         "actual": "4.0%",
@@ -166,7 +166,7 @@
         "measure": "CPI \u00b7 monthly change",
         "period": "November 2026",
         "previous": "0.4%",
-        "schedule_confirmed": "2026-12-26T16:36:17.280742+00:00"
+        "schedule_confirmed": "2026-12-27T17:04:25.611836+00:00"
       },
       "2026-12-10T13:30|Core CPI": {
         "actual": "0.2%",
@@ -192,7 +192,7 @@
         "measure": "Final demand \u00b7 monthly change",
         "period": "November 2026",
         "previous": "0.3%",
-        "schedule_confirmed": "2026-12-26T16:36:17.280742+00:00"
+        "schedule_confirmed": "2026-12-27T17:04:25.611836+00:00"
       },
       "2026-12-16T13:30|Retail Sales": {
         "actual": "0.0%",
@@ -333,8 +333,16 @@
       "2026-12-24T13:30|Initial Jobless Claims": {
         "measure": "Weekly claims"
       },
+      "2026-12-30T15:30|Crude Oil Inventories": {
+        "previous": "0.8M",
+        "schedule_confirmed": "2026-12-27T17:04:25.611836+00:00"
+      },
       "2026-12-31T13:30|Initial Jobless Claims": {
-        "measure": "Weekly claims"
+        "forecast": "189K",
+        "measure": "Weekly claims",
+        "previous": "181K",
+        "schedule_confirmed": "2026-12-27T17:04:25.611836+00:00",
+        "weekly": true
       }
     },
     "generated": "2026-12-16T21:39:24.508000+00:00",
@@ -524,6 +532,11 @@
         "note": "",
         "source": "Forex Factory"
       },
+      "2026-12-30T15:30|Crude Oil Inventories": {
+        "impact": "medium",
+        "note": "",
+        "source": "Forex Factory"
+      },
       "2026-12-30T19:00|FOMC Meeting Minutes": {
         "impact": "high",
         "note": "",
@@ -531,13 +544,13 @@
       },
       "2026-12-31T13:30|Initial Jobless Claims": {
         "impact": "high",
-        "note": "Estimated date",
-        "source": "Economy Facts"
+        "note": "",
+        "source": "Forex Factory"
       }
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2026-12-01T15:00",
@@ -614,7 +627,7 @@
     ]
   },
   "2027/01": {
-    "checked": "2026-12-26T16:36:17.280742+00:00",
+    "checked": "2026-12-27T17:04:25.611836+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-01-05T15:00|Job Openings and Labor Turnover Survey": {
@@ -859,7 +872,7 @@
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2027-01-05T15:00",
@@ -909,7 +922,7 @@
     "source": "Economy Facts"
   },
   "2027/02": {
-    "checked": "2026-12-26T16:36:17.280742+00:00",
+    "checked": "2026-12-27T17:04:25.611836+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-02-02T15:00|Job Openings and Labor Turnover Survey": {
@@ -1132,7 +1145,7 @@
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2027-02-02T15:00",
@@ -1178,7 +1191,7 @@
     "source": "Economy Facts"
   },
   "2027/03": {
-    "checked": "2026-12-26T16:36:17.280742+00:00",
+    "checked": "2026-12-27T17:04:25.611836+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-03-04T13:30|Initial Jobless Claims": {
@@ -1427,7 +1440,7 @@
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2027-03-03T15:00",
@@ -1489,7 +1502,7 @@
     "source": "Economy Facts"
   },
   "2027/04": {
-    "checked": "2026-12-26T16:36:17.280742+00:00",
+    "checked": "2026-12-27T17:04:25.611836+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-04-01T12:30|Initial Jobless Claims": {
@@ -1725,7 +1738,7 @@
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2027-04-02T12:30",
@@ -1791,7 +1804,7 @@
     "source": "Economy Facts"
   },
   "2027/05": {
-    "checked": "2026-12-26T16:36:17.280742+00:00",
+    "checked": "2026-12-27T17:04:25.611836+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-05-04T14:00|Job Openings and Labor Turnover Survey": {
@@ -2009,7 +2022,7 @@
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2027-05-04T14:00",
@@ -2055,7 +2068,7 @@
     "source": "Economy Facts"
   },
   "2027/06": {
-    "checked": "2026-12-26T16:36:17.280742+00:00",
+    "checked": "2026-12-27T17:04:25.611836+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-06-02T14:00|Job Openings and Labor Turnover Survey": {
@@ -2304,7 +2317,7 @@
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2027-06-02T14:00",
@@ -2362,7 +2375,7 @@
     "source": "Economy Facts"
   },
   "2027/07": {
-    "checked": "2026-12-26T16:36:17.280742+00:00",
+    "checked": "2026-12-27T17:04:25.611836+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-07-01T12:30|Initial Jobless Claims": {
@@ -2598,7 +2611,7 @@
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2027-07-02T12:30",
@@ -2644,7 +2657,7 @@
     "source": "Economy Facts"
   },
   "2027/08": {
-    "checked": "2026-12-26T16:36:17.280742+00:00",
+    "checked": "2026-12-27T17:04:25.611836+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-08-03T14:00|Job Openings and Labor Turnover Survey": {
@@ -2865,7 +2878,7 @@
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2027-08-03T14:00",
@@ -2923,7 +2936,7 @@
     "source": "Economy Facts"
   },
   "2027/09": {
-    "checked": "2026-12-26T16:36:17.280742+00:00",
+    "checked": "2026-12-27T17:04:25.611836+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-09-02T12:30|Initial Jobless Claims": {
@@ -3174,7 +3187,7 @@
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2027-09-01T14:00",
@@ -3228,7 +3241,7 @@
     "source": "Economy Facts"
   },
   "2027/10": {
-    "checked": "2026-12-26T16:36:17.280742+00:00",
+    "checked": "2026-12-27T17:04:25.611836+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-10-05T14:00|Job Openings and Labor Turnover Survey": {
@@ -3454,7 +3467,7 @@
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2027-10-05T14:00",
@@ -3500,7 +3513,7 @@
     "source": "Economy Facts"
   },
   "2027/11": {
-    "checked": "2026-12-26T16:36:17.280742+00:00",
+    "checked": "2026-12-27T17:04:25.611836+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-11-02T14:00|Job Openings and Labor Turnover Survey": {
@@ -3731,7 +3744,7 @@
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2027-11-02T14:00",
@@ -3781,7 +3794,7 @@
     "source": "Economy Facts"
   },
   "2027/12": {
-    "checked": "2026-12-26T16:36:17.280742+00:00",
+    "checked": "2026-12-27T17:04:25.611836+00:00",
     "credit": "BLS calendar via Economy Facts (https://economyfacts.us/calendar), CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; filtered and normalized. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.",
     "figures": {
       "2027-12-01T15:00|Job Openings and Labor Turnover Survey": {
@@ -4027,7 +4040,7 @@
     },
     "macro_generated": "2026-12-25T21:38:49.579000+00:00",
     "partial": false,
-    "refresh_attempt": "2026-12-26T16:36:17.280742+00:00",
+    "refresh_attempt": "2026-12-27T17:04:25.611836+00:00",
     "rows": [
       [
         "2027-12-01T15:00",
